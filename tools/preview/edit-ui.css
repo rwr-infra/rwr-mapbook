@@ -1,0 +1,127 @@
+/* 本地预览专用编辑模式样式；只由 serve.py 在 /__edit/ui.css 提供。 */
+
+.rwr-edit-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 3.7rem;
+  z-index: 10001;
+  padding: .48rem .85rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  background: #1f2533;
+  color: #eef1f8;
+  font: 600 .78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .02em;
+  box-shadow: 0 6px 20px rgba(12, 16, 28, .28);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.rwr-edit-toggle:hover { background: #2c3548; transform: translateY(-1px); }
+.rwr-edit-toggle.is-active { background: #526cfe; border-color: #526cfe; color: #fff; }
+.rwr-edit-toggle.is-disabled { opacity: .55; cursor: not-allowed; }
+
+.rwr-edit-bar {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  max-width: calc(100vw - 2rem);
+  padding: .5rem .7rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: .6rem;
+  background: #1f2533;
+  color: #eef1f8;
+  font: .78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 26px rgba(12, 16, 28, .32);
+}
+.rwr-edit-bar__dot {
+  width: .5rem; height: .5rem; flex: none;
+  border-radius: 50%; background: #526cfe;
+}
+.rwr-edit-bar.is-dirty .rwr-edit-bar__dot { background: #f59e0b; }
+.rwr-edit-bar__title { font-weight: 700; white-space: nowrap; }
+.rwr-edit-bar__count { color: #aeb7ca; white-space: nowrap; }
+.rwr-edit-bar.is-dirty .rwr-edit-bar__count { color: #fbbf24; }
+.rwr-edit-bar__file {
+  max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: .15rem .45rem; border-radius: .3rem;
+  background: rgba(255, 255, 255, .08);
+  color: #9fb0d6; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .72rem;
+}
+.rwr-edit-bar button {
+  padding: .34rem .65rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: .35rem;
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rwr-edit-bar button:hover { background: rgba(255, 255, 255, .16); }
+.rwr-edit-bar__save { background: #526cfe !important; border-color: #526cfe !important; font-weight: 700; }
+.rwr-edit-bar__save:hover { background: #657dff !important; }
+.rwr-edit-bar.is-saving .rwr-edit-bar__save { opacity: .65; pointer-events: none; }
+.rwr-edit-bar kbd {
+  margin-left: .25rem; padding: 0 .25rem;
+  border-radius: .2rem; background: rgba(0, 0, 0, .22);
+  font: .68rem ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.rwr-edit-toast {
+  position: fixed;
+  right: 1rem;
+  top: 4.2rem;
+  z-index: 10002;
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: .6rem .85rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-left: 3px solid #526cfe;
+  border-radius: .45rem;
+  background: #1f2533;
+  color: #eef1f8;
+  font: .78rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 26px rgba(12, 16, 28, .3);
+}
+.rwr-edit-toast[data-kind="ok"] { border-left-color: #22c55e; }
+.rwr-edit-toast[data-kind="error"] { border-left-color: #ef4444; }
+
+body.rwr-edit-mode [contenteditable] {
+  outline: 1px dashed rgba(82, 108, 254, .55);
+  outline-offset: 2px;
+  border-radius: 2px;
+  cursor: text;
+}
+body.rwr-edit-mode [contenteditable]:hover {
+  outline-color: #526cfe;
+  background: rgba(82, 108, 254, .07);
+}
+body.rwr-edit-mode [contenteditable]:focus {
+  outline: 2px solid #526cfe;
+  background: rgba(82, 108, 254, .1);
+}
+body.rwr-edit-mode .rwr-edit-dirty {
+  outline: 2px solid #f59e0b !important;
+  background: rgba(245, 158, 11, .1) !important;
+}
+body.rwr-edit-mode .rwr-edit-error {
+  outline: 2px solid #ef4444 !important;
+  background: rgba(239, 68, 68, .1) !important;
+}
+body.rwr-edit-mode pre > code[contenteditable] { white-space: pre; }
+body.rwr-edit-mode .highlight:has(> pre > code[contenteditable]) {
+  outline: 1px dashed rgba(82, 108, 254, .4);
+  outline-offset: 2px;
+  border-radius: .35rem;
+}
+body.rwr-edit-mode .highlight:has(> pre > code.rwr-edit-dirty) {
+  outline: 2px solid #f59e0b;
+}
+
+@media (max-width: 720px) {
+  .rwr-edit-bar__file { display: none; }
+  .rwr-edit-bar { gap: .4rem; }
+}

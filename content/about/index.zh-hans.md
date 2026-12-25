@@ -15,7 +15,7 @@ description: ""
 
     手册地编版本：0101
 
-    手册编辑日期：20261105
+    手册编辑日期：20261226
 
     当前编辑人员：HamSter
 
@@ -33,7 +33,7 @@ description: ""
 
 内容指导：TerranConfederacy、Autumnsnail、构巡二（Square）
 
-内容校对：构巡二（Square）
+内容校对：\[暂无老ASS校对\]
 
 网站项目：https://github.com/rwr-infra/rwr-mapbook
 

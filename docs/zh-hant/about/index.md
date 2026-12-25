@@ -17,7 +17,7 @@ hide: [navigation, toc]
 
     手冊地編版本：0101
 
-    手冊編輯日期：20261105
+    手冊編輯日期：20261226
 
     當前編輯人員：HamSter
 
@@ -35,7 +35,7 @@ hide: [navigation, toc]
 
 內容指導：TerranConfederacy、Autumnsnail、構巡二（Square）
 
-內容校對：構巡二（Square）
+內容校對：\[暫無老ASS校對\]
 
 網站項目：https://github.com/rwr-infra/rwr-mapbook
 

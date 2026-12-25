@@ -1,8 +1,8 @@
 ---
 title: "Model inventories"
 description: "Mesh E, Wall E&Platform E, Building E, Vehicle Scatter and Decal."
-source_sha256: c7376872a3d5ab3126f61c63bb3acfba7a60d8e41b081712c42c14d8920b72d1
-translated: 2026-10-26
+source_sha256: d830881d371f68babbfdf49c4ecc070a1ff522ac537f62f74214d1c9e4eceff9
+translated: 2026-12-26
 nav_label: "Model inventories"
 icon: lucide/table
 nav: ["wall", "building", "vehicle", "mesh", "decal"]

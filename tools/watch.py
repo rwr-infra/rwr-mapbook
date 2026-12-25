@@ -51,6 +51,7 @@ WATCH_DIRS = (
                                  # 更新 site/ 文件、版本号不涨，浏览器永远
                                  # 拿缓存的旧 viewer.js（踩过：填充逻辑明明
                                  # 生效，用户那边却一直是旧版渲染）。
+    ROOT / "docs" / "v3d",       # Vehicle Scatter 的 3D 脚本与模型/贴图，同上。
 )
 WATCH_FILES = (
     ROOT / "zensical.toml",

@@ -82,6 +82,9 @@ extra_javascript = [
   # Building E 页面的 3D 预览：脚本自己判断是不是 building 页才启动，数据也到那时才 fetch。
   # 它与 data.json、贴图全在 docs/b3d/ 里，不跟别的脚本混在 javascripts/ 下。
   "b3d/viewer.js",
+  # Vehicle Scatter 页的 3D 模型/残骸全量加载：只在 data-ts-page="vehicle"
+  # 时启动；data.json、.mesh 与贴图全在 docs/v3d/ 下，页面打开时一次取回。
+  "v3d/viewer.js",
 ]
 
 # 链接与锚点校验：构建时就把断链/失效锚点报出来，而不是等读者点到。

@@ -88,7 +88,13 @@ WORKSPACE = Path(r"D:/RWRWorkSpace")  # 只是那个便携解释器的默认落�
 #: 仓库根：这个脚本在 `<仓库>/tools/preview/serve.py`，往上两级就是仓库。
 PROJECT = Path(__file__).resolve().parents[2]
 TOOLS = PROJECT / "tools"
+PREVIEW = Path(__file__).resolve().parent
 SITE = PROJECT / "site"
+
+for _dir in (str(TOOLS), str(PREVIEW)):
+    if _dir not in sys.path:
+        sys.path.insert(0, _dir)
+import edit_backend  # noqa: E402  只在本地预览里提供「改字回写」能力
 
 #: 解释器候选，按顺序试，第一个能 `import zensical, yaml, zhconv` 的胜出：
 #:   1. `RWR_PYTHON` 环境变量（你的 venv 里那个 python）
@@ -136,6 +142,7 @@ REFRESH_JS = (
     b'  if(fl&&hl&&fl.getAttribute("href")!==hl.getAttribute("href"))hl.setAttribute("href",fl.getAttribute("href"));'
     b' }).catch(function(){location.reload()});}'
     b'function apply(d){'
+    b' if(window.__RWR_EDIT_LOCK__){window.__RWR_EDIT_PENDING__=d.v;return;}'
     b' mark(!!d.busy);'
     b' if(c===null){c=d.v;return;}'
     b' if(d.v===c)return;'
@@ -618,8 +625,44 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
         sys.stderr.write(f"  ! {self.path} → {fmt % args}\n")
 
+    def _serve_bytes(self, body: bytes, ctype: str) -> None:
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store, max-age=0")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self) -> None:
+        path_only = self.path.split("?")[0]
+        if path_only != "/__edit/save":
+            self.send_error(404)
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if length <= 0 or length > 4 * 1024 * 1024:
+                raise ValueError("请求体大小不合法")
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            source = payload.get("source")
+            edits = payload.get("edits")
+            if not isinstance(source, str) or not isinstance(edits, list):
+                raise ValueError("请求格式不对")
+            result = edit_backend.apply_edits(source, edits[:200])
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            result = {"ok": False, "error": str(exc), "results": []}
+        body = json.dumps(result, ensure_ascii=False).encode("utf-8")
+        self._serve_bytes(body, "application/json; charset=utf-8")
+
     def do_GET(self) -> None:
         path_only = self.path.split("?")[0]
+        if path_only == "/__edit/ui.js":
+            self._serve_bytes((PREVIEW / "edit-ui.js").read_bytes(),
+                              "application/javascript; charset=utf-8")
+            return
+        if path_only == "/__edit/ui.css":
+            self._serve_bytes((PREVIEW / "edit-ui.css").read_bytes(),
+                              "text/css; charset=utf-8")
+            return
         if path_only == "/__events":
             self.sse()
             return
@@ -655,8 +698,20 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
         with open(path, "rb") as fh:
             data = fh.read()
+        # 编辑入口只由本地预览注入，线上构建出的 site/ 里没有任何痕迹。
+        try:
+            cfg = edit_backend.page_source(Path(path).relative_to(SITE).as_posix())
+        except ValueError:
+            cfg = edit_backend._disabled("这一页不在 site/ 下")
+        boot = (
+            b'<link rel="stylesheet" href="/__edit/ui.css">'
+            b'<script>window.__RWR_EDIT__=' +
+            json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/").encode("utf-8") +
+            b';</script><script src="/__edit/ui.js"></script>'
+        )
         # 自动刷新只注入 HTML；没有 </body> 就追加到末尾，总能生效。
-        data = data.replace(b"</body>", REFRESH_JS + b"</body>") if b"</body>" in data else data + REFRESH_JS
+        inject = REFRESH_JS + boot
+        data = data.replace(b"</body>", inject + b"</body>") if b"</body>" in data else data + inject
         # 给本站样式表打个版本号：重建一次 URL 就变一次，浏览器不可能再拿旧 CSS。
         # （theme 自带的 main.css 由 zensical 自己带 hash，extra.css 没有。）
         with lock:

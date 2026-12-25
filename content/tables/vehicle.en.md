@@ -1,24 +1,20 @@
 ---
 title: "Vehicle Scatter"
 description: "The vehicle list."
-source_sha256: 7e5a5391ee67d9f5f51964a8d16a87407a15c78787e8f0d66db7dc236f21d196
-translated: 2026-10-11
+source_sha256: 52078cac0b7fe33adffdf9822eee45f730a4cca83a4fb651069118af9add50fa
+translated: 2026-12-26
 nav_label: "Vehicle Scatter"
 icon: lucide/box
 ---
 
 # Vehicle Scatter { #vehicle }
 !!! quote "Notes"
-    Note: RWR statistics version 1.98.1. The left preview image is an oblique view
-    looking down, the right one faces the normal directly — that is, the editor view.
-    Judge the shape by the horizontal line; the vertical one is in perspective and can
-    make an object look tilted.
+    Note: RWR statistics version 1.98.1. Previews now use the game's 3D models and wrecks (`key="broken"`): drag on a preview to rotate it, double-click to reset. Every vehicle (including its other styles) is loaded once when the page opens and stays in memory: the first visit waits for all resources to download and for the thumbnails to render one by one, and scrolling makes no further requests. Vehicles with other styles (faction paints, the veteran pack, the slot machine's three textures) get a style button to the right of Model / Wreck; click it to pick a style. Where a 3D model cannot show the content (banana peels, the cover airdrop beacon's marker, the dog in the dog crate), the picture is kept in the Notes column.
 
     The special vehicle table comes from `green_default.resources` in the
     `steamapps\common\RunningWithRifles\media\packages\vanilla\factions` folder.
 
-    The ordinary table and the not-generated table come from `common.resources` in that
-    same folder.
+    The ordinary table comes from `common.resources` in that same folder.
 
     Some vehicles are not generated because the package is not loaded, because the map
     runs in a different environment, or because they are only intermediaries that exist
@@ -51,7 +47,6 @@ icon: lucide/box
 |  | Cargo truck<br>transport_truck |  |
 |  | Veteran pack tank<br>tank_alt |  |
 |  | Tank not spawned for players<br>tank_denied_player | A special spawn mechanic: once the player captures this outpost, the tank inside is not spawned. |
-
 
 ## Ordinary vehicles <span class="ts-count"><!--count--> items</span> { #normal }
 
@@ -86,55 +81,55 @@ icon: lucide/box
 |  | Water tower<br>water_tower.vehicle |  |
 |  | Mortar ammunition crates<br>mortar_ammunition_crates.vehicle |  |
 |  | Respawn flare<br>para_spawn.vehicle | This is a respawn flare in its activated state |
-| ![](../assets/tables/vehicle-scatter/001.png) | Style 1 brown sedan<br>deco_car1_brown.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/002.png) | Style 1 blue sedan<br>deco_car1_blue.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/003.png) | Style 1 yellow sedan<br>deco_car1_yellow.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/004.png) | Style 1 black sedan<br>deco_car1_black.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/005.png) | Style 1 white sedan<br>deco_car1_white.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/006.png) | Style 1 red sedan<br>deco_car1_red.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/007.png) | Style 1 pink sedan<br>deco_car1_pink.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/008.png) | Style 1 green sedan<br>deco_car1_green.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/009.png) | Style 1 car wreck<br>deco_car1_broken.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/010.png) | Style 2 red sedan<br>deco_car2_red.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/011.png) | Style 2 green sedan<br>deco_car2_green.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/012.png) | Style 2 yellow sedan<br>deco_car2_yellow.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/013.png) | Style 2 white sedan<br>deco_car2_white.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/014.png) | Style 2 silver sedan<br>deco_car2_silver.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/015.png) | Style 2 grey sedan<br>deco_car2_grey.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/016.png) | Style 2 brown sedan<br>deco_car2_brown.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/017.png) | Style 2 blue sedan<br>deco_car2_blue.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/018.png) | Style 2 black sedan<br>deco_car2_black.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/019.png) | Style 2 car wreck<br>deco_car2_broken.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/020.png) | Style 3 white sedan<br>deco_car3_sky.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/021.png) | Style 3 green sedan<br>deco_car3_green.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/022.png) | Style 3 blue sedan<br>deco_car3_blue.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/023.png) | Style 3 red sedan<br>deco_car3_red.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/024.png) | Style 3 yellow sedan<br>deco_car3_yellow.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/025.png) | Style 3 black sedan<br>deco_car3_black.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/026.png) | Style 3 car wreck<br>deco_car3_broken.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/027.png) | Blue van<br>deco_van_blue.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/028.png) | Khaki van<br>deco_van_khaki.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/029.png) | White van<br>deco_van_sky.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/030.png) | Brown van<br>deco_van_brown.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/031.png) | Yellow van<br>deco_van_yellow.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/032.png) | Red van<br>deco_van_red.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/033.png) | Green van<br>deco_van_green.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/034.png) | Van wreck<br>deco_van_broken.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/035.png) | Red pickup<br>deco_pickup_red.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/036.png) | Yellow pickup<br>deco_pickup_yellow.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/037.png) | Blue pickup<br>deco_pickup_blue.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/038.png) | Green pickup<br>deco_pickup_green.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/039.png) | Khaki pickup<br>deco_pickup_khaki.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/040.png) | Pickup wreck<br>deco_pickup_broken.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/041.png) | Racing car 1<br>racing_car1.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/042.png) | Racing car 2<br>racing_car2.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/043.png) | Racing car 3<br>racing_car3.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/044.png) | Racing car 4<br>racing_car4.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/045.png) | Racing car 5<br>racing_car5.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/046.png) | Racing car 6<br>racing_car6.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/047.png) | Racing car 7<br>racing_car7.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/048.png) | Racing car 8<br>racing_car8.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/049.png) | Dumpster<br>dumpster.vehicle |  |
+|  | Style 1 brown sedan<br>deco_car1_brown.vehicle |  |
+|  | Style 1 blue sedan<br>deco_car1_blue.vehicle |  |
+|  | Style 1 yellow sedan<br>deco_car1_yellow.vehicle |  |
+|  | Style 1 black sedan<br>deco_car1_black.vehicle |  |
+|  | Style 1 white sedan<br>deco_car1_white.vehicle |  |
+|  | Style 1 red sedan<br>deco_car1_red.vehicle |  |
+|  | Style 1 pink sedan<br>deco_car1_pink.vehicle |  |
+|  | Style 1 green sedan<br>deco_car1_green.vehicle |  |
+|  | Style 1 car wreck<br>deco_car1_broken.vehicle |  |
+|  | Style 2 red sedan<br>deco_car2_red.vehicle |  |
+|  | Style 2 green sedan<br>deco_car2_green.vehicle |  |
+|  | Style 2 yellow sedan<br>deco_car2_yellow.vehicle |  |
+|  | Style 2 white sedan<br>deco_car2_white.vehicle |  |
+|  | Style 2 silver sedan<br>deco_car2_silver.vehicle |  |
+|  | Style 2 grey sedan<br>deco_car2_grey.vehicle |  |
+|  | Style 2 brown sedan<br>deco_car2_brown.vehicle |  |
+|  | Style 2 blue sedan<br>deco_car2_blue.vehicle |  |
+|  | Style 2 black sedan<br>deco_car2_black.vehicle |  |
+|  | Style 2 car wreck<br>deco_car2_broken.vehicle |  |
+|  | Style 3 white sedan<br>deco_car3_sky.vehicle |  |
+|  | Style 3 green sedan<br>deco_car3_green.vehicle |  |
+|  | Style 3 blue sedan<br>deco_car3_blue.vehicle |  |
+|  | Style 3 red sedan<br>deco_car3_red.vehicle |  |
+|  | Style 3 yellow sedan<br>deco_car3_yellow.vehicle |  |
+|  | Style 3 black sedan<br>deco_car3_black.vehicle |  |
+|  | Style 3 car wreck<br>deco_car3_broken.vehicle |  |
+|  | Blue van<br>deco_van_blue.vehicle |  |
+|  | Khaki van<br>deco_van_khaki.vehicle |  |
+|  | White van<br>deco_van_sky.vehicle |  |
+|  | Brown van<br>deco_van_brown.vehicle |  |
+|  | Yellow van<br>deco_van_yellow.vehicle |  |
+|  | Red van<br>deco_van_red.vehicle |  |
+|  | Green van<br>deco_van_green.vehicle |  |
+|  | Van wreck<br>deco_van_broken.vehicle |  |
+|  | Red pickup<br>deco_pickup_red.vehicle |  |
+|  | Yellow pickup<br>deco_pickup_yellow.vehicle |  |
+|  | Blue pickup<br>deco_pickup_blue.vehicle |  |
+|  | Green pickup<br>deco_pickup_green.vehicle |  |
+|  | Khaki pickup<br>deco_pickup_khaki.vehicle |  |
+|  | Pickup wreck<br>deco_pickup_broken.vehicle |  |
+|  | Racing car 1<br>racing_car1.vehicle |  |
+|  | Racing car 2<br>racing_car2.vehicle |  |
+|  | Racing car 3<br>racing_car3.vehicle |  |
+|  | Racing car 4<br>racing_car4.vehicle |  |
+|  | Racing car 5<br>racing_car5.vehicle |  |
+|  | Racing car 6<br>racing_car6.vehicle |  |
+|  | Racing car 7<br>racing_car7.vehicle |  |
+|  | Racing car 8<br>racing_car8.vehicle |  |
+|  | Dumpster<br>dumpster.vehicle |  |
 |  | Tractor<br>tractor.vehicle |  |
 |  | Vulcan tank<br>vulcan_tank.vehicle |  |
 |  | Desert patrol buggy<br>buggy.vehicle |  |
@@ -143,10 +138,10 @@ icon: lucide/box
 |  | TOW Wiesel airdrop beacon<br>wiesel_spawn.vehicle | Keeps spawning periodically |
 |  | Banana car<br>banana_car.vehicle |  |
 |  | Banana car airdrop beacon<br>banana_car_spawn.vehicle | Keeps spawning periodically |
-| ![](../assets/tables/vehicle-scatter/050.png) | Banana peel spawner<br>banana_peel_spawner.vehicle | A banana peel that keeps spitting out exploding banana cars<br>Keeps spawning periodically, with a very short gap between them |
+|  | Banana peel spawner<br>banana_peel_spawner.vehicle | A banana peel that keeps spitting out exploding banana cars<br>Keeps spawning periodically, with a very short gap between them<br>![](../assets/tables/vehicle-scatter/050.png) |
 |  | G17/A1 amphibious assault vehicle<br>aav7.vehicle |  |
 |  | G17/A1 amphibious assault vehicle airdrop beacon<br>aav7_spawn.vehicle | Keeps spawning periodically |
-| ![](../assets/tables/vehicle-scatter/052.png)<br>![](../assets/tables/vehicle-scatter/051.png) | Cover airdrop beacon<br>cover_crate_para.vehicle | Keeps spawning periodically |
+|  | Cover airdrop beacon<br>cover_crate_para.vehicle | Keeps spawning periodically<br>![](../assets/tables/vehicle-scatter/051.png) |
 |  | Armed truck<br>guntruck.vehicle |  |
 |  | Armed truck airdrop intermediary<br>guntruck_para.vehicle | Armed truck airdrop intermediary; only spawns once at the start of the round, and its effect is to drop one armed truck |
 |  | Armed truck airdrop beacon<br>guntruck_spawn.vehicle | Keeps spawning periodically |
@@ -161,9 +156,9 @@ icon: lucide/box
 |  | Flamer armoured personnel carrier<br>flamer_tank.vehicle |  |
 |  | M528 fire support vehicle<br>m528.vehicle |  |
 |  | VFS armoured scout vehicle<br>vfs_at.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/053.png) | Missile launcher<br>missile_launcher.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/054.png) | Small cover dug with an entrenching tool<br>sandbag_cover.vehicle |  |
-| ![](../assets/tables/vehicle-scatter/055.png) | Dog crate<br>dogcrate_para.vehicle | Spawns on the ground, then bursts open and spawns one dog<br>Keeps spawning periodically |
+|  | Missile launcher<br>missile_launcher.vehicle |  |
+|  | Small cover dug with an entrenching tool<br>sandbag_cover.vehicle |  |
+|  | Dog crate<br>dogcrate_para.vehicle | Spawns on the ground, then bursts open and spawns one dog<br>Keeps spawning periodically<br>![](../assets/tables/vehicle-scatter/055.png) |
 |  | Formula One racing car<br>f1.vehicle |  |
 |  | Formula One racing car airdrop beacon<br>f1_spawn.vehicle | Keeps spawning periodically |
 |  | LAI-109 multiple rocket launcher vehicle<br>lai-109.vehicle |  |
@@ -172,92 +167,117 @@ icon: lucide/box
 |  | LAILV-002 armoured personnel carrier airdrop beacon<br>lailv-002_spawn.vehicle | Keeps spawning periodically |
 |  | MMLS-528 self-propelled mine-laying system<br>mmls-528.vehicle |  |
 |  | MMLS-528 self-propelled mine-laying system airdrop beacon<br>mmls-528_spawn.vehicle | Keeps spawning periodically |
-| ![](../assets/tables/vehicle-scatter/056.png) | Snowman<br>snowman.vehicle | The little snowman in its dormant state from the Christmas event; nothing scripts it into spawning, so it can only be pushed around<br>It cannot be activated |
-
-
-## Not generated vehicles <span class="ts-count"><!--count--> items</span> { #unspawned }
-
-**They do not spawn properly in Quick Match mode.**
-
-| Preview | Name | Notes |
-| --- | --- | --- |
-|  | Signal truck<br>radar_truck.vehicle | Only works in Invasion; Quick Match cannot spawn it properly<br><span class="redact" tabindex="0">The ones marked as not spawning below may be the same quirk</span> |
-|  | Pink panda car<br>jeep_ee.vehicle | Does not spawn |
-|  | Cargo truck<br>cargo_truck.vehicle | Does not spawn |
-|  | Prison bus<br>prison_bus.vehicle | Does not spawn |
-|  | Prison gate<br>prison_door.vehicle | Does not spawn |
-|  | Prison hatch<br>prison_hatch.vehicle | Does not spawn |
-|  | Radar tank<br>radar_tank.vehicle | Does not spawn |
-|  | Radar tank<br>radar_tank2.vehicle | Does not spawn |
-|  | EMP intermediary<br>emp.vehicle | Does not spawn |
-|  | Ice cream truck<br>icecream.vehicle | Does not spawn |
-|  | Ambulance<br>medivan.vehicle | Does not spawn |
-|  | Repair arm<br>repair_crane.vehicle | Does not spawn |
-|  | Repair vehicle<br>zjx19.vehicle | Does not spawn<br>This is the old repair vehicle, already deleted from the game<br>The new version, zjx19_auto.vehicle, is not recorded in common.resources, and cannot spawn either |
-|  | Repair vehicle airdrop beacon<br>zjx19_spawn.vehicle | Does not spawn, same reason as above |
-|  | Merry Christmas car<br>jeep_xmas.vehicle | Does not spawn |
-|  | Merry Christmas car airdrop beacon<br>jeep_xmas_spawn.vehicle | Does not spawn |
-|  | [No idea what this is]<br>flare_checkpoint.vehicle | Does not spawn |
-|  | [No idea what this is]<br>heli_extraction_broken.vehicle | Does not spawn |
-|  | [No idea what this is]<br>heli_broken1.vehicle | Does not spawn |
-|  | [No idea what this is]<br>heli_broken2.vehicle | Does not spawn |
-|  | [No idea what this is]<br>cargo_helicopter_broken.vehicle | Does not spawn |
-|  | [No idea what this is]<br>cargo_helicopter.vehicle | Does not spawn |
-|  | [No idea what this is]<br>tank_trap.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_cargo_vehicle1.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_cargo_vehicle2.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_cargo_vehicle3.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_cargo_vehicle4.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_cargo_vehicle5.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate1.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate2.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate3.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate4.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate5.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate6.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate7.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate8.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate9.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate10.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate11.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate12.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate13.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate14.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate15.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate16.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate17.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate18.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate19.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate20.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate21.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate22.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate23.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate24.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate25.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate26.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate27.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate28.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate29.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate30.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate31.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate32.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate33.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate34.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate35.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate36.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate37.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate38.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate39.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate40.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate41.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood1.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood2.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood3.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood4.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood5.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood6.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood7.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood8.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood9.vehicle | Does not spawn |
-|  | [No idea what this is]<br>special_crate_wood10.vehicle | Does not spawn |
-|  | [No idea what this is]<br>repair.vehicle | Does not spawn |
+|  | Snowman<br>snowman.vehicle | The little snowman in its dormant state from the Christmas event; nothing scripts it into spawning, so it can only be pushed around<br>It cannot be activated |
+|  | Gingerbread House<br>gingerbread_house.vehicle |  |
+|  | Christmas Cannon<br>xmas_cannon.vehicle |  |
+|  | Cat-head Gun<br>cat_blaster.vehicle |  |
+|  | Ice Resurfacer<br>resurfacer.vehicle |  |
+|  | WFSP-03 “Warubia” Tank<br>warubia.vehicle |  |
+|  | Christmas cargo truck<br>xmas_cargo_truck.vehicle |  |
+|  | Screw rocket APC<br>screw.vehicle |  |
+|  | SEV-90 Mortar<br>grkpbv90.vehicle |  |
+|  | Slot machine<br>xmas_slot_machine.vehicle |  |
+|  | WFSP-06 Flame dozer<br>flame_dozer.vehicle |  |
+|  | Culture core<br>wf_lab_core.vehicle |  |
+|  | Compound X tank<br>wf_lab_tank.vehicle |  |
+|  | Feed valve<br>wf_lab_valve.vehicle |  |
+|  | Alarm siren<br>wf_lab_speaker.vehicle |  |
+|  | Loudspeaker<br>wf_town_speaker.vehicle |  |
+|  | DarkCat Tank<br>darkcat_cub.vehicle |  |
+|  | Gold wagon<br>gj_gold_wagon.vehicle |  |
+|  | Vault wheel<br>gj_gold_wheel.vehicle | The wheel is part of the gold wagon's side door and has no model of its own |
+|  | Prison truck<br>elf_prison_truck.vehicle |  |
+|  | Beer Bottle Tree<br>xmas_bottle_tree.vehicle |  |
+|  | Party Bus<br>party_bus.vehicle |  |
+|  | Detention block door<br>detention_door.vehicle |  |
+|  | Telephone box<br>phone_toilet.vehicle |  |
+|  | Compound X truck<br>compound_x_truck.vehicle |  |
+|  | Burn skip<br>gj_burn_barrel.vehicle |  |
+|  | Signal truck<br>radar_truck.vehicle | Not spawned in the test environment<br>Only works in Invasion; Quick Match cannot spawn it properly<br><span class="redact" tabindex="0">The ones marked as not spawning below may be the same quirk</span> |
+|  | Pink panda car<br>jeep_ee.vehicle | Not spawned in the test environment |
+|  | Cargo truck<br>cargo_truck.vehicle | Not spawned in the test environment |
+|  | Prison bus<br>prison_bus.vehicle | Not spawned in the test environment |
+|  | Prison gate<br>prison_door.vehicle | Not spawned in the test environment |
+|  | Prison hatch<br>prison_hatch.vehicle | Not spawned in the test environment |
+|  | Radar tank<br>radar_tank.vehicle | Not spawned in the test environment |
+|  | Radar tank<br>radar_tank2.vehicle | Not spawned in the test environment |
+|  | EMP intermediary<br>emp.vehicle | Not spawned in the test environment |
+|  | Ice cream truck<br>icecream.vehicle | Not spawned in the test environment |
+|  | Ambulance<br>medivan.vehicle | Not spawned in the test environment |
+|  | Repair arm<br>repair_crane.vehicle | Not spawned in the test environment |
+|  | Repair vehicle<br>zjx19.vehicle | Not spawned in the test environment<br>This is the old repair vehicle, already deleted from the game<br>The new version, zjx19_auto.vehicle, is not recorded in common.resources, and cannot spawn either |
+|  | Repair vehicle airdrop beacon<br>zjx19_spawn.vehicle | Not spawned in the test environment, same reason as above |
+|  | Merry Christmas car<br>jeep_xmas.vehicle | Not spawned in the test environment |
+|  | Merry Christmas car airdrop beacon<br>jeep_xmas_spawn.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>fuel_puddle.vehicle |  |
+|  | [No idea what this is]<br>flame_dozer_turret_wreck.vehicle |  |
+|  | [No idea what this is]<br>oil_puddle.vehicle |  |
+|  | [No idea what this is]<br>gj_heli_seat.vehicle |  |
+|  | [No idea what this is]<br>wf_radio_seat.vehicle |  |
+|  | [No idea what this is]<br>gj_huey_wreck.vehicle |  |
+|  | [No idea what this is]<br>gj_huey_idle.vehicle |  |
+|  | [No idea what this is]<br>orbital_junk_debris_base.vehicle |  |
+|  | [No idea what this is]<br>flare_checkpoint.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>heli_extraction_broken.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>heli_broken1.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>heli_broken2.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>cargo_helicopter_broken.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>cargo_helicopter.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>tank_trap.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_cargo_vehicle1.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_cargo_vehicle2.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_cargo_vehicle3.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_cargo_vehicle4.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_cargo_vehicle5.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate1.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate2.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate3.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate4.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate5.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate6.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate7.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate8.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate9.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate10.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate11.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate12.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate13.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate14.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate15.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate16.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate17.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate18.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate19.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate20.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate21.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate22.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate23.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate24.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate25.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate26.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate27.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate28.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate29.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate30.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate31.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate32.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate33.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate34.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate35.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate36.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate37.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate38.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate39.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate40.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate41.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood1.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood2.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood3.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood4.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood5.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood6.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood7.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood8.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood9.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>special_crate_wood10.vehicle | Not spawned in the test environment |
+|  | [No idea what this is]<br>repair.vehicle | Not spawned in the test environment |
