@@ -67,6 +67,9 @@ hide: [navigation]
 
 * * *
 ### WallE 说明 { #walle }
+
+在这里写正文。
+
 ??? note "用来在列表中选择各种墙的种类，并使用 PathBush 绘制节点然后按空格自动以摆放顺序连成线。既可以先选择墙的种类后绘制，也可以先绘制然后再选择墙的种类，选择后点击已经画好的墙即可完成替换。（展开以查看详细介绍）"
     使用快捷键 ++shift+7++ 以快速切换到 WallE 中的 PathBush 工具。
     * * *    
@@ -197,9 +200,9 @@ hide: [navigation]
 * * *
 ### FuncObjects 说明 { #funcobjects }
 ??? note "用来摆放一些有特殊交互的物件。（展开以查看详细介绍）"
-    LadderScatter 与 LadderEraser 的作用为放置梯子与删除梯子。放置的梯子会向前自动判定并吸附在旁边建筑物、平台等等有固定碰撞的东西上。
+    LadderScatter 与 LadderEraser 的作用为放置梯子与删除梯子。引擎只读梯子矩形的中心点，加载完所有图层后把它吸附到 5 米内最近的可攀爬轮廓上（例如平台、建筑物等）。
 
-    !!! warning "如果梯子方向放反了会导致吸附失败无法正常攀爬，并且0101版本的梯子没有正前方指示，调整时尽量别记混梯子朝向。"
+    !!! warning ""
     * * *
 
     ItemSupplyScatter 的作用为放置一个储藏室或军械库的判定区，stash 为储藏室，weapon_rack 为军械库，Select 选中后点击下方 ChangeType 进行切换。

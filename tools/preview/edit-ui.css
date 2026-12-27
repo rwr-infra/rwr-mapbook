@@ -111,6 +111,152 @@ body.rwr-edit-mode .rwr-edit-error {
   outline: 2px solid #ef4444 !important;
   background: rgba(239, 68, 68, .1) !important;
 }
+.rwr-edit-tools {
+  position: fixed;
+  left: 1rem;
+  bottom: 3.9rem;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  padding: .32rem .4rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: .55rem;
+  background: #1f2533;
+  box-shadow: 0 6px 20px rgba(12, 16, 28, .28);
+}
+.rwr-edit-tools[hidden], .rwr-edit-adm[hidden], .rwr-edit-para[hidden] { display: none; }
+.rwr-edit-tools button {
+  min-width: 1.85rem;
+  height: 1.75rem;
+  padding: 0 .42rem;
+  border: 1px solid transparent;
+  border-radius: .32rem;
+  background: rgba(255, 255, 255, .07);
+  color: #eef1f8;
+  font: 600 .78rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.rwr-edit-tools button:hover:not(:disabled) { background: rgba(82, 108, 254, .4); border-color: #526cfe; }
+.rwr-edit-tools button:disabled {
+  opacity: .32;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+.rwr-edit-tools__sep { width: 1px; height: 1.1rem; margin: 0 .25rem; background: rgba(255, 255, 255, .18); }
+.rwr-edit-tools__adm, .rwr-edit-tools__para { white-space: nowrap; }
+
+.rwr-edit-adm, .rwr-edit-para {
+  position: fixed;
+  bottom: 8rem;
+  z-index: 10002;
+  width: 17rem;
+  min-width: 15rem;
+  max-height: calc(100vh - 2rem);
+  padding: .7rem .8rem;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .6rem;
+  background: #1f2533;
+  color: #eef1f8;
+  font: .78rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 10px 30px rgba(12, 16, 28, .4);
+}
+.rwr-edit-adm { right: 1rem; }
+.rwr-edit-para { left: 1rem; }
+.rwr-edit-adm [hidden], .rwr-edit-para [hidden] { display: none !important; }
+.rwr-edit-adm__title, .rwr-edit-para__title {
+  font-weight: 700;
+  margin-bottom: .55rem;
+  padding-right: 1.4rem;
+  cursor: move;
+  user-select: none;
+}
+.rwr-edit-adm__title::after, .rwr-edit-para__title::after {
+  content: "⠿";
+  position: absolute;
+  top: .55rem;
+  right: .7rem;
+  color: #7f8aa3;
+  font-size: .9rem;
+}
+.rwr-edit-panel__grip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, .3) 50%, rgba(255, 255, 255, .3) 62%, transparent 62%, transparent 74%, rgba(255, 255, 255, .3) 74%, rgba(255, 255, 255, .3) 86%, transparent 86%);
+}
+.rwr-edit-adm label, .rwr-edit-para label { display: flex; align-items: center; gap: .5rem; margin-bottom: .45rem; }
+.rwr-edit-para label:first-of-type { align-items: flex-start; }
+.rwr-edit-adm label > select, .rwr-edit-adm label > input[type="text"],
+.rwr-edit-para label > select, .rwr-edit-para label > textarea {
+  flex: 1; min-width: 0;
+  padding: .26rem .4rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .3rem;
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  font: inherit;
+}
+.rwr-edit-para label > textarea { resize: vertical; min-height: 4.2rem; }
+/* 类型行右侧的小徽章：沿用站点本身的 admonition 图标与配色 */
+.rwr-edit-adm__sample {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  flex: none;
+  max-width: 8.5rem;
+  padding: .16rem .45rem;
+  border-radius: .28rem;
+  background: color-mix(in srgb, var(--adm-color, #9e9e9e) 18%, transparent);
+  color: var(--adm-color, #9e9e9e);
+  font-size: .72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rwr-edit-adm__sample::before {
+  content: "";
+  width: .85rem; height: .85rem;
+  flex: none;
+  background-color: var(--adm-color, #9e9e9e);
+  -webkit-mask-image: var(--adm-icon, var(--md-admonition-icon--quote));
+  mask-image: var(--adm-icon, var(--md-admonition-icon--quote));
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.rwr-edit-adm__sample > span { overflow: hidden; text-overflow: ellipsis; }
+.rwr-edit-adm__sample[data-type="quote"]    { --adm-color: #9e9e9e; --adm-icon: var(--md-admonition-icon--quote); }
+.rwr-edit-adm__sample[data-type="note"]     { --adm-color: #448aff; --adm-icon: var(--md-admonition-icon--note); }
+.rwr-edit-adm__sample[data-type="warning"]  { --adm-color: #ff9100; --adm-icon: var(--md-admonition-icon--warning); }
+.rwr-edit-adm__sample[data-type="tip"]      { --adm-color: #00bfa5; --adm-icon: var(--md-admonition-icon--tip); }
+.rwr-edit-adm__sample[data-type="info"]     { --adm-color: #00b8d4; --adm-icon: var(--md-admonition-icon--info); }
+.rwr-edit-adm__sample[data-type="example"]  { --adm-color: #7c4dff; --adm-icon: var(--md-admonition-icon--example); }
+.rwr-edit-adm__sample[data-type="question"] { --adm-color: #64dd17; --adm-icon: var(--md-admonition-icon--question); }
+.rwr-edit-adm__sample[data-type="abstract"] { --adm-color: #00b0ff; --adm-icon: var(--md-admonition-icon--abstract); }
+.rwr-edit-adm__check { cursor: pointer; }
+.rwr-edit-adm__check input:disabled { opacity: .35; }
+.rwr-edit-adm__actions, .rwr-edit-para__actions { display: flex; justify-content: flex-end; gap: .4rem; margin-top: .6rem; }
+.rwr-edit-adm__actions button, .rwr-edit-para__actions button {
+  padding: .3rem .65rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .32rem;
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rwr-edit-adm__insert, .rwr-edit-para__insert { background: #526cfe !important; border-color: #526cfe !important; font-weight: 700; }
+
+body.rwr-edit-mode [contenteditable][data-rwr-synth] { min-height: 1.3em; }
+body.rwr-edit-mode [contenteditable]:empty::before {
+  content: "点这里输入…";
+  color: rgba(226, 228, 233, .45);
+  pointer-events: none;
+}
 body.rwr-edit-mode pre > code[contenteditable] { white-space: pre; }
 body.rwr-edit-mode .highlight:has(> pre > code[contenteditable]) {
   outline: 1px dashed rgba(82, 108, 254, .4);

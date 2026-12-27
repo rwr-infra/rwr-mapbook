@@ -47,20 +47,23 @@
         loading: "Loading…", failed: "Load failed", hud: "Loaded",
         tex: "textures", geo: "meshes", items: "items",
         note: "All vehicles are loaded when the page opens.",
-        drag: "Drag to rotate · double-click to reset",
+        drag: "Drag to rotate · click ↻ to reset",
+        reset: "Reset view",
         def: "Default", skin: "Switch style" }
     : LANG.indexOf("hant") !== -1
     ? { model: "模型", wreck: "殘骸", none: "無模型",
         loading: "載入中…", failed: "載入失敗", hud: "已載入",
         tex: "貼圖", geo: "網格", items: "項",
         note: "開啟頁面時一次載入全部載具。",
-        drag: "拖動旋轉 · 雙擊復位",
+        drag: "拖動旋轉 · 點 ↻ 復位",
+        reset: "重設視角",
         def: "原版", skin: "切換樣式" }
     : { model: "模型", wreck: "残骸", none: "无模型",
         loading: "加载中…", failed: "加载失败", hud: "已加载",
         tex: "贴图", geo: "网格", items: "项",
         note: "打开页面时一次加载全部载具。",
-        drag: "拖动旋转 · 双击复位",
+        drag: "拖动旋转 · 点 ↻ 复位",
+        reset: "复位视角",
         def: "原版", skin: "切换样式" };
 
   /* ── 数学：列主序 mat4 ─────────────────────────────────────────────── */
@@ -691,7 +694,8 @@
         '<span class="v3d-slot__tag">' + label + '</span>' +
         (skins.length > 1 ? skinUi(i, skins, kind) : '') +
       '</div>' +
-      '<span class="v3d-slot__hint" aria-hidden="true">↻</span>' +
+      '<button type="button" class="v3d-slot__hint" title="' + esc(T.reset) +
+        '" aria-label="' + esc(T.reset) + '">↻</button>' +
       '<span class="v3d-slot__msg">' + (has ? T.loading : T.none) + '</span>' +
       '</div>';
   }
@@ -804,7 +808,7 @@
   function bindDrag(list) {
     var drag = null;
     list.addEventListener("pointerdown", function (e) {
-      if (e.target.closest && e.target.closest(".v3d-skin")) return; // 抽屉按钮/列表不触发拖动
+      if (e.target.closest && e.target.closest(".v3d-skin, .v3d-slot__hint")) return; // 抽屉按钮/列表、复位按钮不触发拖动
       var slot = e.target.closest ? e.target.closest(".v3d-slot") : null;
       if (!slot || e.button !== 0) return;
       drag = { slot: slot, id: e.pointerId, x: e.clientX, y: e.clientY,
@@ -830,12 +834,15 @@
     }
     list.addEventListener("pointerup", endDrag);
     list.addEventListener("pointercancel", endDrag);
-    list.addEventListener("dblclick", function (e) {
-      if (e.target.closest && e.target.closest(".v3d-skin")) return;
-      var slot = e.target.closest ? e.target.closest(".v3d-slot") : null;
+    list.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".v3d-slot__hint") : null;
+      if (!btn) return;
+      var slot = btn.closest(".v3d-slot");
       if (!slot) return;
       slot._yaw = 0; slot._pitch = 0;
       invalidateSlot(slot);
+      e.preventDefault();
+      e.stopPropagation();
     });
   }
 

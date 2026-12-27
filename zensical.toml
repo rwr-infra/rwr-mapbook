@@ -210,12 +210,6 @@ footer_bottom_zh_hant = "RWR 地圖編輯器手冊"
 # 往里加个语种就行，不必回来读这段注释。
 translation_in_progress = []
 
-# 切换器的无障碍标签。版本切换器是本站独有的（overrides/partials/version.html），
-# 主题没有对应原版，所以这三条文案也由本站自己给。
-version_aria = "切换地编版本"
-version_aria_en = "Switch editor version"
-version_aria_zh_hant = "切換地編版本"
-
 # 五张模型清单页里「这一行没有预览图」的占位字（Vehicle Scatter 大半行是空的）。
 # 它由 CSS 的伪元素画出来，而伪元素取不到别的元素的属性，所以值要在 <head> 里
 # 写进 <html> 的自定义属性 --ts-none（见 overrides/main.html）。
@@ -226,28 +220,10 @@ tables_none_en = "n/a"
 tables_none_zh_hant = "略"
 
 # ── 版本清单 ──────────────────────────────────────────────────────────────
-# 本站的第二条切换轴。读者装的是哪一版地编，就该看到哪一版的说明。
-#
-# ⚠️ 这张表是版本清单的**唯一出处**（tools/versions.py 读它），而 content/ 里
-#    有没有对应的内容目录由 tools/versions.py 的 audit() 对齐：声明了没有目录、
-#    或有目录没声明，都以非零码退出。不会静默分成两家账。
-#
-# 标记规则：标了 current = true 的那一条是**当前版**，它的内容就在 content/ 根下，
-# 网址没有前缀（`/`）；其余各条在 content/versions/<id>/ 下，网址带前缀（`/egg/`）。
-# 当前版必须**恰好一个**。
-#
-# 顺序就是切换器里的顺序——最新的排在最前。这里不排序：版本号不是都能比大小的，
-# `vao0822` 与 `0101` 谁大只有作者知道。
-#
-# ⚠️ 版本是「冻结快照」：定下来之后那一支不再回改。**id 就是网址那一段**，
-#    所以它只能是 URL 里不用转义的字符（tools/versions.py 的 VERSION_RE 拦着），
-#    并且**不能长得像数字**（见 tools/navgen.py 的 _quote_numeric_values 与 README）。
-#    label 随便取，切换器与页面标题用它，历史版叫「彩蛋」也无所谓。
-#
-# 现在只有两条：`0101` 是当前版，`egg` 是砍版机制的试用品（一枚彩蛋，
-# 里面只有一页谢谢）。要放真正的历史版，按 README 的
-# 「加一个版本」加一条，并把当时那棵树整份复制进 content/versions/<id>/；
-# 缺的页由 tools/docsgen.py 补跳转桩，不会让人点进 404。
+# 当前只有一条 `0101` 当前版；页眉的版本切换器已删，网址保持无版本前缀。
+# 清单仍是 tools/versions.py / docsgen / navgen 的对齐依据（必须恰好一个 current），
+# 将来要加真正的历史版，按 README 的「加一个版本」加一条并把当时那棵树整份
+# 复制进 content/versions/<id>/；缺的页由 tools/docsgen.py 补跳转桩。
 
 
 
@@ -294,11 +270,6 @@ id = "0101"
 label = "地编版本 0101"
 date = "2026-09-06"
 current = true
-
-[[project.extra.version]]
-id = "egg"
-label = "彩蛋"
-date = "2026-05-14"
 
 # 语言代码用**文字**标签（zh-Hans / zh-Hant），不用 zh-CN / zh-TW 这类**地区**标签：
 # 地区标签会把用词一起改掉，那是替读者选定某一地的用法。

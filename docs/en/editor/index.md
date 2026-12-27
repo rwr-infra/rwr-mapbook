@@ -1,8 +1,8 @@
 ---
 title: "Feature guide"
 description: "The editor's features: every toolbar tool in turn, the key bindings, ID search, and the mapSettings / 3rdParSettings / RefpM configuration files."
-source_sha256: d7a8d7e316f4c4f66c490ae8832813cd66a87061deb8126b6d0acaabb2cd4d58
-translated: 2026-10-11
+source_sha256: 2ff21f9c21c0269d4dbdb89ae2b57e5d51d902afe3965551c7e2c0e5f9388d1c
+translated: 2026-12-27
 nav_label: "Feature guide"
 icon: lucide/layout-grid
 # ⚠️ 由 tools/docsgen.py 从 content/editor/index.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -68,6 +68,9 @@ The editor's main panel.
 
 * * *
 ### WallE { #walle }
+
+Write the text here.
+
 ??? note "Used to pick the kind of wall from the list, and to draw nodes with PathBush and then press space to join them into a line in placement order. You can pick the wall kind first and then draw, or draw first and then pick the wall kind — once you have picked, click the wall you already drew and the replacement is done. (expand for details)"
     Use the ++shift+7++ shortcut to jump quickly to the PathBush tool inside WallE.
     * * *    
@@ -198,9 +201,9 @@ The editor's main panel.
 * * *
 ### FuncObjects { #funcobjects }
 ??? note "Used to place objects that have some special interaction. (expand for details)"
-    LadderScatter and LadderEraser place ladders and delete ladders. A placed ladder checks forwards automatically and snaps to nearby buildings, platforms and anything else with fixed collision.
+    LadderScatter and LadderEraser place ladders and delete ladders. The engine reads only the centre point of the ladder rectangle; once every layer has loaded it snaps that point onto the nearest climbable outline within 5 metres (platforms, buildings and so on).
 
-    !!! warning "If a ladder is placed the wrong way round the snapping fails and you cannot climb it, and in version 0101 ladders have no forward indicator, so try not to mix up which way a ladder faces when adjusting it."
+    !!! warning ""
     * * *
 
     ItemSupplyScatter places the trigger area of a stash or an armory: stash is the stash, weapon_rack is the armory; once Select has picked it, click ChangeType below to switch.

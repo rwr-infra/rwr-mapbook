@@ -1,18 +1,17 @@
 ---
 title: "File downloads"
 description: "Complete archives of every editor version, the three templates and the prefabs, hosted outside the repository as direct links."
-source_sha256: d452088130e80af6d2d844f61f3e1fe679842923e90b935b468a7c8d0fe729e0
-translated: 2026-11-05
+source_sha256: 783d4359a7c18e36835552d1c42e757f1eca1f091df1bcd37b4bf91276fd9c21
+translated: 2026-12-27
 nav_label: "File downloads"
 icon: lucide/archive
 ---
 
 <!--
-  译文同步提醒（2026-11-05）：这次简中页改了四处——
-    1. 新增 0114（最新版本）与 0113（进历史区），0101 降为「教程对着它写」的那版；
-    2. 雪地模板换成 vwao1102.svg（清单版本 vwao1102），旧的 vwao.svg 下架；
-    3. 「先看清是哪一版」那条改成「正文仍按 0101 写」；
-    4. 校验用哈希：加 0113 / 0114 / vwao1102，去掉 vwao。
+  译文同步提醒（2026-12-27）：简中页这一轮改了三处——
+    1. 开头那句从「从 060 到 0114 每个包的全套文件」简化成「历次版本的归档，与群里发布的一致」；
+    2. 0114 那行的备注去掉「教程目前仍按 0101 写」，只留「最新版本」；
+    3. 底部那条 warning 换题换文：「手册内容说明」——大部分参照 0101，翻新进行中。
   组件那三行的**预览图与备注简中原文也还空着**，这里同样留了位置；
   等原文补上再跟一次即可。source_sha256 由 _refingerprint.js 重算，不用手改。
 -->
@@ -23,8 +22,7 @@ desert-mode template vdao and the winter-mode template vwao1102.
 
 ## Editor downloads { #download .section-title }
 
-Complete archives of every editor version, from 060 to 0114. Each one holds the whole
-set of files for that version, exactly as it was posted in the group files.
+Archives of every editor version, matching what was posted in the group files.
 
 The archives are **not in this site's repository**. These ten alone are 300 MB, and carrying
 them there would mean everyone who wants to edit the text downloads several hundred megabytes
@@ -38,7 +36,7 @@ fetch it, and so can a download manager (IDM, aria2, Thunder) — right-click ha
 
 | Version | Archive | Notes | Download |
 | --- | --- | --- | --- |
-| Editor 0114 | `0114.rar`　34.7 MB | The latest — the handbook still describes 0101 | [Download](https://assets.rwr-infra.uk/rwrme-web-assets/0114.rar){ .md-button .md-button--primary } |
+| Editor 0114 | `0114.rar`　34.7 MB | The latest version | [Download](https://assets.rwr-infra.uk/rwrme-web-assets/0114.rar){ .md-button .md-button--primary } |
 
 **Previous versions:**
 
@@ -57,10 +55,10 @@ fetch it, and so can a download manager (IDM, aria2, Thunder) — right-click ha
 
 </div>
 
-!!! warning "Check which version you are looking at"
-    The archives are **frozen**: each one is that version's complete file set, and it will
-    not change afterwards. The handbook is still written against **0101**, not the newer
-    0114; against a different editor the interface and the inventories may not line up.
+!!! warning "About the handbook's contents"
+    Most of the handbook is written against version 0101 and a revision is under way, so some
+    details may not match the newer version. If you spot anything missing or wrong, feedback
+    is welcome.
 
 ## Template downloads { #materials .section-title }
 

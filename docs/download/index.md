@@ -10,7 +10,7 @@ hide: [navigation]
 
 ## 地编下载 { #download .section-title }
 
-这里是历次地编版本的完整归档，从 060 到 0114 。每个包就是那一版地编的全套文件，与群里发布的一致。
+历次地编版本的归档，与群里发布的一致。
 
 <div class="ts-plain" markdown="1">
 
@@ -18,7 +18,7 @@ hide: [navigation]
 
 | 版本 | 归档 | 备注 | 下载 |
 | --- | --- | --- | --- |
-| 地编 0114 | `0114.rar`　34.7 MB | 最新版本；教程正文目前仍按 0101 写 | [下载](https://assets.rwr-infra.uk/rwrme-web-assets/0114.rar){ .md-button .md-button--primary } |
+| 地编 0114 | `0114.rar`　34.7 MB | 最新版本 | [下载](https://assets.rwr-infra.uk/rwrme-web-assets/0114.rar){ .md-button .md-button--primary } |
 
 **历史版本：**
 
@@ -37,8 +37,8 @@ hide: [navigation]
 
 </div>
 
-!!! warning "先看清是哪一版"
-    手册正文目前仍按 **0101** 写（不是最新的 0114），其余版本还没逐条核对；拿别的版本对着看，界面与清单可能对不上。
+!!! warning "手册内容说明"
+    手册内容大部分参照的是 0101 版本，翻新工作正在进行，部分信息可能与新版本对不上，如有疏漏欢迎反馈。
 
 ## 模板下载 { #materials .section-title }
 

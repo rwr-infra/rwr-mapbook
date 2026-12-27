@@ -829,6 +829,17 @@ def main() -> int:
     print(f"项目：{PROJECT}", flush=True)
     print(f"解释器：{PY}", flush=True)
     if not args.no_build:
+        # 启动时先把 content/ 同步到 docs/：zensical serve 只盯 docs/，
+        # 若上次停机前改过 content/、或 docs/ 落后于 content/，不先跑生成器
+        # 就会拿旧 docs/ 建站——页面上的文字和 content/ 源文件对不上，
+        # 页面改字回写时便报「源文件里找不到这段文字」。
+        for step in gen_steps():
+            done = run(step)
+            if done.returncode != 0:
+                sys.stdout.write(done.stdout or "")
+                sys.stderr.write(done.stderr or "")
+                print("! 启动同步 docs/ 失败，先用现有 docs/ 构建", flush=True)
+                break
         if not builder.start():
             full_build()
     else:

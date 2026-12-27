@@ -5,11 +5,11 @@
 ----------------
 tools/docsgen.py 给「旧版里缺的那些页」写跳转桩，落点是
 
-    docs/egg/settings/map-settings/index.html         ← 目录式
+    docs/<版本>/settings/map-settings/index.html       ← 目录式
 
 那是按**线上**的地址形状定的（线上 use_directory_urls 开着，页址是 `…/map-settings/`）。
 而离线版必须把它关掉（file:// 下面浏览器不会把 `prepare/` 解析到 `prepare/index.html`），
-页址变成 `…/map-settings.html`。于是版本切换器指向 `egg/settings/map-settings.html`，
+页址变成 `…/map-settings.html`。于是切换器指向 `<版本>/settings/map-settings.html`，
 桩却还在 `…/map-settings/index.html`——差一层，file:// 下点过去就是「文件不存在」。
 
 桩的落点没法按构建方式分岔：两版**共用同一棵 docs/**，生成期不知道这一份要拿去做什么。
@@ -18,8 +18,8 @@ tools/docsgen.py 给「旧版里缺的那些页」写跳转桩，落点是
 
 ⚠️ 是**补**，不是搬。实测两种链法都会出现，而它们要的是不同的形状：
 
-    prepare/index.html  →  ../egg/prepare/index.html      ← 目录式（zencical 的 | url 加的）
-    settings/map-settings.html  →  ../egg/settings/map-settings.html   ← .html 式
+    prepare/index.html  →  ../<版本>/prepare/index.html      ← 目录式（zencical 的 | url 加的）
+    settings/map-settings.html  →  ../<版本>/settings/map-settings.html   ← .html 式
 
 两种都留着，两种就都落地；少一份就是一处死链。多出来的那 60 个文件每个几百字节。
 

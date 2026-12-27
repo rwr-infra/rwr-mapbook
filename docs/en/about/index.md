@@ -1,8 +1,8 @@
 ---
 title: "About"
 description: "What this handbook is, who puts it together, and which sections it has."
-source_sha256: 0cedaba4996df545aea5c549991f93f4637ab0509ff06f0b9485b7e824f99d6f
-translated: 2026-12-26
+source_sha256: ff3270410d20d284cc011f0342e87d9a692da44a64db3ce47eb88552a94c49fa
+translated: 2026-12-27
 nav_label: "About"
 icon: lucide/info
 # ⚠️ 由 tools/docsgen.py 从 content/about/index.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -17,15 +17,13 @@ hide: [navigation, toc]
 
     ---
 
-    Handbook editor version: 0101
+    Handbook editor version: 0101 (0114 revision in progress)
 
-    Handbook edited: 20261226
+    Handbook edited: 20261227
 
     Current editors: HamSter
 
     Inventory template version: vao0822
-
-    Note on the handbook: apart from Mesh and Wall, the inventories are not surveyed yet.
 
 </div>
 

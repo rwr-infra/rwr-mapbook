@@ -1,8 +1,8 @@
 ---
 title: "Wall E & Platform E"
 description: "Normal walls and special walls, including notes on what destroys them."
-source_sha256: 4650639d5d3bbe696d7fe388c2c39854c23de875d28410db0834b5363ba18e77
-translated: 2026-12-25
+source_sha256: 3f3cb61417047bd0ce39e4ee8b39ce9e45bcabd80016dbaa5a62cb02a19dbba9
+translated: 2026-12-27
 nav_label: "Wall E & Platform E"
 icon: lucide/box
 # ⚠️ 由 tools/docsgen.py 从 content/tables/wall.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -15,6 +15,9 @@ icon: lucide/box
     blow it up (not verified case by case). If a wall is invisible, or its shape/material
     looks odd, it is most likely meant to be used together with a platform. Walls and
     platforms share one asset library, which is why the handbook puts both on this page.
+
+
+
 !!! warning "Platform previews are not in yet — hold on, the plan is a preview toggle."
 
 <p class="kicker">TABLES · 76 items</p>

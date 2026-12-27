@@ -1,7 +1,7 @@
 ---
 title: "Vehicle Scatter"
 description: "The vehicle list."
-source_sha256: 52078cac0b7fe33adffdf9822eee45f730a4cca83a4fb651069118af9add50fa
+source_sha256: 3e3aabe580f1ada196caa444924d3de86bec639180c7d120eedba5cd2cfa05fa
 translated: 2026-12-26
 nav_label: "Vehicle Scatter"
 icon: lucide/box
@@ -9,7 +9,7 @@ icon: lucide/box
 
 # Vehicle Scatter { #vehicle }
 !!! quote "Notes"
-    Note: RWR statistics version 1.98.1. Previews now use the game's 3D models and wrecks (`key="broken"`): drag on a preview to rotate it, double-click to reset. Every vehicle (including its other styles) is loaded once when the page opens and stays in memory: the first visit waits for all resources to download and for the thumbnails to render one by one, and scrolling makes no further requests. Vehicles with other styles (faction paints, the veteran pack, the slot machine's three textures) get a style button to the right of Model / Wreck; click it to pick a style. Where a 3D model cannot show the content (banana peels, the cover airdrop beacon's marker, the dog in the dog crate), the picture is kept in the Notes column.
+    Note: RWR statistics version 1.98.1. Previews now use the game's 3D models and wrecks (`key="broken"`): drag on a preview to rotate it, click the ↻ in the top-right corner to reset. Every vehicle (including its other styles) is loaded once when the page opens and stays in memory: the first visit waits for all resources to download and for the thumbnails to render one by one, and scrolling makes no further requests. Vehicles with other styles (faction paints, the veteran pack, the slot machine's three textures) get a style button to the right of Model / Wreck; click it to pick a style. Where a 3D model cannot show the content (banana peels, the cover airdrop beacon's marker, the dog in the dog crate), the picture is kept in the Notes column.
 
     The special vehicle table comes from `green_default.resources` in the
     `steamapps\common\RunningWithRifles\media\packages\vanilla\factions` folder.

@@ -21,7 +21,7 @@ icon: "lucide/box"
 
 !!! note "暂无已校验内容。"
 
-??? example "**待校验内容。**（展开以查看）"
+??? example "待校验内容。（展开以查看）"
     | 代码 | 值 | 说明 | 备注 |
     | --- | --- | --- | --- |
     | name | 字符串 | 建筑名 | 通常与外层 rect 的 id（material_XXX）保持一致；地图上建筑 rect 通过 material=XXX 引用它。模板不用展示，直接默认一样就行。 |

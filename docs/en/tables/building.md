@@ -1,8 +1,8 @@
 ---
 title: "Building E"
 description: "Placeable houses."
-source_sha256: a8f97c8267fa77c5687c1069cc7292a93505e282955178258a1dacbed7099096
-translated: 2026-10-26
+source_sha256: 27d4d6eba9d29bd85b15e5f7887a72bda506a1e5d0de3ee221b9e5b08126de33
+translated: 2026-12-27
 nav_label: "Building E"
 icon: lucide/box
 # ⚠️ 由 tools/docsgen.py 从 content/tables/building.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -25,7 +25,7 @@ Below is a building assembled from the definitions in the editor template `vao08
 
 !!! note "Nothing verified yet."
 
-??? example "**Unverified content.** (expand to view)"
+??? example "Unverified content. (expand to view)"
     | Key | Value | Meaning | Notes |
     | --- | --- | --- | --- |
     | name | string | Building name | Usually kept identical to the outer rect's id (`material_XXX`); a building rect refers to it with `material=XXX`. The template need not show it — defaulting them to the same thing is fine. |
