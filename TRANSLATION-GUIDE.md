@@ -72,7 +72,7 @@
    提示框、`<div class="grid cards">` 卡片、`<p class="memorial-kicker">` 小标、
    行内 `<span style="color:#910000">■</span>` 色块。
 3. **链接目标原样保留**（它们是镜像的相对路径）：`prepare/index.md`、
-   `../tables/wall.md`、`../assets/editor/001.png` 等，
+   `../tables/wall.md`、`../assets/img/001.png` 等，
    一个字符都不要改。链接**文字**才翻译。
 4. **专名与文件名保持原样**：反引号里的内容（`报告_2026年版.pdf` 之类）是
    磁盘上真实存在的文件名，**一个字符都不要动**；必要时在括号里补一句说明。
@@ -208,7 +208,7 @@ make build      # 全套：生成 → 构建 → 标签过滤 → 链接体检 �
 ## 七、常见错误
 
 1. 把 `../assets/...` 链接改成了 `assets/...` —— 不要动链接目标。
-   本站的图在 `docs/assets/editor/` 与 `docs/assets/tables/<slug>/` 下，
+   本站的图统一在 `docs/assets/img/` 下，
    译文比简体深一层，多出来的 `../` 由 `docsgen.py` 补，**不要手写**。
 2. **改锚点里的中文。** 链接形如 `](settings.md#save说明)`，`#` 之后是标题的 id。
    繁体树上那一份由 `tools/hant.py` 自动转写，**简体与英文里照抄原文即可**；

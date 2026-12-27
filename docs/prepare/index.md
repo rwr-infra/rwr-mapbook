@@ -41,7 +41,7 @@ hide: [navigation]
 
 1. 下载[最新版本地编](../download/index.md#download)后，将文件解压到你自己喜欢的路径。
 
-    ![](../assets/editor/001.png)
+    ![](../assets/img/001.png)
 
     /// caption
     解压到任意非中文路径
@@ -50,7 +50,7 @@ hide: [navigation]
 
 2. 在 `1007_Data` 中创建一个 `templates` 文件夹与 `map` 文件夹。
 
-    ![](../assets/editor/002.png)
+    ![](../assets/img/002.png)
 
     /// caption
     新建 templates 与 map 两个文件夹
@@ -58,7 +58,7 @@ hide: [navigation]
 
 3. 选择并下载[模板](../download/index.md#materials)，放进地编的 `templates` 文件夹中。
 
-    ![](../assets/editor/003.png)
+    ![](../assets/img/003.png)
 
     /// caption
     把模板放进 templates
@@ -67,13 +67,13 @@ hide: [navigation]
 
 4. 选一个你喜欢的地图作为等待魔改的底图，放进地编的 `map` 文件夹。拿不准就用 `map7`（它就是模板文件的底稿，两个相统一可以避开一些神秘问题）。
 
-    ![](../assets/editor/004.png)
+    ![](../assets/img/004.png)
 
     /// caption
     复制好你选的待魔改地图文件
     ///
 
-    ![](../assets/editor/005.png)
+    ![](../assets/img/005.png)
 
     /// caption
     放进 map 文件夹
@@ -92,13 +92,13 @@ hide: [navigation]
 
 1. 按 ++win+r++，输入 `cmd`，打开命令提示符。
 
-    ![](../assets/editor/006.png)
+    ![](../assets/img/006.png)
 
     /// caption
     Win+R打开运行框，输入 cmd
     ///
 
-    ![](../assets/editor/007.png)
+    ![](../assets/img/007.png)
 
     /// caption
     打开的 cmd 界面
@@ -115,7 +115,7 @@ hide: [navigation]
 
         第一个路径所指定的文件夹要保证执行命令之前它未被创建，否则会提示文件夹已存在，进而无法进行联接。
 
-    ![](../assets/editor/008.png)
+    ![](../assets/img/008.png)
 
     /// caption
     输入 mklink 命令
@@ -123,7 +123,7 @@ hide: [navigation]
 
 3. 完成后应该是这样：
 
-    ![](../assets/editor/009.png)
+    ![](../assets/img/009.png)
 
     /// caption
     创建成功
@@ -137,7 +137,7 @@ hide: [navigation]
     skip_nat_server_usage debugmode no_simulation auto_update_tree_foliage big_water
     ```
 
-    ![](../assets/editor/010.png)
+    ![](../assets/img/010.png)
 
     /// caption
     填入启动选项
@@ -150,11 +150,11 @@ hide: [navigation]
 
 2. 打开游戏，点「开始新的快速比赛模式」，然后点「加载模组」。
 
-    ![](../assets/editor/011.png)
+    ![](../assets/img/011.png)
 
 3. 选中 Camera mod。
 
-    ![](../assets/editor/012.png)
+    ![](../assets/img/012.png)
 
     /// caption
     选中 Camera mod
@@ -162,7 +162,7 @@ hide: [navigation]
 
 4. 进入地图，按 ++f4++ 移动鼠标，看看有没有反应。
 
-    ![](../assets/editor/013.png)
+    ![](../assets/img/013.png)
 
     /// caption
     进入地图按 F4

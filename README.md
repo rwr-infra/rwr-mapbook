@@ -308,8 +308,8 @@ content/              唯一手写层
   versions/<id>/      非当前版的冻结树
   download/           历史版本那一页（归档本体在站外，见上）
 docs/                 构建层（.md 与跳转桩是生成物）+ 手写资产
-  assets/editor/      界面与流程的 54 张图
-  assets/tables/      清单里的 705 张图
+  assets/img/         统一图片库（580 张，三语与全部分区共用，按 001.png 顺延编号）
+  assets/fonts/ cursor/   字体与光标
   stylesheets/ javascripts/   手写
   b3d/                Building E 的 3D 预览：viewer.js + data.json + 贴图，自成一处
 tools/                生成器、看门脚本与体检；langs.py 是语言清单的唯一出处

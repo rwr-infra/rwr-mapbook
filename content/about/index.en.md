@@ -1,13 +1,15 @@
 ---
 title: "About"
 description: "What this handbook is, who puts it together, and which sections it has."
-source_sha256: ff3270410d20d284cc011f0342e87d9a692da44a64db3ce47eb88552a94c49fa
-translated: 2026-12-27
+source_sha256: e6977a2caf5f8f2f751e49c0926b6a83ad3c93198c4c7be017b83375999eae7c
+translated: 2026-12-28
 nav_label: "About"
 icon: lucide/info
 ---
 
 # About
+
+**Data & privacy**: This site collects no visitor data — no analytics, no advertising, no cookies and no third-party request of any kind. Fonts, styles and scripts are all self-hosted, so any page contacts this site’s domain only. A single light/dark display preference is stored locally by the browser, and is removed when browser data is cleared.
 
 <div class="grid cards" markdown>
 
@@ -17,7 +19,7 @@ icon: lucide/info
 
     Handbook editor version: 0101 (0114 revision in progress)
 
-    Handbook edited: 20261227
+    Handbook edited: 20261228
 
     Current editors: HamSter
 

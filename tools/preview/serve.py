@@ -70,6 +70,7 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import binascii
 import http.server
 import json
 import os
@@ -121,13 +122,48 @@ BOOT = "import runpy,sys; sys.path.insert(0, {0!r}); runpy.run_path({1!r}, run_n
 #: 正在重建时右下角挂一条提示，免得页面毫无动静、看着像卡住。
 #: EventSource 起不来（老浏览器、代理掐长连接）就退回原来的轮询。
 REFRESH_JS = (
-    b'<script>(function(){var c=null,tip=null;'
+    b'<script>(function(){var c=null,tip=null,busyNow=false,allowUnload=false,modal=null;'
     b'function mark(busy){'
+    b' busyNow=!!busy;'
+    b' if(!busy&&modal){modal.remove();modal=null;}'
     b' if(busy&&!tip){tip=document.createElement("div");tip.textContent="\\u6b63\\u5728\\u91cd\\u5efa\\u2026";'
     b'  tip.style.cssText="position:fixed;right:1rem;bottom:1rem;z-index:99;padding:.4rem .75rem;'
     b'  border-radius:.3rem;background:#526cfe;color:#fff;font-size:.75rem;opacity:.92";'
     b'  document.body.appendChild(tip);}'
     b' if(!busy&&tip){tip.remove();tip=null;}}'
+    b'/* rebuild in progress: pop a small dialog before leaving via link / F5 / address bar */'
+    b'function guardLeave(href){'
+    b' if(modal)return;'
+    b' modal=document.createElement("div");'
+    b' modal.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);'
+    b'  display:flex;align-items:center;justify-content:center;padding:1rem";'
+    b' modal.innerHTML=\'<div style="max-width:24rem;width:100%;background:#1e2430;color:#e6e9ef;'
+    b'  border:1px solid #3b4557;border-radius:.6rem;padding:1.2rem 1.4rem;box-shadow:0 12px 40px rgba(0,0,0,.45);'
+    b'  font:14px/1.6 system-ui,sans-serif">\'+'
+    b'  \'<strong style="display:block;font-size:1rem;margin-bottom:.5rem">\\u7ad9\\u70b9\\u6b63\\u5728\\u91cd\\u5efa</strong>\'+'
+    b'  \'<p style="margin:0 0 1rem;opacity:.85">\\u7ad9\\u70b9\\u6b63\\u5728\\u91cd\\u5efa\\uff0c\\u8bf7\\u7a0d\\u7b49\\u91cd\\u5efa\\u5b8c\\u6210\\u540e\\u518d\\u5237\\u65b0\\u6216\\u8df3\\u8f6c\\uff0c\\u4ee5\\u514d\\u770b\\u5230 404\\u3002</p>\'+'
+    b'  \'<div style="display:flex;gap:.6rem;justify-content:flex-end">\'+'
+    b'  \'<button type="button" data-act="stay" style="padding:.4rem .9rem;border-radius:.35rem;'
+    b'   border:1px solid #526cfe;background:#526cfe;color:#fff;cursor:pointer">\\u7559\\u4e0b\\u7b49\\u5f85</button>\'+'
+    b'  \'<button type="button" data-act="go" style="padding:.4rem .9rem;border-radius:.35rem;'
+    b'   border:1px solid #4b5567;background:transparent;color:inherit;cursor:pointer">\\u4ecd\\u7136\\u79bb\\u5f00</button>\'+'
+    b'  \'</div></div>\';'
+    b' modal.querySelector(\'[data-act="stay"]\').onclick=function(){modal.remove();modal=null;};'
+    b' modal.querySelector(\'[data-act="go"]\').onclick=function(){allowUnload=true;'
+    b'  if(href)location.href=href;else location.reload();};'
+    b' document.body.appendChild(modal);}'
+    b'document.addEventListener("click",function(e){'
+    b' if(!busyNow||allowUnload||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;'
+    b' var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
+    b' if(!a||a.target==="_blank"||a.hasAttribute("download"))return;'
+    b' var href=a.getAttribute("href");'
+    b' if(!href||href.charAt(0)==="#"||/^(javascript|mailto|tel):/i.test(href))return;'
+    b' e.preventDefault();e.stopPropagation();guardLeave(a.href);'
+    b'},true);'
+    b'window.addEventListener("beforeunload",function(e){'
+    b' if(!busyNow||allowUnload)return;'
+    b' e.preventDefault();e.returnValue="";return "";'
+    b'});'
     b'function swap(){'
     b' fetch(location.href,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){'
     b'  var doc=new DOMParser().parseFromString(t,"text/html");'
@@ -135,12 +171,12 @@ REFRESH_JS = (
     b'  var here=document.querySelector("article.md-content__inner");'
     b'  var y=window.scrollY;'
     b'  if(fresh&&here){here.innerHTML=fresh.innerHTML;window.scrollTo(0,y);}'
-    b'  else location.reload();'
+    b'  else{allowUnload=true;location.reload();}'
     b'  /* versioned stylesheet href: follow the fresh one so CSS updates too */'
     b'  var fl=doc.querySelector(\'link[href*="extra.css"]\');'
     b'  var hl=document.querySelector(\'link[href*="extra.css"]\');'
     b'  if(fl&&hl&&fl.getAttribute("href")!==hl.getAttribute("href"))hl.setAttribute("href",fl.getAttribute("href"));'
-    b' }).catch(function(){location.reload()});}'
+    b' }).catch(function(){allowUnload=true;location.reload();});}'
     b'function apply(d){'
     b' if(window.__RWR_EDIT_LOCK__){window.__RWR_EDIT_PENDING__=d.v;return;}'
     b' mark(!!d.busy);'
@@ -150,7 +186,8 @@ REFRESH_JS = (
     b' /* pages with in-page search rebuild their widgets on load only: reload those */'
     b' /* viewer.js sits in <head>: swap() can never refresh it, so 3D pages must'
     b'    do a full reload or they keep running the script from page load time. */'
-    b' if(document.querySelector(".ts-search")||document.querySelector(\'script[src*="viewer.js"]\')){location.reload();return;}'
+    b' if(document.querySelector(".ts-search")||document.querySelector(\'script[src*="viewer.js"]\'))'
+    b' {allowUnload=true;location.reload();return;}'
     b' swap();}'
     b'var es=null;'
     b'if(window.EventSource){'
@@ -248,6 +285,40 @@ def mtime(path: Path) -> float:
         return 0.0
 
 
+def tree_stamp(root: Path) -> tuple[int, int]:
+    """目录下最新的文件修改时间（纳秒）与文件数。"""
+    newest = 0
+    count = 0
+    stack = [str(root)]
+    while stack:
+        try:
+            with os.scandir(stack.pop()) as entries:
+                for entry in entries:
+                    try:
+                        if entry.is_dir(follow_symlinks=False):
+                            stack.append(entry.path)
+                        else:
+                            count += 1
+                            t = entry.stat(follow_symlinks=False).st_mtime_ns
+                            if t > newest:
+                                newest = t
+                    except OSError:
+                        pass
+        except OSError:
+            pass
+    return newest, count
+
+
+def site_stamp() -> int:
+    """`site/` 下最新的文件修改时间（纳秒）。
+
+    常驻构建器的**增量轮不打印「No issues found」**（那句只在首轮/全量构建时
+    出现），所以光靠 stdout 判断「这一轮建完了」会次次等满超时、退回全量。
+    增量轮一定会把变了的产物写进 site/，盯住最新 mtime 就是可靠的完成信号。
+    """
+    return tree_stamp(SITE)[0]
+
+
 class Builder:
     """常驻构建器：借 `zensical serve` 的**增量**能力，只让它写 site/。
 
@@ -267,11 +338,17 @@ class Builder:
         self.proc: subprocess.Popen | None = None
         self.done = 0            # 完成的构建轮数（数日志里那句收尾）
         self.tail: list[str] = []  # 最近几行输出，起不来时打给人看
-        self.disabled = False    # 起不来或超时没动静，就别再试了
+        self.disabled = False    # 起不来或超时没动静，先歇一会儿再试（见 retry_at）
+        self.retry_at = 0.0      # 冷却到这个时刻才允许重试，避免每轮都干等
 
     # ── 起停 ──────────────────────────────────────────────────────────────
     def alive(self) -> bool:
         return self.proc is not None and self.proc.poll() is None
+
+    def disable(self, cooldown: float = 30.0) -> None:
+        self.stop()
+        self.disabled = True
+        self.retry_at = time.time() + cooldown
 
     def start(self, timeout: float = 90.0) -> bool:
         """起进程并等它第一轮构建完（起来就顺手把整个 site/ 建出来）。"""
@@ -290,7 +367,7 @@ class Builder:
             )
         except OSError as exc:
             print(f"  ! 构建器起不来（{exc}），退回每轮全量构建", flush=True)
-            self.disabled = True
+            self.disable()
             return False
         atexit.register(self.stop)
         threading.Thread(target=self._read, daemon=True).start()
@@ -299,8 +376,7 @@ class Builder:
             for line in self.tail:
                 print(f"    | {line}", flush=True)
             print("  ! 构建器没起来或没建完，退回每轮全量构建", flush=True)
-            self.stop()
-            self.disabled = True
+            self.disable()
         return ok
 
     def _read(self) -> None:
@@ -329,27 +405,42 @@ class Builder:
             self.proc.kill()
 
     # ── 等一轮构建 ────────────────────────────────────────────────────────
-    def wait_build(self, since: int, timeout: float = 30.0, settle: float = 0.3) -> bool:
+    def wait_build(self, since: int, timeout: float = 30.0, settle: float = 0.3,
+                   site_before: int | None = None) -> bool:
         """等「又有构建收尾了」，并且再静 0.3 秒没有下一轮。
 
         为什么要 settle：生成器写 docs/ 不是一瞬间（docsgen 0.37 秒 + navgen
         0.25 秒），构建器可能在写到一半时就起过一轮。等它静下来，才不会把
         读到半套 docs/ 的那一轮当成最终结果推给浏览器。
+
+        两个完成信号取其一：stdout 的 BUILD_DONE（首轮/全量构建会打），或
+        site/ 产物变新（增量轮不打收尾行，只能靠文件变化感知，见 site_stamp）。
         """
         t0 = time.time()
         seen = self.done
+        site_seen = site_before
         last = time.time()
+        has_progress = False
         while True:
+            progress = False
             if self.done > seen:
                 seen = self.done
+                progress = True
+            if site_before is not None:
+                now_stamp = site_stamp()
+                if now_stamp > site_seen:
+                    site_seen = now_stamp
+                    progress = True
+            if progress:
                 last = time.time()
-            elif seen > since and time.time() - last >= settle:
+                has_progress = True
+            elif has_progress and time.time() - last >= settle:
                 return True
             if not self.alive():
                 return False
             if time.time() - t0 >= timeout:
-                return seen > since
-            time.sleep(0.05)
+                return has_progress
+            time.sleep(0.08 if site_before is not None else 0.05)
 
 
 def process_name(pid: str) -> str:
@@ -430,6 +521,10 @@ def rebuild(tag: str = "") -> bool:
     # 就起了一轮，那一轮的收尾也要算进来（wait_build 的 settle 会等它把后面
     # 几笔也收完）。
     since = builder.done
+    # 基线必须在生成器**之前**取：常驻构建器可能盯着 docs/ 在 docsgen 收尾时
+    # 就把 site/ 增量写完了，取晚了会把「构建后」当基线，后面永远等不到变化。
+    site_before = site_stamp()
+    docs_before = tree_stamp(PROJECT / "docs")
 
     for step in gen_steps():
         done = run(step)
@@ -439,16 +534,27 @@ def rebuild(tag: str = "") -> bool:
             print("× 生成失败，改好之后会自动重试", flush=True)
             return False
 
+    # 手写层只动了 mtime、内容其实没变（例如按 Ctrl+S 没改字）：docs/ 与 site/
+    # 都无变化，常驻构建器不会有活干，别干等 30 秒后误判它超时。
+    if tree_stamp(PROJECT / "docs") == docs_before and site_stamp() == site_before:
+        with lock:
+            state["v"] += 1
+            version = state["v"]
+        publish()
+        print(f"✓ 没有实际改动（第 {version} 版，跳过构建）", flush=True)
+        return True
+
     print(f"… 正在重建站点{tag}", flush=True)
     t_start = time.time()
     publish()  # 立刻让页面挂出「正在重建…」，别让页面看着像卡住
 
-    if builder.alive() or builder.start():
-        ok = builder.wait_build(since, timeout=30)
+    if builder.disabled and time.time() >= builder.retry_at:
+        builder.disabled = False  # 过了冷却期，再给增量通道一次机会
+    if builder.alive() or builder.start(timeout=25):
+        ok = builder.wait_build(since, timeout=30, site_before=site_before)
         if not ok:
             print("  ! 常驻构建器 30 秒没动静，改回全量构建", flush=True)
-            builder.stop()
-            builder.disabled = True
+            builder.disable()
             ok = full_build()
     else:
         ok = full_build()
@@ -635,26 +741,39 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path_only = self.path.split("?")[0]
-        if path_only != "/__edit/save":
+        if path_only not in ("/__edit/save", "/__edit/images", "/__edit/images/delete"):
             self.send_error(404)
             return
         try:
             length = int(self.headers.get("Content-Length") or 0)
-            if length <= 0 or length > 4 * 1024 * 1024:
+            if length <= 0 or length > 32 * 1024 * 1024:
                 raise ValueError("请求体大小不合法")
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            source = payload.get("source")
-            edits = payload.get("edits")
-            if not isinstance(source, str) or not isinstance(edits, list):
-                raise ValueError("请求格式不对")
-            result = edit_backend.apply_edits(source, edits[:200])
-        except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            if path_only == "/__edit/save":
+                source = payload.get("source")
+                edits = payload.get("edits")
+                if not isinstance(source, str) or not isinstance(edits, list):
+                    raise ValueError("请求格式不对")
+                result = edit_backend.apply_edits(source, edits[:200],
+                                                  payload.get("deleteImage"))
+            elif path_only == "/__edit/images":
+                result = edit_backend.save_image(payload.get("name", ""),
+                                                 payload.get("data", ""))
+            else:
+                result = edit_backend.delete_image(payload.get("name", ""))
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError,
+                binascii.Error) as exc:
             result = {"ok": False, "error": str(exc), "results": []}
         body = json.dumps(result, ensure_ascii=False).encode("utf-8")
         self._serve_bytes(body, "application/json; charset=utf-8")
 
     def do_GET(self) -> None:
         path_only = self.path.split("?")[0]
+        if path_only == "/__edit/images":
+            result = {"ok": True, **edit_backend.list_images()}
+            self._serve_bytes(json.dumps(result, ensure_ascii=False).encode("utf-8"),
+                              "application/json; charset=utf-8")
+            return
         if path_only == "/__edit/ui.js":
             self._serve_bytes((PREVIEW / "edit-ui.js").read_bytes(),
                               "application/javascript; charset=utf-8")
@@ -685,6 +804,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
 
         path = self.translate_path(self.path)
+        # 构建器重建 site/ 时会先清空再写，手动刷新撞上空窗期会看到 404。
+        # 页面请求先稍等构建完成，别立刻把 404 甩给浏览器。
+        if not os.path.exists(path) and (path.endswith(".html") or path.endswith(os.sep)):
+            for attempt in range(30):
+                with lock:
+                    busy = bool(state["busy"])
+                if not busy and attempt >= 2:
+                    break
+                time.sleep(0.1)
+                if os.path.exists(path):
+                    break
         if os.path.isdir(path):
             if not self.path.endswith("/"):
                 self.send_response(301)
@@ -825,6 +955,7 @@ def main() -> int:
     builder = Builder(builder_port)
     if not builder_port:
         builder.disabled = True
+        builder.retry_at = float("inf")  # 内部端口全被占，别再试
 
     print(f"项目：{PROJECT}", flush=True)
     print(f"解释器：{PY}", flush=True)

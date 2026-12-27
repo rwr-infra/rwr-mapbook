@@ -15,6 +15,9 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
+import os
 import re
 from pathlib import Path
 
@@ -24,6 +27,10 @@ import versions
 ROOT = langs.ROOT
 CONTENT = langs.CONTENT
 DEFAULT_LANG = langs.DEFAULT_LANG
+IMG_DIR = ROOT / "docs" / "assets" / "img"
+IMG_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:png|jpg|jpeg|webp|gif)$", re.I)
+IMG_TOKEN_PREFIX = "\x02IMG:"   # 图片在可见文本里的占位记号，与真实文字不会撞
+IMG_TOKEN_SUFFIX = "\x02"
 
 #: plain_view 里用来隔开行/单元格的哨兵。它们不会出现在 needle 里，
 #: 因此 `plain.find(needle)` 天然不可能跨行或跨单元格误配。
@@ -118,6 +125,24 @@ def page_source(html_rel: str) -> dict:
 
 def _disabled(reason: str) -> dict:
     return {"source": None, "enabled": False, "reason": reason}
+
+
+def _img_token(md: str) -> str:
+    """把图片 markdown 转成 plain_view / inline_plain 共用的可见占位记号。"""
+    m = re.search(r"!\[[^\]]*\]\([^)]*?assets/img/([^/?#\s]+)\)", md)
+    if not m:
+        return ""
+    return IMG_TOKEN_PREFIX + m.group(1) + IMG_TOKEN_SUFFIX
+
+
+def _img_indices(a: int, b: int, n: int) -> list[int]:
+    """把图片占位记号的 n 个字符单调映射到源文件里 ![...](...) 的 [a, b) 区间。"""
+    if n <= 1:
+        return [a]
+    d = max(0, b - a - 1)
+    if d >= n - 1:
+        return [a + (k * d) // (n - 1) for k in range(n)]
+    return [min(a + k, b - 1) for k in range(n)]
 
 
 def resolve_source(source_rel: str) -> Path:
@@ -233,7 +258,13 @@ def plain_view(text: str) -> tuple[str, list[int]]:
                 continue
             if kind == "link":
                 if tok.group(0).startswith("!"):
-                    continue  # 图片没有可见文字
+                    # 图片在编辑态里是一个可删的块：给一个占位记号，让删图差分
+                    # 能精确落到源文件里的 ![...](...) 整段上
+                    token = _img_token(tok.group(0))
+                    for ch, src in zip(token, _img_indices(a, b, len(token))):
+                        out.append(ch)
+                        idx.append(src)
+                    continue
                 label = tok.group("label") or ""
                 at = a + 1
                 for ch in label:
@@ -305,7 +336,10 @@ def inline_plain(s: str) -> str:
             out.append(BR_SEP)
             continue
         if kind == "link":
-            out.append(tok.group("label") or "")
+            if tok.group(0).startswith("!"):
+                out.append(_img_token(tok.group(0)))
+            else:
+                out.append(tok.group("label") or "")
             continue
         if kind == "code":
             out.append(tok.group("codebody") or "")
@@ -354,6 +388,11 @@ def inline_plain_segments(parts: list[str]) -> tuple[str, int, int]:
             continue
         if kind == "br":
             emit(BR_SEP, -1, seg)
+            continue
+        if kind == "link" and tok.group(0).startswith("!"):
+            token = _img_token(tok.group(0))
+            for k, ch in enumerate(token):
+                emit(ch, _img_indices(a, tok.end(), len(token))[k], seg)
             continue
         if kind in ("link", "code"):
             inner = (tok.group("label") if kind == "link" else tok.group("codebody")) or ""
@@ -411,37 +450,112 @@ def render_replacement(new: str) -> str:
 
 # ── 打补丁 ────────────────────────────────────────────────────────────────
 
-def _locate(plain: str, needle: str, context: str, raw: bool = False) -> tuple[int, str]:
-    if not needle:
-        return -1, "没有可定位的文字"
+def _all_hits(haystack: str, needle: str) -> list[int]:
+    """找出 needle 在 haystack 里的所有出现位置（允许重叠）。"""
     hits: list[int] = []
-    at = plain.find(needle)
+    if not needle:
+        return hits
+    at = haystack.find(needle)
     while at >= 0:
         hits.append(at)
-        at = plain.find(needle, at + 1)
+        at = haystack.find(needle, at + 1)
+    return hits
+
+
+def _block_hits(plain: str, ctx: str) -> list[int]:
+    """块原文前缀在 plain 里的出现位置，只保留落在行首的（即真正的块开头）。
+
+    前端的 context 是编辑前所在块的开头文字，所以它出现在 plain 中时必然
+    紧跟在换行哨兵之后；不加这个过滤，块内恰好含有同样文字时会把 dupIndex
+    的序号顶偏。
+    """
+    return [c for c in _all_hits(plain, ctx)
+            if c == 0 or plain[c - 1] == LINE_SEP]
+
+
+def _score_hit(
+    plain: str,
+    pos: int,
+    needle: str,
+    before_len: int,
+    ctx: str,
+    ctx_hits: list[int],
+    prev: str,
+    nxt: str,
+    dup_index: int | None,
+) -> int:
+    """按「文档结构位置」给一个候选命中打分，而不是靠宽窗口里有没有相同文字。
+
+    `context` 是编辑前所在块的原文（前 200 字），`prev` / `next` 是前后相邻
+    可编辑块的原文，`dup_index` 是同原文块里的第几个。三者合起来相当于给这次
+    编辑在文档序列里钉了个坐标，因此同一段文字在源文件里重复多次也能分辨。
+    """
+    block_start = pos - before_len
+    block_end = pos + len(needle)
+    s = 0
+
+    # 1) 所属块前缀：ctx 必须紧贴 block_start 并覆盖到 needle 起点
+    if ctx and ctx_hits:
+        for c in ctx_hits:
+            if c <= block_start + 2 and c + len(ctx) >= pos:
+                dist = max(0, block_start - c)
+                s += 1000 - min(dist, 300)
+                if dup_index is not None and c == ctx_hits[min(dup_index, len(ctx_hits) - 1)]:
+                    s += 500
+                break
+
+    # 2) 前后邻居块锚点
+    if prev:
+        p = plain.rfind(prev, 0, block_start + 1)
+        if p >= 0 and block_start - p <= 600:
+            s += 60 - min(59, (block_start - p) // 10)
+    if nxt:
+        q = plain.find(nxt, block_end)
+        if q >= 0 and q - block_end <= 600:
+            s += 60 - min(59, (q - block_end) // 10)
+
+    # 3) 精确边界贴合（只在正确位置加分，不再用 ±240 的模糊窗口）
+    head, tail = ctx[:24], ctx[-24:]
+    if head and plain[block_start:block_start + len(head)] == head:
+        s += 8
+    if tail and tail in plain[block_start:block_end + 24]:
+        s += 8
+    return s
+
+
+def _locate(
+    plain: str,
+    needle: str,
+    context: str,
+    raw: bool = False,
+    *,
+    before_len: int = 0,
+    prev: str = "",
+    nxt: str = "",
+    dup_index: int | None = None,
+    hit_index: int | None = None,
+) -> tuple[int, str]:
+    if not needle:
+        return -1, "没有可定位的文字"
+    hits = _all_hits(plain, needle)
     if not hits:
         return -1, ("源文件里找不到这段文字（可能是自动生成的数量/按钮文案；"
                     "若页面文字与源文件不同步，请重启预览后再试）")
     if len(hits) == 1:
         return hits[0], ""
+    # 全局顺序对齐已经选好了第几个命中，直接用
+    if hit_index is not None and 0 <= hit_index < len(hits):
+        return hits[hit_index], ""
 
-    # 多处命中时，用整段原文的前后片段给附近窗口打分，挑出最贴的一处。
     ctx = context if raw else normalize(context)
-    head, tail = ctx[:24], ctx[-24:]
-
-    def score(pos: int) -> int:
-        lo, hi = max(0, pos - 240), min(len(plain), pos + len(needle) + 240)
-        win = plain[lo:hi]
-        s = 0
-        if head and head in win:
-            s += 4
-        if tail and tail in win:
-            s += 4
-        if ctx and ctx in win:
-            s += 3
-        return s
-
-    ranked = sorted(((score(p), i, p) for i, p in enumerate(hits)), reverse=True)
+    ctx_hits = _block_hits(plain, ctx)
+    prev = prev if raw else normalize(prev)
+    nxt = nxt if raw else normalize(nxt)
+    ranked = sorted(
+        ((_score_hit(plain, p, needle, before_len, ctx, ctx_hits, prev, nxt, dup_index),
+          i, p) for i, p in enumerate(hits)),
+        reverse=True,
+    )
     if ranked[0][0] > 0 and (len(ranked) == 1 or ranked[0][0] > ranked[1][0]):
         return ranked[0][2], ""
     return -1, f"源文件里有 {len(hits)} 处相同文字，没法确定改哪一处；多选中一点上下文再保存"
@@ -477,7 +591,12 @@ def _apply_code(text: str, edit: dict) -> tuple[str, str]:
 
     needle = before + old + after
     plain, idx = plain_view(text)
-    at, err = _locate(plain, needle, context, raw=True)
+    at, err = _locate(
+        plain, needle, context, raw=True,
+        before_len=len(before),
+        prev=edit.get("prev", ""), nxt=edit.get("next", ""),
+        dup_index=edit.get("dupIndex"), hit_index=edit.get("_hit_index"),
+    )
     if err:
         return text, err
     old_start = at + len(before)
@@ -579,7 +698,12 @@ def _apply_one(text: str, edit: dict) -> tuple[str, str]:
     context = normalize(edit.get("context", ""))
 
     plain, idx = plain_view(text)
-    at, err = _locate(plain, needle, context)
+    at, err = _locate(
+        plain, needle, context,
+        before_len=rel_start,
+        prev=edit.get("prev", ""), nxt=edit.get("next", ""),
+        dup_index=edit.get("dupIndex"), hit_index=edit.get("_hit_index"),
+    )
     if err:
         return text, err
 
@@ -608,9 +732,10 @@ def _apply_one(text: str, edit: dict) -> tuple[str, str]:
             raw_start = raw_end = idx[old_start]
         else:
             return text, "这段修改落在了不可编辑的位置"
-        # 检查被吃掉的间隙里没有链接/其它标签（<br> 与行内格式标签除外）
+        # 检查被吃掉的间隙里没有链接/其它标签（<br>、行内格式标签与图片除外）
         gap = re.sub(r"<br\s*/?>|</?(?:strong|em|del|code|b|i|s)\b[^>]*>", "",
                      text[raw_start:raw_end])
+        gap = re.sub(r"!\[[^\]]*\]\([^)]*?assets/img/[^)]+\)", "", gap)
         if "<" in gap or "](" in gap or "://" in gap:
             return text, "这段修改跨了链接或标签，请只改文字部分"
     else:
@@ -824,8 +949,172 @@ def _insert_block(text: str, edit: dict) -> tuple[str, str]:
     return "".join(full_raw[:fm]) + "".join(new_lines), ""
 
 
-def apply_edits(source_rel: str, edits: list[dict]) -> dict:
-    """把一组差分原子地写回同一个 content/ 源文件。"""
+# ── 统一图片库：docs/assets/img/ ──────────────────────────────────────────
+
+def _check_img_name(name: str) -> str:
+    name = (name or "").strip()
+    if not IMG_NAME_RE.match(name) or "/" in name or "\\" in name:
+        raise ValueError("图片名不合法（只允许字母/数字/点/横杠/下划线，扩展名限 png/jpg/jpeg/webp/gif）")
+    return name
+
+
+def image_refs(name: str) -> int:
+    """统计全站 content/ 里引用 ../assets/img/<name> 的次数（所有语言/版本）。"""
+    needle = ("../assets/img/" + _check_img_name(name)).encode("utf-8")
+    count = 0
+    for path in CONTENT.rglob("*.md"):
+        count += path.read_bytes().count(needle)
+    return count
+
+
+def list_images() -> dict:
+    """返回统一图片库的清单与下一个顺延编号。"""
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
+    # 一次性读完 content/，避免每张图都把 33 篇源文件重读一遍
+    corpus = b"\n".join(p.read_bytes() for p in CONTENT.rglob("*.md"))
+    items = []
+    max_num = 0
+    width = 3
+    for path in IMG_DIR.iterdir():
+        if not path.is_file() or not IMG_NAME_RE.match(path.name):
+            continue
+        stem = path.stem
+        if stem.isdigit():
+            max_num = max(max_num, int(stem))
+            width = max(width, len(stem))
+        refs = corpus.count(("../assets/img/" + path.name).encode("utf-8"))
+        items.append({"name": path.name, "size": path.stat().st_size, "refs": refs})
+    def sort_key(it):
+        s = Path(it["name"]).stem
+        return (0, int(s), it["name"]) if s.isdigit() else (1, 0, it["name"])
+    items.sort(key=sort_key)
+    return {"images": items, "dir": "docs/assets/img",
+            "next": f"{max_num + 1:0{width}d}.png"}
+
+
+def save_image(name: str, data_b64: str, overwrite: bool = False) -> dict:
+    """把前端上传的图片写进统一图片库，默认按编号顺延命名。"""
+    name = _check_img_name(name)
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
+    dest = IMG_DIR / name
+    if dest.exists() and not overwrite:
+        raise ValueError(f"图片 {name} 已存在，请换一个名字")
+    raw = base64.b64decode(data_b64 or "", validate=True)
+    if not raw or len(raw) > 20 * 1024 * 1024:
+        raise ValueError("图片为空或超过 20 MB")
+    # 原子写盘，别让热更新看到半截文件
+    tmp = IMG_DIR / (name + ".tmp")
+    with tmp.open("wb") as fh:
+        fh.write(raw)
+    os.replace(tmp, dest)
+    return {"ok": True, "name": name, "url": "/assets/img/" + name,
+            "size": len(raw), "refs": 0}
+
+
+def delete_image(name: str) -> dict:
+    """仅在全站已无引用时删除图片文件。"""
+    name = _check_img_name(name)
+    n = image_refs(name)
+    if n:
+        return {"ok": False, "deleted": False, "refs": n,
+                "error": f"该图片还有 {n} 处引用，文件未删除"}
+    path = IMG_DIR / name
+    if not path.is_file():
+        return {"ok": True, "deleted": False, "refs": 0}
+    path.unlink()
+    return {"ok": True, "deleted": True, "refs": 0}
+
+
+def _edit_needle(item: dict) -> tuple[str, int, bool]:
+    """返回 (needle, before 的可见长度, 是否代码块原文)。"""
+    if item.get("kind") == "code":
+        before = (item.get("before", "") or "").replace("\r\n", "\n")
+        old = (item.get("old", "") or "").replace("\r\n", "\n")
+        after = (item.get("after", "") or "").replace("\r\n", "\n")
+        return before + old + after, len(before), True
+    needle, rel_start, _ = inline_plain_segments(
+        [item.get("before", ""), item.get("old", "") or "", item.get("after", "")]
+    )
+    return needle, rel_start, False
+
+
+def _plan_hits(edits: list[dict], plain: str) -> None:
+    """按 DOM 顺序给同一批文本编辑做全局单调对齐，写入每条的 _hit_index。
+
+    编辑块在页面上的先后顺序与源文件一致，因此它们落在 plain 里的命中位置
+    必须严格递增。把所有候选做一次动态规划，就能在「4 处相同文字同时被改」
+    这类场景下按顺序一一对应，而不是逐条各猜各的。
+    """
+    items = []
+    for e in edits:
+        if not isinstance(e, dict):
+            continue
+        kind = e.get("kind")
+        if kind in ("insert", "admonition", "admonition-update", "adm-body"):
+            continue
+        if kind == "cell" and not (e.get("old") or ""):
+            continue
+        if (e.get("old", "") or "") == (e.get("new", "") or ""):
+            continue
+        if not isinstance(e.get("order"), int) or e["order"] < 0:
+            continue
+        items.append(e)
+    if len(items) < 2:
+        return
+    items.sort(key=lambda e: e["order"])
+
+    cands: list[list[tuple[int, int, int]]] = []
+    for e in items:
+        needle, before_len, raw = _edit_needle(e)
+        hits = _all_hits(plain, needle)
+        ctx = (e.get("context") or "") if raw else normalize(e.get("context", ""))
+        ctx_hits = _block_hits(plain, ctx)
+        prev = (e.get("prev") or "") if raw else normalize(e.get("prev", ""))
+        nxt = (e.get("next") or "") if raw else normalize(e.get("next", ""))
+        dup = e.get("dupIndex")
+        dup = dup if isinstance(dup, int) else None
+        cands.append([
+            (i, _score_hit(plain, p, needle, before_len, ctx, ctx_hits, prev, nxt, dup), p)
+            for i, p in enumerate(hits)
+        ])
+    if any(not c for c in cands):
+        return
+
+    dp: list[list[int | None]] = []
+    par: list[list[int]] = []
+    for i, cl in enumerate(cands):
+        cur_dp: list[int | None] = []
+        cur_par: list[int] = []
+        for j, (_, sc, pos) in enumerate(cl):
+            if i == 0:
+                cur_dp.append(sc)
+                cur_par.append(-1)
+            else:
+                best, bp = None, -1
+                for k, psc in enumerate(dp[i - 1]):
+                    if psc is None or cands[i - 1][k][2] >= pos:
+                        continue
+                    if best is None or psc > best:
+                        best, bp = psc, k
+                cur_dp.append(None if best is None else best + sc)
+                cur_par.append(bp)
+        dp.append(cur_dp)
+        par.append(cur_par)
+
+    last = max(range(len(dp[-1])),
+               key=lambda j: dp[-1][j] if dp[-1][j] is not None else -10 ** 18)
+    if dp[-1][last] is None:
+        return
+    j = last
+    for i in range(len(items) - 1, -1, -1):
+        items[i]["_hit_index"] = cands[i][j][0]
+        j = par[i][j]
+        if j < 0:
+            break
+
+
+def apply_edits(source_rel: str, edits: list[dict], delete_img: dict | None = None) -> dict:
+    """把一组差分原子地写回同一个 content/ 源文件，可选顺带清掉无引用的图片文件。"""
     try:
         path = resolve_source(source_rel)
     except (ValueError, FileNotFoundError) as exc:
@@ -833,34 +1122,65 @@ def apply_edits(source_rel: str, edits: list[dict]) -> dict:
 
     original = path.read_text(encoding="utf-8")
     current = original
-    results: list[dict] = []
-    for item in edits:
+    results: list[dict] = [{"ok": True, "error": ""}] * len(edits)
+    structural = ("insert", "admonition", "admonition-update", "adm-body")
+    text_indices: list[int] = []
+
+    # ① 结构性编辑先按原顺序应用
+    for idx, item in enumerate(edits):
         if not isinstance(item, dict):
             continue
+        kind = item.get("kind")
+        if kind in structural:
+            if kind in ("admonition", "insert"):
+                current, err = _insert_block(current, item)
+            elif kind == "admonition-update":
+                current, err = _update_admonition(current, item)
+            else:
+                current, err = _insert_adm_body(current, item)
+            results[idx] = {"ok": not err, "error": err}
+        else:
+            text_indices.append(idx)
+
+    # ② 基于当前文本做全局顺序对齐，消解重复文字的歧义
+    text_edits = [edits[i] for i in text_indices]
+    plain, _ = plain_view(current)
+    _plan_hits(text_edits, plain)
+
+    # ③ 文本编辑按文档顺序倒序应用：先改后面的，前面的命中序号不会漂移
+    ordered = sorted(
+        zip(text_indices, text_edits),
+        key=lambda pair: pair[1].get("order", -1)
+        if isinstance(pair[1].get("order"), int) else -1,
+        reverse=True,
+    )
+    for idx, item in ordered:
         kind = item.get("kind")
         if kind == "code":
             current, err = _apply_code(current, item)
         elif kind == "cell" and not (item.get("old") or ""):
             current, err = _apply_cell(current, item)
-        elif kind in ("admonition", "insert"):
-            current, err = _insert_block(current, item)
-        elif kind == "admonition-update":
-            current, err = _update_admonition(current, item)
-        elif kind == "adm-body":
-            current, err = _insert_adm_body(current, item)
         else:
             current, err = _apply_one(current, item)
-        results.append({"ok": not err, "error": err})
+        results[idx] = {"ok": not err, "error": err}
 
     failed = [r["error"] for r in results if not r["error"] == ""]
     if failed:
         # 整批放弃：不写半截改动
         return {"ok": False, "error": "；".join(dict.fromkeys(failed)), "results": results}
 
-    if current == original:
-        return {"ok": True, "changed": False, "file": source_rel, "results": results}
-
-    # 按 LF 写回（Windows 上 Path.write_text 默认会把 \n 变成 \r\n，弄脏 sha）
-    with path.open("w", encoding="utf-8", newline="") as fh:
-        fh.write(current)
-    return {"ok": True, "changed": True, "file": source_rel, "results": results}
+    if current != original:
+        # 按 LF 写回（Windows 上 Path.write_text 默认会把 \n 变成 \r\n，弄脏 sha）
+        with path.open("w", encoding="utf-8", newline="") as fh:
+            fh.write(current)
+    res = {"ok": True, "changed": current != original, "file": source_rel, "results": results}
+    if delete_img and isinstance(delete_img, dict) and delete_img.get("confirm"):
+        try:
+            img = delete_image(name=delete_img.get("name", ""))
+        except ValueError as exc:
+            img = {"ok": False, "error": str(exc)}
+        res["imageDeleted"] = bool(img.get("deleted"))
+        res["imageRefs"] = img.get("refs", 0)
+        if not img.get("ok"):
+            res["imageError"] = img.get("error")
+    return res

@@ -1,7 +1,7 @@
 /* Inter（正文）与 JetBrains Mono（等宽）。
    自托管：由 Google Fonts 的 latin / latin-ext 两个子集下载而来。
 
-   为什么自托管：本站有「数据隐私」页声明不收集任何使用信息。若继续从
+   为什么自托管：本站「关于」页第一行声明不收集任何使用信息。若继续从
    fonts.googleapis.com / fonts.gstatic.com 拉字体，每个访客的 IP 都会交给
    Google，那句话就不成立。字体只保留 latin 与 latin-ext —— 中文由系统字体
    渲染（Inter 本来就不含汉字），因此没必要下 cyrillic / greek / vietnamese 那几套。

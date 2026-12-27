@@ -1,8 +1,8 @@
 ---
 title: "Wall E & Platform E"
 description: "Normal walls and special walls, including notes on what destroys them."
-source_sha256: 3f3cb61417047bd0ce39e4ee8b39ce9e45bcabd80016dbaa5a62cb02a19dbba9
-translated: 2026-12-27
+source_sha256: 811de96d15f9a56fde14e288de6c0bc16f1e53a2e489ad8dc2c51922df5f5836
+translated: 2026-12-28
 nav_label: "Wall E & Platform E"
 icon: lucide/box
 ---
@@ -17,7 +17,7 @@ icon: lucide/box
 
 
 
-!!! warning "Platform previews are not in yet — hold on, the plan is a preview toggle."
+!!! warning "The wall and platform previews are still being worked out — a 3D preview like the one for buildings will come later."
 
 <p class="kicker">TABLES · <!--count--> items</p>
 
@@ -34,87 +34,87 @@ icon: lucide/box
 
 | Preview | Name | Notes |
 | --- | --- | --- |
-| ![](../assets/tables/wall-e/001.png) | Armory wall 1<br>template = ArmoryWall1 | Does the FOV see through it:<br>Can you climb over it:<br>Can you shoot over it:<br>Do normal bullets pass through, and at what threshold:<br>Threshold for being destroyed by a vehicle running it over:<br>Threshold for being destroyed by an explosion: |
-| ![](../assets/tables/wall-e/003.png) | Barbed wire 1<br>template = BarbedWire1 |  |
-| ![](../assets/tables/wall-e/005.png) | Barbed wire 2<br>template = BarbedWire2 |  |
-| ![](../assets/tables/wall-e/007.png) | Barbed wire fence<br>template = BarbedWireFence1 |  |
-| ![](../assets/tables/wall-e/009.png) | Barbed wire wall<br>template = BarbwireWall1 |  |
-| ![](../assets/tables/wall-e/011.png) | Brick wall 1<br>template = BrickWall1 |  |
-| ![](../assets/tables/wall-e/013.png) | Brick wall 2<br>template = BrickWall2 |  |
-| ![](../assets/tables/wall-e/015.png) | Brick wall 3<br>template = BrickWall3 |  |
-| ![](../assets/tables/wall-e/017.png) | Brick wall ruin<br>template = BrickWallRuin |  |
-| ![](../assets/tables/wall-e/019.png) | Cliff wall 1<br>template = CliffWall1 |  |
-| ![](../assets/tables/wall-e/021.png) | Cliff wall 2<br>template = CliffWall2 |  |
-| ![](../assets/tables/wall-e/023.png) | Compound wall 1<br>template = CompoundWall1 |  |
-| ![](../assets/tables/wall-e/025.png) | Destructible compound wall 1<br>template = CompoundWallDestructible1 | "Destructible" means destructible in code; normal play cannot break it |
-| ![](../assets/tables/wall-e/027.png) | Zebra-striped fence<br>template = CorrugatedFence |  |
-| ![](../assets/tables/wall-e/029.png) | Farm fence 1<br>template = FarmFence1 |  |
-| ![](../assets/tables/wall-e/031.png) | Farm fence 2<br>template = FarmFence2 |  |
-| ![](../assets/tables/wall-e/033.png) | Garden wall 1<br>template = GardenWall1 |  |
-| ![](../assets/tables/wall-e/035.png) | Hedgerow wall 1<br>template = HedgerowWall1 |  |
-| ![](../assets/tables/wall-e/037.png) | My brick wall 3<br>template = MyBrickWall3 |  |
-| ![](../assets/tables/wall-e/039.png) | Picket fence 1<br>template = PicketFence1 |  |
-| ![](../assets/tables/wall-e/041.png) | Picket fence 2<br>template = PicketFence2 |  |
-| ![](../assets/tables/wall-e/043.png) | Platform fence 1<br>template = PlatformFence1 |  |
-| ![](../assets/tables/wall-e/045.png) | Platform fence 2<br>template = PlatformFence2 |  |
-| ![](../assets/tables/wall-e/047.png) | Pool wall<br>template = PoolWall |  |
-| ![](../assets/tables/wall-e/049.png) | Rock mesh wall<br>template = RockMeshWall | Collision box changes with the matching rock<br>![](../assets/tables/wall-e/050.jpg) |
-| ![](../assets/tables/wall-e/052.png) | Sandbag wall 1<br>template = SandbagWall1 |  |
-| ![](../assets/tables/wall-e/054.png) | Sandbag wall 2<br>template = SandbagWall2 |  |
-| ![](../assets/tables/wall-e/056.png) | Sandbag wall ruin<br>template = SandbagWallRuin |  |
-| ![](../assets/tables/wall-e/057.png) | Security fence 1<br>template = SecurityFence1 |  |
-| ![](../assets/tables/wall-e/058.png) | Security fence 2<br>template = SecurityFence2 |  |
-| ![](../assets/tables/wall-e/059.png) | Ship fence 1<br>template = ShipFence1 |  |
-| ![](../assets/tables/wall-e/060.png) | Side panel wall 1<br>template = SidePanelWall1 |  |
-| ![](../assets/tables/wall-e/061.png) | Stone wall 1<br>template = StoneWall1 |  |
-| ![](../assets/tables/wall-e/062.png) | Stone wall 2<br>template = StoneWall2 |  |
-| ![](../assets/tables/wall-e/063.png) | Stone wall 3<br>template = StoneWall3 |  |
-| ![](../assets/tables/wall-e/064.png) | Castle stone wall 1<br>template = StoneWallCastle1 |  |
-| ![](../assets/tables/wall-e/065.png) | Castle stone wall 2<br>template = StoneWallCastle2 |  |
-| ![](../assets/tables/wall-e/066.png) | Castle stone wall 3<br>template = StoneWallCastle3 |  |
-| ![](../assets/tables/wall-e/067.png) | Tan city wall 1st<br>template = Tan_CityWall1st |  |
-| ![](../assets/tables/wall-e/068.png) | Tan city window wall 1st<br>template = Tan_CityWall1stWindow |  |
-| ![](../assets/tables/wall-e/069.png) | Tan city wall 2nd<br>template = Tan_CityWall2nd |  |
-| ![](../assets/tables/wall-e/070.png) | Tan city floor wall 2nd<br>template = Tan_CityWall2ndFloor |  |
-| ![](../assets/tables/wall-e/071.png) | Tan city window wall 2nd<br>template = Tan_CityWall2ndWindow |  |
-| ![](../assets/tables/wall-e/072.png) | Tennis fence<br>template = TennisFence |  |
-| ![](../assets/tables/wall-e/073.png) | Tennis net<br>template = TennisNet |  |
-| ![](../assets/tables/wall-e/074.png) | Trench wall 1<br>template = TrenchWall1 |  |
-| ![](../assets/tables/wall-e/075.png) | Trench wall 2<br>template = TrenchWall2 |  |
-| ![](../assets/tables/wall-e/076.png) | Trench wall 3<br>template = TrenchWall3 |  |
-| ![](../assets/tables/wall-e/077.png) | Wood post fence 1<br>template = WoodPostFence1 |  |
+| ![](../assets/img/520.png) | Armory wall 1<br>template = ArmoryWall1 | Does the FOV see through it:<br>Can you climb over it:<br>Can you shoot over it:<br>Do normal bullets pass through, and at what threshold:<br>Threshold for being destroyed by a vehicle running it over:<br>Threshold for being destroyed by an explosion: |
+| ![](../assets/img/522.png) | Barbed wire 1<br>template = BarbedWire1 |  |
+| ![](../assets/img/523.png) | Barbed wire 2<br>template = BarbedWire2 |  |
+| ![](../assets/img/525.png) | Barbed wire fence<br>template = BarbedWireFence1 |  |
+| ![](../assets/img/526.png) | Barbed wire wall<br>template = BarbwireWall1 |  |
+| ![](../assets/img/527.png) | Brick wall 1<br>template = BrickWall1 |  |
+| ![](../assets/img/529.png) | Brick wall 2<br>template = BrickWall2 |  |
+| ![](../assets/img/531.png) | Brick wall 3<br>template = BrickWall3 |  |
+| ![](../assets/img/533.png) | Brick wall ruin<br>template = BrickWallRuin |  |
+| ![](../assets/img/535.png) | Cliff wall 1<br>template = CliffWall1 |  |
+| ![](../assets/img/537.png) | Cliff wall 2<br>template = CliffWall2 |  |
+| ![](../assets/img/538.png) | Compound wall 1<br>template = CompoundWall1 |  |
+| ![](../assets/img/539.png) | Destructible compound wall 1<br>template = CompoundWallDestructible1 | "Destructible" means destructible in code; normal play cannot break it |
+| ![](../assets/img/540.png) | Zebra-striped fence<br>template = CorrugatedFence |  |
+| ![](../assets/img/542.png) | Farm fence 1<br>template = FarmFence1 |  |
+| ![](../assets/img/543.png) | Farm fence 2<br>template = FarmFence2 |  |
+| ![](../assets/img/544.png) | Garden wall 1<br>template = GardenWall1 |  |
+| ![](../assets/img/545.png) | Hedgerow wall 1<br>template = HedgerowWall1 |  |
+| ![](../assets/img/546.png) | My brick wall 3<br>template = MyBrickWall3 |  |
+| ![](../assets/img/547.png) | Picket fence 1<br>template = PicketFence1 |  |
+| ![](../assets/img/549.png) | Picket fence 2<br>template = PicketFence2 |  |
+| ![](../assets/img/551.png) | Platform fence 1<br>template = PlatformFence1 |  |
+| ![](../assets/img/552.png) | Platform fence 2<br>template = PlatformFence2 |  |
+| ![](../assets/img/553.png) | Pool wall<br>template = PoolWall |  |
+| ![](../assets/img/554.png) | Rock mesh wall<br>template = RockMeshWall | Collision box changes with the matching rock<br>![](../assets/img/555.jpg) |
+| ![](../assets/img/556.png) | Sandbag wall 1<br>template = SandbagWall1 |  |
+| ![](../assets/img/557.png) | Sandbag wall 2<br>template = SandbagWall2 |  |
+| ![](../assets/img/559.png) | Sandbag wall ruin<br>template = SandbagWallRuin |  |
+| ![](../assets/img/560.png) | Security fence 1<br>template = SecurityFence1 |  |
+| ![](../assets/img/561.png) | Security fence 2<br>template = SecurityFence2 |  |
+| ![](../assets/img/562.png) | Ship fence 1<br>template = ShipFence1 |  |
+| ![](../assets/img/563.png) | Side panel wall 1<br>template = SidePanelWall1 |  |
+| ![](../assets/img/564.png) | Stone wall 1<br>template = StoneWall1 |  |
+| ![](../assets/img/565.png) | Stone wall 2<br>template = StoneWall2 |  |
+| ![](../assets/img/566.png) | Stone wall 3<br>template = StoneWall3 |  |
+| ![](../assets/img/567.png) | Castle stone wall 1<br>template = StoneWallCastle1 |  |
+| ![](../assets/img/568.png) | Castle stone wall 2<br>template = StoneWallCastle2 |  |
+| ![](../assets/img/569.png) | Castle stone wall 3<br>template = StoneWallCastle3 |  |
+| ![](../assets/img/570.png) | Tan city wall 1st<br>template = Tan_CityWall1st |  |
+| ![](../assets/img/571.png) | Tan city window wall 1st<br>template = Tan_CityWall1stWindow |  |
+| ![](../assets/img/572.png) | Tan city wall 2nd<br>template = Tan_CityWall2nd |  |
+| ![](../assets/img/573.png) | Tan city floor wall 2nd<br>template = Tan_CityWall2ndFloor |  |
+| ![](../assets/img/574.png) | Tan city window wall 2nd<br>template = Tan_CityWall2ndWindow |  |
+| ![](../assets/img/575.png) | Tennis fence<br>template = TennisFence |  |
+| ![](../assets/img/576.png) | Tennis net<br>template = TennisNet |  |
+| ![](../assets/img/577.png) | Trench wall 1<br>template = TrenchWall1 |  |
+| ![](../assets/img/578.png) | Trench wall 2<br>template = TrenchWall2 |  |
+| ![](../assets/img/579.png) | Trench wall 3<br>template = TrenchWall3 |  |
+| ![](../assets/img/580.png) | Wood post fence 1<br>template = WoodPostFence1 |  |
 
 ## Special walls <span class="ts-count"><!--count--> items</span> { #special }
 
 | Preview | Name | Notes |
 | --- | --- | --- |
-| ![](../assets/tables/wall-e/002.png) | Castle wall 1<br>template = CastleWall1 |  |
-| ![](../assets/tables/wall-e/004.png) | Castle wall 2<br>template = CastleWall2 |  |
-| ![](../assets/tables/wall-e/006.png) | Castle wall 3<br>template = CastleWall3 |  |
-| ![](../assets/tables/wall-e/008.png) | Church wall 1<br>template = ChurchWall1 |  |
-| ![](../assets/tables/wall-e/010.png) | Dummy wall 1<br>template = DummyWall1 |  |
-| ![](../assets/tables/wall-e/012.png) | Grey city wall 1st<br>template = Grey_CityWall1st |  |
-| ![](../assets/tables/wall-e/014.png) | Grey city window wall 1st<br>template = Grey_CityWall1stWindow |  |
-| ![](../assets/tables/wall-e/016.png) | Grey city wall 2nd<br>template = Grey_CityWall2nd |  |
-| ![](../assets/tables/wall-e/018.png) | Grey city floor wall 2nd<br>template = Grey_CityWall2ndFloor |  |
-| ![](../assets/tables/wall-e/020.png) | Grey city window wall 2nd<br>template = Grey_CityWall2ndWindow |  |
-| ![](../assets/tables/wall-e/022.png) | Hangar wall<br>template = HangarWall |  |
-| ![](../assets/tables/wall-e/024.png) | Invisible fence 1<br>template = InvisibleFence1 |  |
-| ![](../assets/tables/wall-e/026.png) | Castle invisible fence 1<br>template = InvisibleFenceCastle1 |  |
-| ![](../assets/tables/wall-e/028.png) | Invisible wall<br>template = InvisibleWall |  |
-| ![](../assets/tables/wall-e/030.png) | Invisible wall 1<br>template = InvisibleWall1 |  |
-| ![](../assets/tables/wall-e/032.png) | Invisible wall 2<br>template = InvisibleWall2 |  |
-| ![](../assets/tables/wall-e/034.png) | Invisible wall 3<br>template = InvisibleWall3 |  |
-| ![](../assets/tables/wall-e/036.png) | Invisible wall 4<br>template = InvisibleWall4 |  |
-| ![](../assets/tables/wall-e/038.png) | Invisible silo wall<br>template = InvisibleWallSilo |  |
-| ![](../assets/tables/wall-e/040.png) | Invisible wood post wall 1<br>template = InvisibleWoodPostWall1 |  |
-| ![](../assets/tables/wall-e/042.png) | Invisible wood post wall 2<br>template = InvisibleWoodPostWall2 |  |
-| ![](../assets/tables/wall-e/044.png) | Range wall 1<br>template = RangeWall1 |  |
-| ![](../assets/tables/wall-e/046.png) | Range wall 2<br>template = RangeWall2 |  |
-| ![](../assets/tables/wall-e/048.png) | Range wall 3<br>template = RangeWall3 |  |
-| ![](../assets/tables/wall-e/051.png) | Ruin wall 1<br>template = RuinWall1 |  |
-| ![](../assets/tables/wall-e/053.png) | Ruin wall 2<br>template = RuinWall2 |  |
-| ![](../assets/tables/wall-e/055.png) | Wall template<br>template = Wall_Template |  |
+| ![](../assets/img/521.png) | Castle wall 1<br>template = CastleWall1 |  |
+| ![](../assets/img/521.png) | Castle wall 2<br>template = CastleWall2 |  |
+| ![](../assets/img/524.png) | Castle wall 3<br>template = CastleWall3 |  |
+| ![](../assets/img/521.png) | Church wall 1<br>template = ChurchWall1 |  |
+| ![](../assets/img/089.png) | Dummy wall 1<br>template = DummyWall1 |  |
+| ![](../assets/img/528.png) | Grey city wall 1st<br>template = Grey_CityWall1st |  |
+| ![](../assets/img/530.png) | Grey city window wall 1st<br>template = Grey_CityWall1stWindow |  |
+| ![](../assets/img/532.png) | Grey city wall 2nd<br>template = Grey_CityWall2nd |  |
+| ![](../assets/img/534.png) | Grey city floor wall 2nd<br>template = Grey_CityWall2ndFloor |  |
+| ![](../assets/img/536.png) | Grey city window wall 2nd<br>template = Grey_CityWall2ndWindow |  |
+| ![](../assets/img/521.png) | Hangar wall<br>template = HangarWall |  |
+| ![](../assets/img/524.png) | Invisible fence 1<br>template = InvisibleFence1 |  |
+| ![](../assets/img/521.png) | Castle invisible fence 1<br>template = InvisibleFenceCastle1 |  |
+| ![](../assets/img/541.png) | Invisible wall<br>template = InvisibleWall |  |
+| ![](../assets/img/521.png) | Invisible wall 1<br>template = InvisibleWall1 |  |
+| ![](../assets/img/524.png) | Invisible wall 2<br>template = InvisibleWall2 |  |
+| ![](../assets/img/521.png) | Invisible wall 3<br>template = InvisibleWall3 |  |
+| ![](../assets/img/521.png) | Invisible wall 4<br>template = InvisibleWall4 |  |
+| ![](../assets/img/521.png) | Invisible silo wall<br>template = InvisibleWallSilo |  |
+| ![](../assets/img/548.png) | Invisible wood post wall 1<br>template = InvisibleWoodPostWall1 |  |
+| ![](../assets/img/550.png) | Invisible wood post wall 2<br>template = InvisibleWoodPostWall2 |  |
+| ![](../assets/img/521.png) | Range wall 1<br>template = RangeWall1 |  |
+| ![](../assets/img/521.png) | Range wall 2<br>template = RangeWall2 |  |
+| ![](../assets/img/521.png) | Range wall 3<br>template = RangeWall3 |  |
+| ![](../assets/img/521.png) | Ruin wall 1<br>template = RuinWall1 |  |
+| ![](../assets/img/521.png) | Ruin wall 2<br>template = RuinWall2 |  |
+| ![](../assets/img/558.png) | Wall template<br>template = Wall_Template |  |
 
 ## Other data { #data }
 
@@ -357,7 +357,7 @@ Running With Rifles version 1.98.1.
 
 </div>
 
-???+ example "**To be edited, to be verified.** (expand to view)"
+??? example "**To be edited, to be verified.** (expand to view)"
 
     | Key | Value | Meaning | Notes |
     | --- | --- | --- | --- |

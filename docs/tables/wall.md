@@ -12,7 +12,7 @@ icon: "lucide/box"
 
 
 
-!!! warning "平台的预览图还没补，莫急，到时候打算做一个预览切换。"
+!!! warning "墙和平台预览机制待完善，之后会补成一个类似建筑物那样的3D预览。"
 
 <p class="kicker">TABLES · 76 项</p>
 
@@ -31,91 +31,91 @@ icon: "lucide/box"
 
 | 预览 | 名称 | 备注 |
 | --- | --- | --- |
-| ![](../assets/tables/wall-e/001.png) | 一号军械库墙<br>template = ArmoryWall1 | 视野（FOV）能否穿透：<br>能否翻过：<br>能否跨墙射击：<br>常规子弹能否穿过及阈值：<br>被载具碾压摧毁的阈值：<br>被爆炸摧毁的阈值： |
-| ![](../assets/tables/wall-e/003.png) | 一号带刺铁丝网<br>template = BarbedWire1 |  |
-| ![](../assets/tables/wall-e/005.png) | 二号带刺铁丝网<br>template = BarbedWire2 |  |
-| ![](../assets/tables/wall-e/007.png) | 带刺铁丝网围栏<br>template = BarbedWireFence1 |  |
-| ![](../assets/tables/wall-e/009.png) | 铁丝网墙<br>template = BarbwireWall1 |  |
-| ![](../assets/tables/wall-e/011.png) | 一号砖墙<br>template = BrickWall1 |  |
-| ![](../assets/tables/wall-e/013.png) | 二号砖墙<br>template = BrickWall2 |  |
-| ![](../assets/tables/wall-e/015.png) | 三号砖墙<br>template = BrickWall3 |  |
-| ![](../assets/tables/wall-e/017.png) | 砖墙残骸<br>template = BrickWallRuin |  |
-| ![](../assets/tables/wall-e/019.png) | 一号悬崖墙<br>template = CliffWall1 |  |
-| ![](../assets/tables/wall-e/021.png) | 二号悬崖墙<br>template = CliffWall2 |  |
-| ![](../assets/tables/wall-e/023.png) | 一号复合墙<br>template = CompoundWall1 |  |
-| ![](../assets/tables/wall-e/025.png) | 可破坏的一号复合墙<br>template = CompoundWallDestructible1 | 可破坏指代码层面的破坏，正常游玩时打不坏 |
-| ![](../assets/tables/wall-e/027.png) | 斑马纹围栏<br>template = CorrugatedFence |  |
-| ![](../assets/tables/wall-e/029.png) | 一号农场围栏<br>template = FarmFence1 |  |
-| ![](../assets/tables/wall-e/031.png) | 二号农场围栏<br>template = FarmFence2 |  |
-| ![](../assets/tables/wall-e/033.png) | 一号花园墙<br>template = GardenWall1 |  |
-| ![](../assets/tables/wall-e/035.png) | 一号绿篱墙<br>template = HedgerowWall1 |  |
-| ![](../assets/tables/wall-e/037.png) | 我的三号砖墙<br>template = MyBrickWall3 |  |
-| ![](../assets/tables/wall-e/039.png) | 一号尖板围栏<br>template = PicketFence1 |  |
-| ![](../assets/tables/wall-e/041.png) | 二号尖板围栏<br>template = PicketFence2 |  |
-| ![](../assets/tables/wall-e/043.png) | 一号平台围栏<br>template = PlatformFence1 |  |
-| ![](../assets/tables/wall-e/045.png) | 二号平台围栏<br>template = PlatformFence2 |  |
-| ![](../assets/tables/wall-e/047.png) | 泳池墙<br>template = PoolWall |  |
-| ![](../assets/tables/wall-e/049.png) | 石头模型墙<br>template = RockMeshWall | 碰撞箱按相应的石头变动<br>![](../assets/tables/wall-e/050.jpg) |
-| ![](../assets/tables/wall-e/052.png) | 一号沙袋墙<br>template = SandbagWall1 |  |
-| ![](../assets/tables/wall-e/054.png) | 二号沙袋墙<br>template = SandbagWall2 |  |
-| ![](../assets/tables/wall-e/056.png) | 沙袋墙残骸<br>template = SandbagWallRuin |  |
-| ![](../assets/tables/wall-e/057.png) | 一号安全围栏<br>template = SecurityFence1 |  |
-| ![](../assets/tables/wall-e/058.png) | 二号安全围栏<br>template = SecurityFence2 |  |
-| ![](../assets/tables/wall-e/059.png) | 一号船舶围栏<br>template = ShipFence1 |  |
-| ![](../assets/tables/wall-e/060.png) | 一号侧板墙<br>template = SidePanelWall1 |  |
-| ![](../assets/tables/wall-e/061.png) | 一号石墙<br>template = StoneWall1 |  |
-| ![](../assets/tables/wall-e/062.png) | 二号石墙<br>template = StoneWall2 |  |
-| ![](../assets/tables/wall-e/063.png) | 三号石墙<br>template = StoneWall3 |  |
-| ![](../assets/tables/wall-e/064.png) | 一号堡垒石墙<br>template = StoneWallCastle1 |  |
-| ![](../assets/tables/wall-e/065.png) | 二号堡垒石墙<br>template = StoneWallCastle2 |  |
-| ![](../assets/tables/wall-e/066.png) | 三号堡垒石墙<br>template = StoneWallCastle3 |  |
-| ![](../assets/tables/wall-e/067.png) | 一号哥谭城市墙<br>template = Tan_CityWall1st |  |
-| ![](../assets/tables/wall-e/068.png) | 一号哥谭城市窗户墙<br>template = Tan_CityWall1stWindow |  |
-| ![](../assets/tables/wall-e/069.png) | 二号哥谭城市墙<br>template = Tan_CityWall2nd |  |
-| ![](../assets/tables/wall-e/070.png) | 二号哥谭城市地板墙<br>template = Tan_CityWall2ndFloor |  |
-| ![](../assets/tables/wall-e/071.png) | 二号哥谭城市窗户墙<br>template = Tan_CityWall2ndWindow |  |
-| ![](../assets/tables/wall-e/072.png) | 网球围栏<br>template = TennisFence |  |
-| ![](../assets/tables/wall-e/073.png) | 网球球网<br>template = TennisNet |  |
-| ![](../assets/tables/wall-e/074.png) | 一号战壕墙<br>template = TrenchWall1 |  |
-| ![](../assets/tables/wall-e/075.png) | 二号战壕墙<br>template = TrenchWall2 |  |
-| ![](../assets/tables/wall-e/076.png) | 三号战壕墙<br>template = TrenchWall3 |  |
-| ![](../assets/tables/wall-e/077.png) | 木柱围栏1<br>template = WoodPostFence1 |  |
+| ![](../assets/img/520.png) | 一号军械库墙<br>template = ArmoryWall1 | 视野（FOV）能否穿透：<br>能否翻过：<br>能否跨墙射击：<br>常规子弹能否穿过及阈值：<br>被载具碾压摧毁的阈值：<br>被爆炸摧毁的阈值： |
+| ![](../assets/img/522.png) | 一号带刺铁丝网<br>template = BarbedWire1 |  |
+| ![](../assets/img/523.png) | 二号带刺铁丝网<br>template = BarbedWire2 |  |
+| ![](../assets/img/525.png) | 带刺铁丝网围栏<br>template = BarbedWireFence1 |  |
+| ![](../assets/img/526.png) | 铁丝网墙<br>template = BarbwireWall1 |  |
+| ![](../assets/img/527.png) | 一号砖墙<br>template = BrickWall1 |  |
+| ![](../assets/img/529.png) | 二号砖墙<br>template = BrickWall2 |  |
+| ![](../assets/img/531.png) | 三号砖墙<br>template = BrickWall3 |  |
+| ![](../assets/img/533.png) | 砖墙残骸<br>template = BrickWallRuin |  |
+| ![](../assets/img/535.png) | 一号悬崖墙<br>template = CliffWall1 |  |
+| ![](../assets/img/537.png) | 二号悬崖墙<br>template = CliffWall2 |  |
+| ![](../assets/img/538.png) | 一号复合墙<br>template = CompoundWall1 |  |
+| ![](../assets/img/539.png) | 可破坏的一号复合墙<br>template = CompoundWallDestructible1 | 可破坏指代码层面的破坏，正常游玩时打不坏 |
+| ![](../assets/img/540.png) | 斑马纹围栏<br>template = CorrugatedFence |  |
+| ![](../assets/img/542.png) | 一号农场围栏<br>template = FarmFence1 |  |
+| ![](../assets/img/543.png) | 二号农场围栏<br>template = FarmFence2 |  |
+| ![](../assets/img/544.png) | 一号花园墙<br>template = GardenWall1 |  |
+| ![](../assets/img/545.png) | 一号绿篱墙<br>template = HedgerowWall1 |  |
+| ![](../assets/img/546.png) | 我的三号砖墙<br>template = MyBrickWall3 |  |
+| ![](../assets/img/547.png) | 一号尖板围栏<br>template = PicketFence1 |  |
+| ![](../assets/img/549.png) | 二号尖板围栏<br>template = PicketFence2 |  |
+| ![](../assets/img/551.png) | 一号平台围栏<br>template = PlatformFence1 |  |
+| ![](../assets/img/552.png) | 二号平台围栏<br>template = PlatformFence2 |  |
+| ![](../assets/img/553.png) | 泳池墙<br>template = PoolWall |  |
+| ![](../assets/img/554.png) | 石头模型墙<br>template = RockMeshWall | 碰撞箱按相应的石头变动<br>![](../assets/img/555.jpg) |
+| ![](../assets/img/556.png) | 一号沙袋墙<br>template = SandbagWall1 |  |
+| ![](../assets/img/557.png) | 二号沙袋墙<br>template = SandbagWall2 |  |
+| ![](../assets/img/559.png) | 沙袋墙残骸<br>template = SandbagWallRuin |  |
+| ![](../assets/img/560.png) | 一号安全围栏<br>template = SecurityFence1 |  |
+| ![](../assets/img/561.png) | 二号安全围栏<br>template = SecurityFence2 |  |
+| ![](../assets/img/562.png) | 一号船舶围栏<br>template = ShipFence1 |  |
+| ![](../assets/img/563.png) | 一号侧板墙<br>template = SidePanelWall1 |  |
+| ![](../assets/img/564.png) | 一号石墙<br>template = StoneWall1 |  |
+| ![](../assets/img/565.png) | 二号石墙<br>template = StoneWall2 |  |
+| ![](../assets/img/566.png) | 三号石墙<br>template = StoneWall3 |  |
+| ![](../assets/img/567.png) | 一号堡垒石墙<br>template = StoneWallCastle1 |  |
+| ![](../assets/img/568.png) | 二号堡垒石墙<br>template = StoneWallCastle2 |  |
+| ![](../assets/img/569.png) | 三号堡垒石墙<br>template = StoneWallCastle3 |  |
+| ![](../assets/img/570.png) | 一号哥谭城市墙<br>template = Tan_CityWall1st |  |
+| ![](../assets/img/571.png) | 一号哥谭城市窗户墙<br>template = Tan_CityWall1stWindow |  |
+| ![](../assets/img/572.png) | 二号哥谭城市墙<br>template = Tan_CityWall2nd |  |
+| ![](../assets/img/573.png) | 二号哥谭城市地板墙<br>template = Tan_CityWall2ndFloor |  |
+| ![](../assets/img/574.png) | 二号哥谭城市窗户墙<br>template = Tan_CityWall2ndWindow |  |
+| ![](../assets/img/575.png) | 网球围栏<br>template = TennisFence |  |
+| ![](../assets/img/576.png) | 网球球网<br>template = TennisNet |  |
+| ![](../assets/img/577.png) | 一号战壕墙<br>template = TrenchWall1 |  |
+| ![](../assets/img/578.png) | 二号战壕墙<br>template = TrenchWall2 |  |
+| ![](../assets/img/579.png) | 三号战壕墙<br>template = TrenchWall3 |  |
+| ![](../assets/img/580.png) | 木柱围栏1<br>template = WoodPostFence1 |  |
 
 ## 特殊墙 <span class="ts-count">27 项</span> { #special }
 
 | 预览 | 名称 | 备注 |
 | --- | --- | --- |
-| ![](../assets/tables/wall-e/002.png) | 一号城堡墙<br>template = CastleWall1 |  |
-| ![](../assets/tables/wall-e/004.png) | 二号城堡墙<br>template = CastleWall2 |  |
-| ![](../assets/tables/wall-e/006.png) | 三号城堡墙<br>template = CastleWall3 |  |
-| ![](../assets/tables/wall-e/008.png) | 一号教堂墙<br>template = ChurchWall1 |  |
-| ![](../assets/tables/wall-e/010.png) | 一号虚拟墙<br>template = DummyWall1 |  |
-| ![](../assets/tables/wall-e/012.png) | 灰色一号城市墙<br>template = Grey_CityWall1st |  |
-| ![](../assets/tables/wall-e/014.png) | 灰色一号城市窗户墙<br>template = Grey_CityWall1stWindow |  |
-| ![](../assets/tables/wall-e/016.png) | 灰色二号城市墙<br>template = Grey_CityWall2nd |  |
-| ![](../assets/tables/wall-e/018.png) | 灰色二号城市地板墙<br>template = Grey_CityWall2ndFloor |  |
-| ![](../assets/tables/wall-e/020.png) | 灰色二号城市窗户墙<br>template = Grey_CityWall2ndWindow |  |
-| ![](../assets/tables/wall-e/022.png) | 机库墙<br>template = HangarWall |  |
-| ![](../assets/tables/wall-e/024.png) | 一号隐形围栏<br>template = InvisibleFence1 |  |
-| ![](../assets/tables/wall-e/026.png) | 一号城堡隐形围栏<br>template = InvisibleFenceCastle1 |  |
-| ![](../assets/tables/wall-e/028.png) | 隐形墙<br>template = InvisibleWall |  |
-| ![](../assets/tables/wall-e/030.png) | 一号隐形墙<br>template = InvisibleWall1 |  |
-| ![](../assets/tables/wall-e/032.png) | 二号隐形墙<br>template = InvisibleWall2 |  |
-| ![](../assets/tables/wall-e/034.png) | 三号隐形墙<br>template = InvisibleWall3 |  |
-| ![](../assets/tables/wall-e/036.png) | 四号隐形墙<br>template = InvisibleWall4 |  |
-| ![](../assets/tables/wall-e/038.png) | 隐形筒仓墙<br>template = InvisibleWallSilo |  |
-| ![](../assets/tables/wall-e/040.png) | 一号隐形木柱墙<br>template = InvisibleWoodPostWall1 |  |
-| ![](../assets/tables/wall-e/042.png) | 二号隐形木柱墙<br>template = InvisibleWoodPostWall2 |  |
-| ![](../assets/tables/wall-e/044.png) | 一号范围墙<br>template = RangeWall1 |  |
-| ![](../assets/tables/wall-e/046.png) | 二号范围墙<br>template = RangeWall2 |  |
-| ![](../assets/tables/wall-e/048.png) | 三号范围墙<br>template = RangeWall3 |  |
-| ![](../assets/tables/wall-e/051.png) | 一号残骸墙<br>template = RuinWall1 |  |
-| ![](../assets/tables/wall-e/053.png) | 二号残骸墙<br>template = RuinWall2 |  |
-| ![](../assets/tables/wall-e/055.png) | 墙模板<br>template = Wall_Template |  |
+| ![](../assets/img/521.png) | 一号城堡墙<br>template = CastleWall1 |  |
+| ![](../assets/img/521.png) | 二号城堡墙<br>template = CastleWall2 |  |
+| ![](../assets/img/524.png) | 三号城堡墙<br>template = CastleWall3 |  |
+| ![](../assets/img/521.png) | 一号教堂墙<br>template = ChurchWall1 |  |
+| ![](../assets/img/089.png) | 一号虚拟墙<br>template = DummyWall1 |  |
+| ![](../assets/img/528.png) | 灰色一号城市墙<br>template = Grey_CityWall1st |  |
+| ![](../assets/img/530.png) | 灰色一号城市窗户墙<br>template = Grey_CityWall1stWindow |  |
+| ![](../assets/img/532.png) | 灰色二号城市墙<br>template = Grey_CityWall2nd |  |
+| ![](../assets/img/534.png) | 灰色二号城市地板墙<br>template = Grey_CityWall2ndFloor |  |
+| ![](../assets/img/536.png) | 灰色二号城市窗户墙<br>template = Grey_CityWall2ndWindow |  |
+| ![](../assets/img/521.png) | 机库墙<br>template = HangarWall |  |
+| ![](../assets/img/524.png) | 一号隐形围栏<br>template = InvisibleFence1 |  |
+| ![](../assets/img/521.png) | 一号城堡隐形围栏<br>template = InvisibleFenceCastle1 |  |
+| ![](../assets/img/541.png) | 隐形墙<br>template = InvisibleWall |  |
+| ![](../assets/img/521.png) | 一号隐形墙<br>template = InvisibleWall1 |  |
+| ![](../assets/img/524.png) | 二号隐形墙<br>template = InvisibleWall2 |  |
+| ![](../assets/img/521.png) | 三号隐形墙<br>template = InvisibleWall3 |  |
+| ![](../assets/img/521.png) | 四号隐形墙<br>template = InvisibleWall4 |  |
+| ![](../assets/img/521.png) | 隐形筒仓墙<br>template = InvisibleWallSilo |  |
+| ![](../assets/img/548.png) | 一号隐形木柱墙<br>template = InvisibleWoodPostWall1 |  |
+| ![](../assets/img/550.png) | 二号隐形木柱墙<br>template = InvisibleWoodPostWall2 |  |
+| ![](../assets/img/521.png) | 一号范围墙<br>template = RangeWall1 |  |
+| ![](../assets/img/521.png) | 二号范围墙<br>template = RangeWall2 |  |
+| ![](../assets/img/521.png) | 三号范围墙<br>template = RangeWall3 |  |
+| ![](../assets/img/521.png) | 一号残骸墙<br>template = RuinWall1 |  |
+| ![](../assets/img/521.png) | 二号残骸墙<br>template = RuinWall2 |  |
+| ![](../assets/img/558.png) | 墙模板<br>template = Wall_Template |  |
 
 ## 其它数据 { #data }
 
-小兵步枪版本 1.98.1 。
+小兵步枪版本 1.98.1（圣诞节版本） 。
 
 <div class="ts-ref" markdown>
 
@@ -354,7 +354,7 @@ icon: "lucide/box"
 
 </div>
 
-???+ example "**待编辑待校验内容。**（展开以查看）"
+??? example "待编辑待校验内容。（展开以查看）"
 
     | 代码 | 值 | 说明 | 备注 |
     | --- | --- | --- | --- |

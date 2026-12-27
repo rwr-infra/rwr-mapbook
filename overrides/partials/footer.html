@@ -66,7 +66,7 @@
   {#- 品牌页脚：三段式。
       自由文案（标语 / 副注 / 底栏标签）全部来自 config.extra，按页面语言取
       —— 也就是整套模版用的那个 `_en` / `_zh_hant` 后缀约定。
-      三段固定 UI 标签（标签页 / 隐私 / 回到顶部）同样来自配置，不带模板分支。
+      两段固定 UI 标签（标签页 / 回到顶部）同样来自配置，不带模板分支。
       它们以前是三条三支判断（is_en / is_hant / 否则）：加一种语言就要回来补三处，
       而且漏了**不报错**——页面照常出，只是静静退回默认语言的文案。
       ⚠️ 三处取值一律**写在使用点上**、不另起 `{% set %}`：单独成行的
@@ -98,7 +98,6 @@
           去掉 `https://` 只是为了念起来顺（`replace` 是 MiniJinja 里就有的，
           至于切 URL 的 split / find 它没有）。 -#}
       {% if config.extra.footer_repo_url %}<a href="{{ config.extra.footer_repo_url }}">{{ config.extra["footer_repo" ~ L] | d(config.extra.footer_repo, true) }} {{ config.extra.footer_repo_url | replace("https://github.com/", "") | replace("http://github.com/", "") }} ↗</a>{% endif %}
-      <a href="#__consent">{{ config.extra["footer_privacy" ~ L] | d(config.extra.footer_privacy, true) }}</a>
       <a href="#top">{{ config.extra["footer_back_top" ~ L] | d(config.extra.footer_back_top, true) }}</a>
     </div>
   </div>

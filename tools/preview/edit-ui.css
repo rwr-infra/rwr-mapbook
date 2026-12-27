@@ -144,7 +144,7 @@ body.rwr-edit-mode .rwr-edit-error {
   filter: grayscale(1);
 }
 .rwr-edit-tools__sep { width: 1px; height: 1.1rem; margin: 0 .25rem; background: rgba(255, 255, 255, .18); }
-.rwr-edit-tools__adm, .rwr-edit-tools__para { white-space: nowrap; }
+.rwr-edit-tools__adm, .rwr-edit-tools__para, .rwr-edit-tools__img { white-space: nowrap; }
 
 .rwr-edit-adm, .rwr-edit-para {
   position: fixed;
@@ -265,6 +265,115 @@ body.rwr-edit-mode .highlight:has(> pre > code[contenteditable]) {
 }
 body.rwr-edit-mode .highlight:has(> pre > code.rwr-edit-dirty) {
   outline: 2px solid #f59e0b;
+}
+
+/* 预保存新建块：右上角「✕ 撤销」，空白块也随时能删掉 */
+.rwr-edit-pending { position: relative; }
+.rwr-edit-pending-del {
+  position: absolute;
+  top: -.55rem; right: -.55rem;
+  z-index: 4;
+  padding: 0 .35rem;
+  border: 1px solid rgba(239, 68, 68, .65);
+  border-radius: .6rem;
+  background: rgba(24, 28, 40, .94);
+  color: #fca5a5;
+  font: 600 10px/1.5 system-ui, sans-serif;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: .85;
+}
+.rwr-edit-pending:hover .rwr-edit-pending-del,
+.rwr-edit-pending-del:focus-visible { opacity: 1; }
+.rwr-edit-pending-del:hover { background: #ef4444; border-color: #ef4444; color: #fff; }
+
+/* ── 图片库：编辑态的删除角标与插入面板 ────────────────────────────────── */
+.rwr-edit-img-wrap { position: relative; display: inline-block; line-height: 0; }
+body.rwr-edit-mode .md-typeset img:not(.rwr-edit-img__grid img) { max-width: 100%; }
+.rwr-edit-img-del {
+  position: absolute;
+  top: 2px; right: 2px;
+  z-index: 3;
+  width: 18px; height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 24, 34, .82);
+  color: #fff;
+  font: 700 11px/18px system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  opacity: .35;
+  transition: opacity .12s;
+}
+.rwr-edit-img-wrap:hover .rwr-edit-img-del,
+.rwr-edit-img-del:focus-visible { opacity: 1; }
+.rwr-edit-img-del:hover { background: #ef4444; }
+
+.rwr-edit-img { width: 21rem; max-width: calc(100vw - 2rem); }
+.rwr-edit-img__tabs { display: flex; gap: .3rem; margin-bottom: .55rem; }
+.rwr-edit-img__tabs button {
+  flex: 1;
+  padding: .32rem .4rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .3rem;
+  background: rgba(255, 255, 255, .06);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rwr-edit-img__tabs button.is-on { background: #526cfe; border-color: #526cfe; font-weight: 700; }
+.rwr-edit-img label > input[type="file"] { font-size: .72rem; }
+.rwr-edit-img__count { font-size: .7rem; opacity: .7; margin-bottom: .35rem; }
+.rwr-edit-img__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .35rem;
+  max-height: 16rem;
+  overflow: auto;
+  padding: .2rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: .35rem;
+  background: rgba(0, 0, 0, .18);
+}
+.rwr-edit-img__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: .2rem;
+  border: 1px solid transparent;
+  border-radius: .28rem;
+  background: rgba(255, 255, 255, .05);
+  color: inherit;
+  font: .65rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.rwr-edit-img__tile:hover { border-color: #526cfe; background: rgba(82, 108, 254, .22); }
+.rwr-edit-img__tile img { width: 100%; height: 3.4rem; object-fit: contain; background: #11151f; border-radius: .2rem; }
+.rwr-edit-img__tile span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: .18rem; }
+.rwr-edit-img__empty { grid-column: 1 / -1; text-align: center; padding: 1.2rem .4rem; opacity: .7; }
+.rwr-edit-img__hint { font-size: .7rem; opacity: .7; margin: .1rem 0 .5rem; }
+.rwr-edit-img__upload {
+  padding: .35rem .7rem;
+  border: 0;
+  border-radius: .32rem;
+  background: #526cfe;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rwr-edit-img__actions { display: flex; justify-content: flex-end; margin-top: .5rem; }
+.rwr-edit-img__actions button {
+  padding: .28rem .65rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .32rem;
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 @media (max-width: 720px) {

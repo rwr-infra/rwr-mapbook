@@ -132,10 +132,10 @@ icon: "lucide/box"
 |  | 陶氏鼬鼠空投信标<br>wiesel_spawn.vehicle | 会间隔性地持续生成 |
 |  | 香蕉车<br>banana_car.vehicle |  |
 |  | 香蕉车空投信标<br>banana_car_spawn.vehicle | 会间隔性地持续生成 |
-|  | 香蕉皮生成器<br>banana_peel_spawner.vehicle | 会不断吐出爆炸香蕉车的香蕉皮<br>会间隔性地持续生成，间隔很短<br>![](../assets/tables/vehicle-scatter/050.png) |
+|  | 香蕉皮生成器<br>banana_peel_spawner.vehicle | 会不断吐出爆炸香蕉车的香蕉皮<br>会间隔性地持续生成，间隔很短<br>![](../assets/img/517.png) |
 |  | G17/A1两栖战车<br>aav7.vehicle |  |
 |  | G17/A1两栖战车空投信标<br>aav7_spawn.vehicle | 会间隔性地持续生成 |
-|  | 掩体空投信标<br>cover_crate_para.vehicle | 会间隔性地持续生成<br>![](../assets/tables/vehicle-scatter/051.png) |
+|  | 掩体空投信标<br>cover_crate_para.vehicle | 会间隔性地持续生成<br>![](../assets/img/518.png) |
 |  | 武装卡车<br>guntruck.vehicle |  |
 |  | 武装卡车空投中介<br>guntruck_para.vehicle | 武装卡车空投中介；只在开局生成一次，效果是投放一辆武装卡车 |
 |  | 武装卡车空投信标<br>guntruck_spawn.vehicle | 会间隔性地持续生成 |
@@ -152,7 +152,7 @@ icon: "lucide/box"
 |  | VFS装甲侦察车<br>vfs_at.vehicle |  |
 |  | 导弹发射器<br>missile_launcher.vehicle |  |
 |  | 军工铲刨的小掩体<br>sandbag_cover.vehicle |  |
-|  | 狗狗箱子<br>dogcrate_para.vehicle | 在地面生成，随后破裂并生成一只狗<br>会间隔性地持续生成<br>![](../assets/tables/vehicle-scatter/055.png) |
+|  | 狗狗箱子<br>dogcrate_para.vehicle | 在地面生成，随后破裂并生成一只狗<br>会间隔性地持续生成<br>![](../assets/img/519.png) |
 |  | 一级圆程式赛车<br>f1.vehicle |  |
 |  | 一级圆程式赛车空投信标<br>f1_spawn.vehicle | 会间隔性地持续生成 |
 |  | LAI-109多管火箭炮车<br>lai-109.vehicle |  |

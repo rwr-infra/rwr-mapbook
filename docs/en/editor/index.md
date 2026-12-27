@@ -1,8 +1,8 @@
 ---
 title: "Feature guide"
 description: "The editor's features: every toolbar tool in turn, the key bindings, ID search, and the mapSettings / 3rdParSettings / RefpM configuration files."
-source_sha256: 2ff21f9c21c0269d4dbdb89ae2b57e5d51d902afe3965551c7e2c0e5f9388d1c
-translated: 2026-12-27
+source_sha256: 5bf60155810f57cbbc8bc1509a7de987d975ed7e6e82c3c5f654a4495808fa6e
+translated: 2026-12-28
 nav_label: "Feature guide"
 icon: lucide/layout-grid
 # ⚠️ 由 tools/docsgen.py 从 content/editor/index.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -11,11 +11,19 @@ hide: [navigation]
 
 # Feature guide { #overview }
 
-![](../../assets/editor/016.png)
+![](../../assets/img/014.png)
 
 /// caption
 The editor's main panel.
 ///
+
+
+
+
+
+
+
+
 
 
 ## The toolbar tools
@@ -76,17 +84,17 @@ Write the text here.
     * * *    
     The search bar finds an object quickly by name, and for what each wall's model looks like see [Model inventories · Wall E & Platform E](../tables/wall.md).
 
-    ![](../../assets/editor/017.png)
+    ![](../../assets/img/015.png)
 
     * * *
     With it selected by Select, you can edit the coordinates on this panel (the first field grows along X to the right, the second grows along Y downwards; the values are twice the coordinates of the current mouse position), use Add Point to add a connected segment in the drawing direction, and use the cross to delete that node.
 
-    ![](../../assets/editor/018.png)
+    ![](../../assets/img/016.png)
 
     * * *
     With several selected by Select, you can delete the specified objects on this panel; the same goes for Buiding, Mesh and the rest.
 
-    ![](../../assets/editor/019.png)
+    ![](../../assets/img/017.png)
 
     * * *
     With it selected by Select, you can see the id, the current layer and the wall kind on this panel, and set a custom height and whether to Merge.
@@ -94,7 +102,7 @@ Write the text here.
     Marge is ticked by default, to stop the AI getting stuck on the wall and failing to climb over it.
 
     With ReHeight ticked you can type in the wall's height yourself.
-    ![](../../assets/editor/020.png)
+    ![](../../assets/img/018.png)
 
 
 
@@ -113,12 +121,12 @@ Write the text here.
     * * *
     The search bar finds an object quickly by name, and for what each building's model looks like see [Model inventories · Building E](../tables/building.md).
 
-    ![](../../assets/editor/021.png)
+    ![](../../assets/img/019.png)
 
     * * *
     At the very top HeightDown and HeightUp change the height of the Building at the clicked spot, by 2 each time (6). RoofSwitch turns the roof into a pitched/flat roof; the pitched direction is fixed, so you have to select the building and press ++r++ to rotate it yourself.
 
-    ![](../../assets/editor/022.png)
+    ![](../../assets/img/020.png)
 
     !!! quote "It is best to finish adjusting Height first and then stack new objects on top: the height of the objects above does not follow changes in the height of the Building below."
 
@@ -127,7 +135,7 @@ Write the text here.
 
     Offset sets a custom offset (the first field grows along X to the right, the second grows along Z towards the top, the third grows along Y downwards).
 
-    ![](../../assets/editor/023.png)
+    ![](../../assets/img/021.png)
 
     !!! warning 
         Right now the X axis cannot be changed.
@@ -145,26 +153,26 @@ Write the text here.
     * * *
     The search bar is like Wall's, so no more detail here — for what each platform's model looks like see [Model inventories · Wall E & Platform E](../tables/wall.md).
     
-    ![](../../assets/editor/026.png)
+    ![](../../assets/img/022.png)
     * * *
     At the very bottom TypeChange switches the Platform at the clicked spot between "no special property", the "deck" property and the "bridge" property.
 
     ChangeHeight works by setting the height and then pressing Enter to put the tool into use; it changes the height of the Platform at the clicked spot.
 
-    ![](../../assets/editor/027.png)
+    ![](../../assets/img/023.png)
     !!! warning "The write-up of the properties is not finished"
     * * *
 
     With it selected by Select, you can edit the coordinates on this panel; the method is like Wall's, so no more detail here.
 
-    ![](../../assets/editor/028.png)
+    ![](../../assets/img/024.png)
 
     * * *
     With it selected by Select, you can see the type, id, current layer, top material, the kind of wall on the platform's sides, the kind of wall added on top of the platform and the wall height on this panel.
     The kind of wall added on top of the platform can be changed with the WallE tool.
     The value added in SetMaterial can be wood, grass, pavement, terrian.
 
-    ![](../../assets/editor/029.png)
+    ![](../../assets/img/025.png)
     !!! warning "The material preview part is not finished"
     * * *
     ??? quote "How do you draw a platform?"
@@ -173,16 +181,16 @@ Write the text here.
 
         The goal this time is to get from the high ground on the left down a gentle slope into the water at the bottom of the valley. You can see that to the left of the **arrow direction** there is a slope that is not all that gentle, and to the right a sheer cliff, so the transition cliff should take the height of the slope on the left as its baseline.
 
-        ![](../../assets/editor/041.png)
+        ![](../../assets/img/037.png)
 
         Because **when drawing a platform you have to make sure the end edge is to the right of the direction the start edge travels in**, and the start edge is the edge that decides the height, we should first draw on the gentle slope to the left of the arrow, following the arrow direction of figure 1.
-        ![](../../assets/editor/042.png)
+        ![](../../assets/img/038.png)
 
         (Eight points were drawn; if you want the change to be more even you can place a few more.) Then press space, place the other corresponding eight points to the right of the arrow, and press space a second time to finish drawing.
  
-        ![](../../assets/editor/043.png)
+        ![](../../assets/img/039.png)
 
-        ![](../../assets/editor/044.png)
+        ![](../../assets/img/040.png)
 
         Then fine-tune the platform to make it reasonable.
 
@@ -190,12 +198,12 @@ Write the text here.
 
         (If your platform is that purple-and-black broken render colour, then congratulations, you placed it the wrong way round — please note once more that when drawing a platform you have to make sure the end edge is to the right of the direction the start edge travels in.)
 
-        ![](../../assets/editor/045.png)
+        ![](../../assets/img/041.png)
 
         Have a look in game~
 
         <span class="redact" tabindex="0">Sure enough it came out a total mess — which shows how important it is to add a few more anchors and polish the terrain. Let this be a warning to you all :(</span>
-        ![](../../assets/editor/046.png)
+        ![](../../assets/img/042.png)
 
 
 * * *
@@ -208,7 +216,7 @@ Write the text here.
 
     ItemSupplyScatter places the trigger area of a stash or an armory: stash is the stash, weapon_rack is the armory; once Select has picked it, click ChangeType below to switch.
 
-    ![](../../assets/editor/030.png)
+    ![](../../assets/img/026.png)
     * * *
 
     CrateScatter and CrateEraser place wooden crates and delete wooden crates; the items inside are random and cannot be specified.
@@ -218,7 +226,7 @@ Write the text here.
     BaseScatter creates a base by left-dragging. With it selected by Select, you can change the base's displayed name (Name) and specify which faction captured this base first (Faction).
 
 
-    ![](../../assets/editor/031.png)
+    ![](../../assets/img/027.png)
 
     ??? quote "A note on Faction"
         If you do not use Faction the base is assigned at random; filling in an integer assigns it by that integer's category, and the player faction defaults to faction 0.
@@ -232,23 +240,23 @@ Write the text here.
 
     The search bar is like Wall's, so no more detail here.
 
-    ![](../../assets/editor/032.png)
+    ![](../../assets/img/028.png)
     * * *
     StoneEraser and StoneScatter delete a random rock or place a random rock; for what the rocks look like see [Model inventories · MESH E](../tables/mesh.md).
 
     TreeEraser and TreeScatter delete a random tree or place a random tree; for what the trees look like see [Model inventories · MESH E](../tables/mesh.md).
 
-    ![](../../assets/editor/033.png)
+    ![](../../assets/img/029.png)
     * * *
     The tool at the very bottom is used like Wall: it places power poles as nodes, and once they are placed you press space to run wires in order between each pair — the wires are decoration only, with no collision.
 
-    ![](../../assets/editor/034.png)
+    ![](../../assets/img/030.png)
     * * *
     With it selected by Select, you can see the id, the kind and the collision box on this panel (not shown if it is the default).
     With ReCollision ticked you can change length, height and width in the window above (measured from the centre).
     offset sets a custom offset (the first field grows along X to the right, the second grows along Z towards the top, the third grows along Y downwards).
 
-    ![](../../assets/editor/035.png)
+    ![](../../assets/img/031.png)
 
 
 * * *
@@ -257,7 +265,7 @@ Write the text here.
 ??? note "Used to lay down the terrain's curvature. (expand for details)"
     HeightBush is the terrain brush. In the panel at the bottom left, SetHardness is the hardness, which decides how steep the transition is between the height you are painting and the background height, range 0 to 1; SerRange is the terrain brush's range; SetHeight is the terrain brush's height, range 0 to 1. Press X to lock the brush horizontally, Y to lock it vertically.
 
-    ![](../../assets/editor/036.png)
+    ![](../../assets/img/032.png)
     * * *
     HeightSmudge drags the height within a certain range under the mouse and, following the direction the mouse moves, makes the nearby terrain deform as a transition.
     * * *
@@ -267,7 +275,7 @@ Write the text here.
     * * *
     heightPath is the path terrain brush; it is used like the Wall tool, the top left explains the relevant values and you can try it yourself.
 
-    ![](../../assets/editor/037.png)
+    ![](../../assets/img/033.png)
 
 * * *
 ### TerrainBash { #terrainbash }
@@ -275,11 +283,11 @@ Write the text here.
     Pathpainter is the path ground-texture brush; it is used like the Wall tool, the top left explains the relevant values and you can try it yourself.
     The decay exponent is adjusted with [ and ]; it is not a description typed twice that turned into [[/]].
 
-    ![](../../assets/editor/038.png)
+    ![](../../assets/img/034.png)
     * * *
     painter is the ground-texture brush: Chg Index is the material kind, a number; Chg Rng is the range; Chg Har is the hardness.
 
-    ![](../../assets/editor/039.png)
+    ![](../../assets/img/035.png)
     !!! warning "In version 0101, when you use this tool there may be a spare adjustment bar in the bottom left; it has no effect at all."
     * * *
     Smooth flattens the ground texture over the whole map.
@@ -298,7 +306,7 @@ Write the text here.
     * * *
     Once Select has picked it, you can use Length to change this decal's size, that is its scale.
 
-    ![](../../assets/editor/040.png)
+    ![](../../assets/img/036.png)
 
 
 * * *
@@ -321,7 +329,7 @@ Write the text here.
 ??? note "The steps"
     1. Read the id here.
 
-    ![](../../assets/editor/050.png)
+    ![](../../assets/img/046.png)
 
     /// caption
     Select the object to see it, or crack open the svg and look.
@@ -334,7 +342,7 @@ Write the text here.
 
     2. Put the ID into the search box and then click the search button on the right.
 
-    ![](../../assets/editor/051.png)
+    ![](../../assets/img/047.png)
 
     /// caption
     You can see small green text appear below — the search worked.
@@ -344,11 +352,11 @@ Write the text here.
     Oh no! RWR crashed halfway through loading my map?!
     Look through rwr_game.log under C:\Users\user\AppData\Roaming\Running with rifles and you can see that this time RWR blew up because it could not locate crate_adjusted.mesh.
 
-    ![](../../assets/editor/052.png)
+    ![](../../assets/img/048.png)
 
     Search the svg map for this mesh and you find there are two related static_objects.
 
-    ![](../../assets/editor/053.png)
+    ![](../../assets/img/049.png)
 
     /// caption
     Only one is shown here
@@ -356,7 +364,7 @@ Write the text here.
 
     Search for those two static_objects and — wow, the hit rate really is high — you see the related id straight away.
 
-    ![](../../assets/editor/054.png)
+    ![](../../assets/img/050.png)
 
     /// caption
     After that you just use the id search to delete those two objects from the map and you are done
@@ -409,7 +417,7 @@ Used to load detailed models and part of the materials; you can skip it.
 
 1. Find the root folder of Running With Rifles on Steam. You can locate it in the Steam client via Manage → Browse local files.
 
-    ![](../../assets/editor/047.png)
+    ![](../../assets/img/043.png)
 
 2. Follow `RunningWithRifles\media\packages\vanilla` down to the `models` folder and pick it.
 3. Click **load mesh**.
@@ -421,7 +429,7 @@ Used to load detailed models and part of the materials; you can skip it.
 
 Once it is set the result looks like this (a Mesh, as an example):
 
-![](../../assets/editor/048.png)
+![](../../assets/img/044.png)
 
 #### 3. Choosing the textures path { #textures-path }
 
@@ -436,7 +444,7 @@ Once it is set the result looks like this (a Mesh, as an example):
 
 Once it is set the result looks like this (a Decal, as an example):
 
-![](../../assets/editor/049.png)
+![](../../assets/img/045.png)
 
 * * *
 ### RefpM { #reference-images }

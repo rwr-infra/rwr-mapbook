@@ -1,8 +1,8 @@
 ---
 title: "Vehicle Scatter"
 description: "The vehicle list."
-source_sha256: 3e3aabe580f1ada196caa444924d3de86bec639180c7d120eedba5cd2cfa05fa
-translated: 2026-12-26
+source_sha256: cee0fd282b1d6b9d875a547056c5c1e30c359fda04113179bbe62084d2baeecd
+translated: 2026-12-27
 nav_label: "Vehicle Scatter"
 icon: lucide/box
 ---
@@ -138,10 +138,10 @@ icon: lucide/box
 |  | TOW Wiesel airdrop beacon<br>wiesel_spawn.vehicle | Keeps spawning periodically |
 |  | Banana car<br>banana_car.vehicle |  |
 |  | Banana car airdrop beacon<br>banana_car_spawn.vehicle | Keeps spawning periodically |
-|  | Banana peel spawner<br>banana_peel_spawner.vehicle | A banana peel that keeps spitting out exploding banana cars<br>Keeps spawning periodically, with a very short gap between them<br>![](../assets/tables/vehicle-scatter/050.png) |
+|  | Banana peel spawner<br>banana_peel_spawner.vehicle | A banana peel that keeps spitting out exploding banana cars<br>Keeps spawning periodically, with a very short gap between them<br>![](../assets/img/517.png) |
 |  | G17/A1 amphibious assault vehicle<br>aav7.vehicle |  |
 |  | G17/A1 amphibious assault vehicle airdrop beacon<br>aav7_spawn.vehicle | Keeps spawning periodically |
-|  | Cover airdrop beacon<br>cover_crate_para.vehicle | Keeps spawning periodically<br>![](../assets/tables/vehicle-scatter/051.png) |
+|  | Cover airdrop beacon<br>cover_crate_para.vehicle | Keeps spawning periodically<br>![](../assets/img/518.png) |
 |  | Armed truck<br>guntruck.vehicle |  |
 |  | Armed truck airdrop intermediary<br>guntruck_para.vehicle | Armed truck airdrop intermediary; only spawns once at the start of the round, and its effect is to drop one armed truck |
 |  | Armed truck airdrop beacon<br>guntruck_spawn.vehicle | Keeps spawning periodically |
@@ -158,7 +158,7 @@ icon: lucide/box
 |  | VFS armoured scout vehicle<br>vfs_at.vehicle |  |
 |  | Missile launcher<br>missile_launcher.vehicle |  |
 |  | Small cover dug with an entrenching tool<br>sandbag_cover.vehicle |  |
-|  | Dog crate<br>dogcrate_para.vehicle | Spawns on the ground, then bursts open and spawns one dog<br>Keeps spawning periodically<br>![](../assets/tables/vehicle-scatter/055.png) |
+|  | Dog crate<br>dogcrate_para.vehicle | Spawns on the ground, then bursts open and spawns one dog<br>Keeps spawning periodically<br>![](../assets/img/519.png) |
 |  | Formula One racing car<br>f1.vehicle |  |
 |  | Formula One racing car airdrop beacon<br>f1_spawn.vehicle | Keeps spawning periodically |
 |  | LAI-109 multiple rocket launcher vehicle<br>lai-109.vehicle |  |

@@ -802,6 +802,14 @@
       var all = list.querySelectorAll("details.v3d-skin[open]");
       for (var k = 0; k < all.length; k++) all[k].open = false;
     });
+    // toggle 事件不冒泡，用捕获挂在容器上；展开/收起都同步槽位的抬升类，
+    // 让下拉列表盖过右侧相邻的预览槽位（见 extra.css 的 .v3d-slot.is-skin-open）。
+    list.addEventListener("toggle", function (e) {
+      var d = e.target;
+      if (!d || !d.classList || !d.classList.contains("v3d-skin")) return;
+      var slot = d.closest(".v3d-slot");
+      if (slot) slot.classList.toggle("is-skin-open", !!d.open);
+    }, true);
   }
 
   /* ── 按住槽位拖动旋转（鼠标 / 触屏统一 Pointer Events） ───────────────── */

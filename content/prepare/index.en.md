@@ -1,8 +1,8 @@
 ---
 title: "Getting ready"
 description: "How to configure the editor once it is downloaded, link it to your RWR map folder, and switch on the free camera."
-source_sha256: 94b66bf7b7a636e619965ed3a91857cff26797918babf7eaaf9349b89350d21c
-translated: 2026-10-31
+source_sha256: 6eaa3b25ab7e11445c03daaf8c02ac8866b7e1c254219fd5bf989735c1559c94
+translated: 2026-12-27
 nav_label: "Getting ready"
 icon: lucide/download
 ---
@@ -55,7 +55,7 @@ icon: lucide/download
 1. Download the [latest editor build](../download/index.md#download), then unzip the file to
     whatever path you like.
 
-    ![](../assets/editor/001.png)
+    ![](../assets/img/001.png)
 
     /// caption
     Unzip it to a path without Chinese characters
@@ -63,7 +63,7 @@ icon: lucide/download
 
 2. Inside `1007_Data`, create a `templates` folder and a `map` folder.
 
-    ![](../assets/editor/002.png)
+    ![](../assets/img/002.png)
 
     /// caption
     Create the two folders, templates and map
@@ -72,7 +72,7 @@ icon: lucide/download
 3. Pick and download a [template](../download/index.md#materials) and put it in the editor's
     `templates` folder.
 
-    ![](../assets/editor/003.png)
+    ![](../assets/img/003.png)
 
     /// caption
     Put the template into templates
@@ -82,13 +82,13 @@ icon: lucide/download
     `map` folder. If you are not sure, use `map7` (it is the basis of the template file, and
     keeping the two in step sidesteps a few mysterious problems).
 
-    ![](../assets/editor/004.png)
+    ![](../assets/img/004.png)
 
     /// caption
     Copy the map file you picked to work on
     ///
 
-    ![](../assets/editor/005.png)
+    ![](../assets/img/005.png)
 
     /// caption
     Put it into the map folder
@@ -114,13 +114,13 @@ that step.
 
 1. Press ++win+r++, type `cmd`, and open the command prompt.
 
-    ![](../assets/editor/006.png)
+    ![](../assets/img/006.png)
 
     /// caption
     The Win+R run box, type cmd
     ///
 
-    ![](../assets/editor/007.png)
+    ![](../assets/img/007.png)
 
     /// caption
     The cmd window that opens
@@ -139,7 +139,7 @@ that step.
         command; otherwise it reports that the folder already exists and the link cannot be
         made.
 
-    ![](../assets/editor/008.png)
+    ![](../assets/img/008.png)
 
     /// caption
     Type the mklink command
@@ -147,7 +147,7 @@ that step.
 
 3. When it is done it should look like this:
 
-    ![](../assets/editor/009.png)
+    ![](../assets/img/009.png)
 
     /// caption
     Created successfully
@@ -164,7 +164,7 @@ that step.
     skip_nat_server_usage debugmode no_simulation auto_update_tree_foliage big_water
     ```
 
-    ![](../assets/editor/010.png)
+    ![](../assets/img/010.png)
 
     /// caption
     Fill in the launch options
@@ -179,7 +179,7 @@ that step.
 
 2. Open the game, click "Start a new Quick Match mode", then click "Load mods".
 
-    ![](../assets/editor/011.png)
+    ![](../assets/img/011.png)
 
     /// caption
     Start a quick match
@@ -187,7 +187,7 @@ that step.
 
 3. Select Camera mod.
 
-    ![](../assets/editor/012.png)
+    ![](../assets/img/012.png)
 
     /// caption
     Select Camera mod
@@ -195,7 +195,7 @@ that step.
 
 4. Enter a map, press ++f4++ and move the mouse, and see whether anything responds.
 
-    ![](../assets/editor/013.png)
+    ![](../assets/img/013.png)
 
     /// caption
     Enter a map and press F4

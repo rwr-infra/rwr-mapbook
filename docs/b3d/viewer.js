@@ -595,10 +595,7 @@
   /* ── 场景：若干层盒子（四面各自的 style）+ 楼板 + 屋顶 ── */
   function buildScene(mat) {
     var boxes = [];
-    // 地面：顶面正好在 y=0，建筑站在上面；大一圈，避免转视角时露出边
-    boxes.push({ ground: true, size: [80, 0.6, 80], y: -0.6,
-                 faces: { top: { tint: [0.36, 0.35, 0.33] },
-                          default: { tint: [0.5, 0.5, 0.48] } } });
+    // 不画地面：360° 任意角度（含从下往上看）都能看到完整房子
     var groups = ["1st", "other"];
     // 各面 style 合成纹理，取最长的那一面决定楼体宽度
     var tex = {};
@@ -1035,7 +1032,7 @@
       }
       self.rotY -= (e.clientX - oldX) * 0.009;
       // 上下：往下拖 → 模型往下转（相机升高、俯看，模型顶部朝屏幕下方倒）
-      self.rotX = Math.max(-1.15, Math.min(1.2, self.rotX + (e.clientY - oldY) * 0.009));
+      self.rotX = Math.max(-1.5, Math.min(1.5, self.rotX + (e.clientY - oldY) * 0.009));
       self.scheduleDraw();
     });
     cv.addEventListener("wheel", function (e) {
@@ -1153,7 +1150,7 @@
     var tanV = Math.tan(45 * Math.PI / 360);
     var tanH = tanV * cv.width / cv.height;    // 水平半视口（跟画布长宽比走）
     var rH = 0.5 * Math.hypot(span, zext);     // 水平对角线：任意旋转角都不出画
-    var vExt = h * Math.cos(this.rotX) + zext * Math.sin(this.rotX);  // 俯视时深度投影进竖向
+    var vExt = Math.abs(h * Math.cos(this.rotX) + zext * Math.sin(this.rotX));  // 俯/仰视时深度投影进竖向
     var dist = Math.max(rH / tanH, (vExt / 2) / tanV) * 1.06 / this.zoom;
     // 取景中心：楼体几何中心、往 +Z（箭头侧）偏一点，让箭头一起入画
     var tx = 0, ty = h * 0.45, tz = (arrowZ - span / 2) / 2;

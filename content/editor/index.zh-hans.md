@@ -7,11 +7,19 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
 # 功能介绍 { #overview }
 
-![](../assets/editor/016.png)
+![](../assets/img/014.png)
 
 /// caption
 地编主界面。
 ///
+
+
+
+
+
+
+
+
 
 
 ## 主界面工具
@@ -73,17 +81,17 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     * * *    
     在搜索栏中可搜索对应名称来快速选择对象，每种墙的模型见[模型清单 · Wall E & Platform E](../tables/wall.md)。
 
-    ![](../assets/editor/017.png)
+    ![](../assets/img/015.png)
 
     * * *
     在用 Select 选中后，可以在这个界面编辑坐标（第一项为 X 轴向右增长、第二项为 Y 轴向下增长，数据为鼠标当前位置坐标的二倍）、使用 Add Point 来在绘制方向增加一条相连的线段、使用叉号来删除这段节点。
 
-    ![](../assets/editor/018.png)
+    ![](../assets/img/016.png)
 
     * * *
     在用 Select 选中多个后，可以在这个界面进行删除指定对象的操作，Buiding、Mesh 等同理。
 
-    ![](../assets/editor/019.png)
+    ![](../assets/img/017.png)
 
     * * *
     在用 Select 选中后，可以在这个界面查看 id、当前层、墙的种类以及设置自定义高度与是否 Merge。
@@ -91,7 +99,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     Marge 默认勾选，目的是防止 AI 卡墙翻不过去。
 
     勾选 ReHeight 后，可以自行输入墙的高度。
-    ![](../assets/editor/020.png)
+    ![](../assets/img/018.png)
 
 
 
@@ -110,12 +118,12 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     * * *
     在搜索栏中可搜索对应名称来快速选择对象，每种建筑的模型见[模型清单 · Building E](../tables/building.md)。
 
-    ![](../assets/editor/021.png)
+    ![](../assets/img/019.png)
 
     * * *
     最上方 HeightDown 与 HeightUp 的作用为改变点击位置的 Building 高度，每次变化 2（6）。RoofSwitch 的作用为将屋顶变为尖顶/平顶，尖顶方向固定需要选择建筑物后按 ++r++ 自行旋转。
 
-    ![](../assets/editor/022.png)
+    ![](../assets/img/020.png)
 
     !!! quote "建议先调整完 Height 后再在上方叠加新的对象，上方的对象高度不会随下方 Building 高度的变化而变化。"
 
@@ -124,7 +132,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
     Offset 的作用是设置自定义偏移度（第一项为 X 轴向右增长、第二项为 Z 轴向顶部增长、第三项为 Y 轴向下增长）。
 
-    ![](../assets/editor/023.png)
+    ![](../assets/img/021.png)
 
     !!! warning 
         目前 X 轴无法修改。
@@ -142,26 +150,26 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     * * *
     搜索栏与 Wall 类似，不再赘述，每种平台的模型见[模型清单 · Wall E & Platform E](../tables/wall.md)。
     
-    ![](../assets/editor/026.png)
+    ![](../assets/img/022.png)
     * * *
     最下方的 TypeChange 的作用为让点击位置的 Platform 在"无特殊属性"、"deck 属性"、"bridge" 属性之间切换。
 
     ChangeHeight 的操作为在设置完高度后按回车进入工具使用状态，作用为改变点击位置的 Platform 高度。
 
-    ![](../assets/editor/027.png)
+    ![](../assets/img/023.png)
     !!! warning "属性介绍这一块还没写完"
     * * *
 
     在用 Select 选中后，可以在这个界面编辑坐标，方法与 Wall 类似，不再赘述。
 
-    ![](../assets/editor/028.png)
+    ![](../assets/img/024.png)
 
     * * *
     在用 Select 选中后，可以在这个界面查看 type、id、当前层、顶部材质、平台侧面墙的种类、平台上方附加墙的种类、墙的高度。
     平台上方附加墙的种类可以使用 WallE 工具进行更改。
     SetMaterial 中添加的值可以是 wood、grass、pavement、terrian。
 
-    ![](../assets/editor/029.png)
+    ![](../assets/img/025.png)
     !!! warning "材质预览这一块还没写完"
     * * *
     ??? quote "如何画平台？"
@@ -170,16 +178,16 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
         我们这次的目的是要从左侧的高处用缓坡到达谷底的水中，可以看到在**箭头方向**的左侧是一个不那么平  缓的坡，右侧则为陡崖，那我们就应该以左侧的坡的高度为基准制作一个过度的山崖。
 
-        ![](../assets/editor/041.png)
+        ![](../assets/img/037.png)
 
         因为**绘制平台时需保证终点边在起点边行进方向右边**，同时起点边为判定高度的边，所以我们应该先在  箭头的左侧缓坡处，沿着图一的箭头方向绘制。
-        ![](../assets/editor/042.png)
+        ![](../assets/img/038.png)
 
         （画了八个点，如果想让变化更均匀可以多点几个）之后按空格，在箭头右侧放置另外对应的八个点，再按  一次空格完成绘制。
  
-        ![](../assets/editor/043.png)
+        ![](../assets/img/039.png)
 
-        ![](../assets/editor/044.png)
+        ![](../assets/img/040.png)
 
         之后对平台进行细致调整，使其合理。
 
@@ -187,12 +195,12 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
         （如果你的平台是紫黑相间的错误渲染颜色，那么恭喜你你放反了，请再次注意绘制平台时需保证终点边在  起点边行进方向右边）
 
-        ![](../assets/editor/045.png)
+        ![](../assets/img/041.png)
 
         进游戏看看~
 
         <span class="redact" tabindex="0">果不其然做的一坨，可见多加几个锚点和完善地形的重要性，希望各位引以为戒:(</span>
-        ![](../assets/editor/046.png)
+        ![](../assets/img/042.png)
 
 
 * * *
@@ -205,7 +213,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
     ItemSupplyScatter 的作用为放置一个储藏室或军械库的判定区，stash 为储藏室，weapon_rack 为军械库，Select 选中后点击下方 ChangeType 进行切换。
 
-    ![](../assets/editor/030.png)
+    ![](../assets/img/026.png)
     * * *
 
     CrateScatter 与 CrateEraser 的作用为放置木头箱子与删除木头箱子，里面的物品随机，无法指定。
@@ -215,7 +223,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     BaseScatter 的作用为左键拖动创建据点，在用 Select 选中后，可以分别更改据点的名字显示（ Name ）与指定该据点最开始被哪个阵营占领（ Faction ）。
 
 
-    ![](../assets/editor/031.png)
+    ![](../assets/img/027.png)
 
     ??? quote "关于 Faction 的一些说明"
         不使用Faction那这个据点将会进行随机分配，填写整数数字则会按整数的类别进行分配，玩家阵营默认为0号阵营。
@@ -229,23 +237,23 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
     搜索栏与 Wall 类似，不再赘述。
 
-    ![](../assets/editor/032.png)
+    ![](../assets/img/028.png)
     * * *
     StoneEraser 与 StoneScatter 的作用为删除一个随机石头或放置一个随机石头，石头的样子见[模型清单 · MESH E](../tables/mesh.md)。
 
     TreeEraser 与 TreeScatter 的作用为删除一个随机树或放置一个随机树，树的样子见[模型清单 · MESH E](../tables/mesh.md)。
 
-    ![](../assets/editor/033.png)
+    ![](../assets/img/029.png)
     * * *
     最下方的工具使用方法与 Wall 类似，作用为放置电线杆作为节点，放完后按空格进行按顺序的两两间电线连线，电线仅为装饰物，无碰撞。
 
-    ![](../assets/editor/034.png)
+    ![](../assets/img/030.png)
     * * *
     在用 Select 选中后，可以在这个界面查看 id、种类、碰撞体积（如果是默认则不显示）。
     勾选 ReCollision 后可在上方窗口内更改长、高、宽（以中心为基准）。
     offset 的作用是设置自定义偏移度（第一项为 X 轴向右增长、第二项为 Z 轴向顶部增长、第三项为 Y 轴向下增长）。
 
-    ![](../assets/editor/035.png)
+    ![](../assets/img/031.png)
 
 
 * * *
@@ -254,7 +262,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 ??? note "用来铺设地面的弧度变化。（展开以查看详细介绍）"
     HeightBush 的作用为地形刷，左下角界面中的 SetHardness 为硬度，决定着当前刷取地形的高度与背景高度的过渡陡缓，范围为 0 到 1、SerRange 为地形刷的范围、SetHeight 为地形刷的高度，范围为 0 到 1。按 X 横向锁定笔刷，按 Y 纵向锁定。
 
-    ![](../assets/editor/036.png)
+    ![](../assets/img/032.png)
     * * *
     HeightSmudge 的作用为拖拽鼠标下一定范围内的高度，并跟随鼠标移动方向使临近的地形产生过渡形变。
     * * *
@@ -264,7 +272,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     * * *
     heightPath 的作用为路径地形刷，使用方式类似 Wall 工具，相关数据调整左上角均有说明，可自行尝试。
 
-    ![](../assets/editor/037.png)
+    ![](../assets/img/033.png)
 
 * * *
 ### TerrainBash 说明 { #terrainbash }
@@ -272,11 +280,11 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     Pathpainter 的作用为路径地面质地刷，使用方式类似 Wall 工具，相关数据调整左上角均有说明，可自行尝试。
     衰减指数用 [ 以及 ] 调整，并不是描述重复打成了 [[/]]。
 
-    ![](../assets/editor/038.png)
+    ![](../assets/img/034.png)
     * * *
     painter 的作用为地面质地刷，Chg Index 为材质种类，填数字、Chg Rng 为范围、Chg Har 为硬度。
 
-    ![](../assets/editor/039.png)
+    ![](../assets/img/035.png)
     !!! warning "0101 版本中使用这个工具的时候左下角可能会有个多余的调节栏，实际没有任何作用。"
     * * *
     Smooth 的作用为平缓全图的地面质地。
@@ -295,7 +303,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     * * *
     Select 选中后，可以使用 Length 更改这个贴花的大小，也就是缩放比例。
 
-    ![](../assets/editor/040.png)
+    ![](../assets/img/036.png)
 
 
 * * *
@@ -317,7 +325,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 ??? note "相关步骤"
     1.在这看id。
 
-    ![](../assets/editor/050.png)
+    ![](../assets/img/046.png)
 
     /// caption
     使用 Select 选中对象查看，或直接拆svg找。
@@ -330,7 +338,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
     2.把 ID 填进搜索框之后点右边的搜索按钮。
 
-    ![](../assets/editor/051.png)
+    ![](../assets/img/047.png)
 
     /// caption
     可以看到下面出现小绿字，搜索成功。
@@ -340,11 +348,11 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
     哎呦我去！RWR刚加载完一半我的地图就崩溃了？！
     在C:\Users\用户\AppData\Roaming\Running with rifles路径下翻翻rwr_game.log，可以看到这次是RWR因为没法定位到crate_adjusted.mesh，自爆了。
 
-    ![](../assets/editor/052.png)
+    ![](../assets/img/048.png)
 
     在svg地图中搜一下这个mesh，发现有两个相关的static_object。
 
-    ![](../assets/editor/053.png)
+    ![](../assets/img/049.png)
 
     /// caption
     这里只展示了一个
@@ -352,7 +360,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
     再去搜索这俩static_object，哇爆率真的高一下就看到相关id了。
 
-    ![](../assets/editor/054.png)
+    ![](../assets/img/050.png)
 
     /// caption
     后续就是用id搜索功能给这俩对象从地图上删了就完事了
@@ -404,7 +412,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
 1. 找到 Steam 上小兵步枪的根目录。可以在 Steam 界面里「管理 → 浏览本地文件」去定位。
 
-    ![](../assets/editor/047.png)
+    ![](../assets/img/043.png)
 
 2. 顺着 `RunningWithRifles\media\packages\vanilla` 找到 `models` 文件夹，选中它。
 3. 点击 **load mesh**。
@@ -416,7 +424,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
 设置完成后效果如下（以 Mesh 为例）：
 
-![](../assets/editor/048.png)
+![](../assets/img/044.png)
 
 #### 三、textures path 选择 { #textures-path }
 
@@ -431,7 +439,7 @@ description: "地编界面的功能介绍：顶栏工具逐项说明、交互按
 
 设置完成后效果如下（以 Decal 为例）：
 
-![](../assets/editor/049.png)
+![](../assets/img/045.png)
 
 * * *
 ### RefpM 说明 { #reference-images }

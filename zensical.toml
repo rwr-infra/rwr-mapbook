@@ -17,9 +17,8 @@ copyright = "RWR 地编手册 · 由 RWR 地图编辑组维护"
 # 读者要找的是能下载、能提 issue 的那个项目，手册的源码在哪儿对他没用。
 #
 # ⚠️ Zensical 对公开的 GitHub 仓库会自动去 api.github.com 取 star / fork / 最新
-# release 数并渲染在图标旁——那是每个访客一次第三方请求。本站把这一项在同意表单里
-# 显式关掉（见下面 [project.extra.consent.cookies] 的 github = false），以维持
-# 「本站不发起任何第三方请求」这句话。要显示计数就删掉那里的一行。
+# release 数并渲染在图标旁——那是每个访客一次第三方请求。本站不启用这些计数，
+# 以维持「本站不发起任何第三方请求」这句话（见「关于」页的数据隐私声明）。
 #
 # 不设 repo_name 时 Zensical 拿 URL 的域名推断，页眉那行字只剩「GitHub」；
 # 写上仓库名读者才知道点进去是哪儿。
@@ -37,7 +36,7 @@ extra_css = [
 ]
 # 原则：本站不引任何外部脚本或字体，全部自托管。
 # 原先这里挂了 unpkg 上的 MathJax，但站内没有一篇用到数学，
-# 却让每个访客在每次浏览时都向 unpkg 暴露一次 IP —— 与「数据隐私」页的
+# 却让每个访客在每次浏览时都向 unpkg 暴露一次 IP —— 与「关于」页的数据隐私
 # 声明直接冲突，故整个移除（见 docs/stylesheets/fonts.css 的同类说明）。
 #
 # 同样的账，图片灯箱也欠着：glightbox 插件在点开图片时默认从 unpkg 取
@@ -79,6 +78,9 @@ extra_javascript = [
   "javascripts/copy-code.js",
   "javascripts/download.js",
   "javascripts/lightbox-zoom.js",
+  # 全站禁用连点两下的「双击选词」：中文无空格，点两下提示框会选中一大片。
+  # 单击与拖选复制不受影响，见文件内注释。
+  "javascripts/no-dblclick-select.js",
   # Building E 页面的 3D 预览：脚本自己判断是不是 building 页才启动，数据也到那时才 fetch。
   # 它与 data.json、贴图全在 docs/b3d/ 里，不跟别的脚本混在 javascripts/ 下。
   "b3d/viewer.js",
@@ -110,11 +112,6 @@ site_subtitle = "RWR 地编手册"
 site_name_en = "RWR Map Editor's Handbook"
 copyright_en = "RWR Map Editor's Handbook · maintained by the RWR map-editing group"
 site_author_en = "RWR Map Editing Group"
-consent_title_en = "Data & privacy"
-consent_description_en = "This site collects no visitor data. There is no analytics, no advertising, no cookie and no third-party request of any kind. Fonts, styles and scripts are all self-hosted, so any page contacts this site’s domain only. A single light/dark display preference is stored locally by the browser, and is removed when browser data is cleared."
-
-consent_title_zh_hant = "資料隱私"
-consent_description_zh_hant = "本站不收集任何存取資料：無統計、無廣告，亦不設定 cookie 或發起任何第三方請求。字型、樣式與腳本均由本站自行託管，存取任何頁面只連接本站一個網域。瀏覽器本機僅儲存一項深淺色顯示偏好，清除瀏覽器資料後即被移除。"
 
 # 页面包屑的根（默认语言的根标签，例如「首页」）
 nav_root_label_en = "Home"
@@ -149,11 +146,6 @@ footer_note_zh_hant = "由 Zensical 構建<br>字型與腳本全部自託管"
 # 文案）——所以挪到这里，模板只按后缀取。
 # （原先还有第四段「按标签浏览」指向标签索引；标签整个删掉之后，它跟着没了。）
 
-# 「隐私设置」指向 #__consent，也就是那份数据隐私说明（见 consent 一节）。
-footer_privacy = "隐私设置"
-footer_privacy_en = "Privacy settings"
-footer_privacy_zh_hant = "隱私設定"
-
 # 「回到顶部」也就是回 #top。
 footer_back_top = "回到顶部 ↑"
 footer_back_top_en = "Back to top ↑"
@@ -171,14 +163,6 @@ footer_repo = "文档仓库"
 footer_repo_en = "Docs repository"
 footer_repo_zh_hant = "文檔倉庫"
 footer_repo_url = "https://github.com/rwr-infra/rwr-mapbook"
-
-# 同意表单「接受」按钮的文字（主题键名是 consent.accept，见 partials/language.html）。
-# 表单原意是让人选第三方 cookie，但本站没有任何可选项（见下面的 consent 一节），
-# 对一个只是把话说清楚的说明框，「同意」在语义上是错的——所以这里换成公告体里
-# 表示「已阅知」的说法，不用「知道了」这类口语答复。
-consent_accept = "我已知悉"
-consent_accept_en = "Acknowledged"
-consent_accept_zh_hant = "我已知悉"
 
 # ── 主题界面文案包 ────────────────────────────────────────────────────────
 # 主题自带的界面文案包是 partials/languages/<包名>.html，包名**不等于**语言代码：
@@ -234,36 +218,8 @@ footer_logo = "assets/rwricon.png"
 # 都不给就整组 og:image 不输出，免得指向一张不存在的图。
 # og_image = "assets/share.png"
 
-# ── 数据隐私：Zensical 原生的同意表单 ─────────────────────────────────────
-# 这个表单的原意是「在向第三方发请求之前征得同意」，勾选项对应的是
-# Google Analytics / GitHub 这类 cookie。
-#
-# ⚠️ 本模版默认**没有任何需要同意的第三方请求**：字体、样式、脚本全部自托管，
-# 不设任何 cookie。文案按公告体写：陈述事实，不作排比宣传，不用口语动词。
-# 篇幅仍从短——这是人人都会看到的浮层，不是隐私政策的正文位。
-# 所以下面**刻意不列任何 cookie 勾选项**——把不存在的东西列进同意表单，
-# 才是真正的不诚实。这个表单在这里承担两件事：
-#   1. 首次访问时把「本站不收集什么」当面讲清楚；
-#   2. 提供 #__consent 这个锚点，让人随时能回到这份说明
-#      （页脚链过去）。
-# 将来若真的引入统计，再把对应的 cookie 加进 [project.extra.consent.cookies]。
-[project.extra.consent]
-title = "数据隐私"
-description = "本站不收集任何访问数据：无统计、无广告，亦不设置 cookie 或发起任何第三方请求。字体、样式与脚本均由本站自行托管，访问任何页面只连接本站一个域名。浏览器本机仅保存一项深浅色显示偏好，清除浏览器数据后即被移除。"
-# 只有一个按钮：这里没有可选项，给「拒绝」按钮是不诚实的。
-actions = ["accept"]
-
-# overrides/partials/consent.html 的逻辑是「repo_url 里有 github.com 就自动补一个
-# GitHub 勾选项」——那一项管的正是 api.github.com 取 star / fork 的那次请求。
-# 本模版默认不要那次请求（理由见文件开头 repo_url 处的注释），故显式关掉：
-# 键存在且为 false，consent.html 既不自动补这一项，也不会把它渲染出来。
-# 于是同意表单里**一个勾选项都没有**，「不发起任何第三方请求」句句为真。
-# 若你启用了 repo_url 并想让读者能用 star 计数，删掉下面这一行即可。
-[project.extra.consent.cookies]
-github = false
-
-# 同上：config 里的这套文案是全站唯一的，其余语种按 _en / _zh_hant 取用
-# （见 overrides/partials/consent.html）。
+# 数据隐私声明已移到「关于」页第一行，这里不再启用 Zensical 的 consent 浮层
+# （主题 base.html 以 config.extra.consent 为开关，整块含脚本都不渲染）。
 
 [[project.extra.version]]
 id = "0101"
@@ -325,7 +281,7 @@ enabled = false
 # 目录式地址整站都点不动。
 #
 # ⚠️ 它同时会往 config.extra.polyfills 里塞一条 unpkg 上的 iframe-worker 垫片。
-#    本站不引任何外部脚本（见 zensical.toml 开头与「数据隐私」页），离线版更是
+#    本站不引任何外部脚本（见 zensical.toml 开头与「关于」页的数据隐私声明），离线版更是
 #    连不上任何网——所以 overrides/main.html 的 libs 块把外部的那些一律跳过。
 #
 # ⚠️ 下面这一行的行尾注释是 sed 的**锚点**，别删：Makefile 靠它把这一条翻成 true。

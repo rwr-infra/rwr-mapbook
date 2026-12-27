@@ -9,11 +9,19 @@ hide: [navigation]
 
 # 功能介紹 { #overview }
 
-![](../../assets/editor/016.png)
+![](../../assets/img/014.png)
 
 /// caption
 地編主界面。
 ///
+
+
+
+
+
+
+
+
 
 
 ## 主界面工具
@@ -75,17 +83,17 @@ hide: [navigation]
     * * *    
     在搜索欄中可搜索對應名稱來快速選擇對象，每種牆的模型見[模型清單 · Wall E & Platform E](../tables/wall.md)。
 
-    ![](../../assets/editor/017.png)
+    ![](../../assets/img/015.png)
 
     * * *
     在用 Select 選中後，可以在這個界面編輯坐標（第一項為 X 軸向右增長、第二項為 Y 軸向下增長，數據為鼠標當前位置坐標的二倍）、使用 Add Point 來在繪製方向增加一條相連的線段、使用叉號來刪除這段節點。
 
-    ![](../../assets/editor/018.png)
+    ![](../../assets/img/016.png)
 
     * * *
     在用 Select 選中多個後，可以在這個界面進行刪除指定對象的操作，Buiding、Mesh 等同理。
 
-    ![](../../assets/editor/019.png)
+    ![](../../assets/img/017.png)
 
     * * *
     在用 Select 選中後，可以在這個界面查看 id、當前層、牆的種類以及設置自定義高度與是否 Merge。
@@ -93,7 +101,7 @@ hide: [navigation]
     Marge 默認勾選，目的是防止 AI 卡牆翻不過去。
 
     勾選 ReHeight 後，可以自行輸入牆的高度。
-    ![](../../assets/editor/020.png)
+    ![](../../assets/img/018.png)
 
 
 
@@ -112,12 +120,12 @@ hide: [navigation]
     * * *
     在搜索欄中可搜索對應名稱來快速選擇對象，每種建築的模型見[模型清單 · Building E](../tables/building.md)。
 
-    ![](../../assets/editor/021.png)
+    ![](../../assets/img/019.png)
 
     * * *
     最上方 HeightDown 與 HeightUp 的作用為改變點擊位置的 Building 高度，每次變化 2（6）。RoofSwitch 的作用為將屋頂變為尖頂/平頂，尖頂方向固定需要選擇建築物後按 ++r++ 自行旋轉。
 
-    ![](../../assets/editor/022.png)
+    ![](../../assets/img/020.png)
 
     !!! quote "建議先調整完 Height 後再在上方疊加新的對象，上方的對象高度不會隨下方 Building 高度的變化而變化。"
 
@@ -126,7 +134,7 @@ hide: [navigation]
 
     Offset 的作用是設置自定義偏移度（第一項為 X 軸向右增長、第二項為 Z 軸向頂部增長、第三項為 Y 軸向下增長）。
 
-    ![](../../assets/editor/023.png)
+    ![](../../assets/img/021.png)
 
     !!! warning 
         目前 X 軸無法修改。
@@ -144,26 +152,26 @@ hide: [navigation]
     * * *
     搜索欄與 Wall 類似，不再贅述，每種平臺的模型見[模型清單 · Wall E & Platform E](../tables/wall.md)。
     
-    ![](../../assets/editor/026.png)
+    ![](../../assets/img/022.png)
     * * *
     最下方的 TypeChange 的作用為讓點擊位置的 Platform 在"無特殊屬性"、"deck 屬性"、"bridge" 屬性之間切換。
 
     ChangeHeight 的操作為在設置完高度後按回車進入工具使用狀態，作用為改變點擊位置的 Platform 高度。
 
-    ![](../../assets/editor/027.png)
+    ![](../../assets/img/023.png)
     !!! warning "屬性介紹這一塊還沒寫完"
     * * *
 
     在用 Select 選中後，可以在這個界面編輯坐標，方法與 Wall 類似，不再贅述。
 
-    ![](../../assets/editor/028.png)
+    ![](../../assets/img/024.png)
 
     * * *
     在用 Select 選中後，可以在這個界面查看 type、id、當前層、頂部材質、平臺側面牆的種類、平臺上方附加牆的種類、牆的高度。
     平臺上方附加牆的種類可以使用 WallE 工具進行更改。
     SetMaterial 中添加的值可以是 wood、grass、pavement、terrian。
 
-    ![](../../assets/editor/029.png)
+    ![](../../assets/img/025.png)
     !!! warning "材質預覽這一塊還沒寫完"
     * * *
     ??? quote "如何畫平臺？"
@@ -172,16 +180,16 @@ hide: [navigation]
 
         我們這次的目的是要從左側的高處用緩坡到達谷底的水中，可以看到在**箭頭方向**的左側是一個不那麼平  緩的坡，右側則為陡崖，那我們就應該以左側的坡的高度為基準製作一個過度的山崖。
 
-        ![](../../assets/editor/041.png)
+        ![](../../assets/img/037.png)
 
         因為**繪製平臺時需保證終點邊在起點邊行進方向右邊**，同時起點邊為判定高度的邊，所以我們應該先在  箭頭的左側緩坡處，沿着圖一的箭頭方向繪製。
-        ![](../../assets/editor/042.png)
+        ![](../../assets/img/038.png)
 
         （畫了八個點，如果想讓變化更均勻可以多點幾個）之後按空格，在箭頭右側放置另外對應的八個點，再按  一次空格完成繪製。
  
-        ![](../../assets/editor/043.png)
+        ![](../../assets/img/039.png)
 
-        ![](../../assets/editor/044.png)
+        ![](../../assets/img/040.png)
 
         之後對平臺進行細緻調整，使其合理。
 
@@ -189,12 +197,12 @@ hide: [navigation]
 
         （如果你的平臺是紫黑相間的錯誤渲染顏色，那麼恭喜你你放反了，請再次注意繪製平臺時需保證終點邊在  起點邊行進方向右邊）
 
-        ![](../../assets/editor/045.png)
+        ![](../../assets/img/041.png)
 
         進遊戲看看~
 
         <span class="redact" tabindex="0">果不其然做的一坨，可見多加幾個錨點和完善地形的重要性，希望各位引以為戒:(</span>
-        ![](../../assets/editor/046.png)
+        ![](../../assets/img/042.png)
 
 
 * * *
@@ -207,7 +215,7 @@ hide: [navigation]
 
     ItemSupplyScatter 的作用為放置一個儲藏室或軍械庫的判定區，stash 為儲藏室，weapon_rack 為軍械庫，Select 選中後點擊下方 ChangeType 進行切換。
 
-    ![](../../assets/editor/030.png)
+    ![](../../assets/img/026.png)
     * * *
 
     CrateScatter 與 CrateEraser 的作用為放置木頭箱子與刪除木頭箱子，裡面的物品隨機，無法指定。
@@ -217,7 +225,7 @@ hide: [navigation]
     BaseScatter 的作用為左鍵拖動創建據點，在用 Select 選中後，可以分別更改據點的名字顯示（ Name ）與指定該據點最開始被哪個陣營佔領（ Faction ）。
 
 
-    ![](../../assets/editor/031.png)
+    ![](../../assets/img/027.png)
 
     ??? quote "關於 Faction 的一些說明"
         不使用Faction那這個據點將會進行隨機分配，填寫整數數字則會按整數的類別進行分配，玩家陣營默認為0號陣營。
@@ -231,23 +239,23 @@ hide: [navigation]
 
     搜索欄與 Wall 類似，不再贅述。
 
-    ![](../../assets/editor/032.png)
+    ![](../../assets/img/028.png)
     * * *
     StoneEraser 與 StoneScatter 的作用為刪除一個隨機石頭或放置一個隨機石頭，石頭的樣子見[模型清單 · MESH E](../tables/mesh.md)。
 
     TreeEraser 與 TreeScatter 的作用為刪除一個隨機樹或放置一個隨機樹，樹的樣子見[模型清單 · MESH E](../tables/mesh.md)。
 
-    ![](../../assets/editor/033.png)
+    ![](../../assets/img/029.png)
     * * *
     最下方的工具使用方法與 Wall 類似，作用為放置電線杆作為節點，放完後按空格進行按順序的兩兩間電線連線，電線僅為裝飾物，無碰撞。
 
-    ![](../../assets/editor/034.png)
+    ![](../../assets/img/030.png)
     * * *
     在用 Select 選中後，可以在這個界面查看 id、種類、碰撞體積（如果是默認則不顯示）。
     勾選 ReCollision 後可在上方窗口內更改長、高、寬（以中心為基準）。
     offset 的作用是設置自定義偏移度（第一項為 X 軸向右增長、第二項為 Z 軸向頂部增長、第三項為 Y 軸向下增長）。
 
-    ![](../../assets/editor/035.png)
+    ![](../../assets/img/031.png)
 
 
 * * *
@@ -256,7 +264,7 @@ hide: [navigation]
 ??? note "用來鋪設地面的弧度變化。（展開以查看詳細介紹）"
     HeightBush 的作用為地形刷，左下角界面中的 SetHardness 為硬度，決定着當前刷取地形的高度與背景高度的過渡陡緩，範圍為 0 到 1、SerRange 為地形刷的範圍、SetHeight 為地形刷的高度，範圍為 0 到 1。按 X 橫向鎖定筆刷，按 Y 縱向鎖定。
 
-    ![](../../assets/editor/036.png)
+    ![](../../assets/img/032.png)
     * * *
     HeightSmudge 的作用為拖拽鼠標下一定範圍內的高度，並跟隨鼠標移動方向使臨近的地形產生過渡形變。
     * * *
@@ -266,7 +274,7 @@ hide: [navigation]
     * * *
     heightPath 的作用為路徑地形刷，使用方式類似 Wall 工具，相關數據調整左上角均有說明，可自行嘗試。
 
-    ![](../../assets/editor/037.png)
+    ![](../../assets/img/033.png)
 
 * * *
 ### TerrainBash 說明 { #terrainbash }
@@ -274,11 +282,11 @@ hide: [navigation]
     Pathpainter 的作用為路徑地面質地刷，使用方式類似 Wall 工具，相關數據調整左上角均有說明，可自行嘗試。
     衰減指數用 [ 以及 ] 調整，並不是描述重複打成了 [[/]]。
 
-    ![](../../assets/editor/038.png)
+    ![](../../assets/img/034.png)
     * * *
     painter 的作用為地面質地刷，Chg Index 為材質種類，填數字、Chg Rng 為範圍、Chg Har 為硬度。
 
-    ![](../../assets/editor/039.png)
+    ![](../../assets/img/035.png)
     !!! warning "0101 版本中使用這個工具的時候左下角可能會有個多餘的調節欄，實際沒有任何作用。"
     * * *
     Smooth 的作用為平緩全圖的地面質地。
@@ -297,7 +305,7 @@ hide: [navigation]
     * * *
     Select 選中後，可以使用 Length 更改這個貼花的大小，也就是縮放比例。
 
-    ![](../../assets/editor/040.png)
+    ![](../../assets/img/036.png)
 
 
 * * *
@@ -319,7 +327,7 @@ hide: [navigation]
 ??? note "相關步驟"
     1.在這看id。
 
-    ![](../../assets/editor/050.png)
+    ![](../../assets/img/046.png)
 
     /// caption
     使用 Select 選中對象查看，或直接拆svg找。
@@ -332,7 +340,7 @@ hide: [navigation]
 
     2.把 ID 填進搜索框之後點右邊的搜索按鈕。
 
-    ![](../../assets/editor/051.png)
+    ![](../../assets/img/047.png)
 
     /// caption
     可以看到下面出現小綠字，搜索成功。
@@ -342,11 +350,11 @@ hide: [navigation]
     哎呦我去！RWR剛加載完一半我的地圖就崩潰了？！
     在C:\Users\用戶\AppData\Roaming\Running with rifles路徑下翻翻rwr_game.log，可以看到這次是RWR因為沒法定位到crate_adjusted.mesh，自爆了。
 
-    ![](../../assets/editor/052.png)
+    ![](../../assets/img/048.png)
 
     在svg地圖中搜一下這個mesh，發現有兩個相關的static_object。
 
-    ![](../../assets/editor/053.png)
+    ![](../../assets/img/049.png)
 
     /// caption
     這裡只展示了一個
@@ -354,7 +362,7 @@ hide: [navigation]
 
     再去搜索這倆static_object，哇爆率真的高一下就看到相關id了。
 
-    ![](../../assets/editor/054.png)
+    ![](../../assets/img/050.png)
 
     /// caption
     後續就是用id搜索功能給這倆對象從地圖上刪了就完事了
@@ -406,7 +414,7 @@ hide: [navigation]
 
 1. 找到 Steam 上小兵步槍的根目錄。可以在 Steam 界面裡「管理 → 瀏覽本地文件」去定位。
 
-    ![](../../assets/editor/047.png)
+    ![](../../assets/img/043.png)
 
 2. 順着 `RunningWithRifles\media\packages\vanilla` 找到 `models` 文件夾，選中它。
 3. 點擊 **load mesh**。
@@ -418,7 +426,7 @@ hide: [navigation]
 
 設置完成後效果如下（以 Mesh 為例）：
 
-![](../../assets/editor/048.png)
+![](../../assets/img/044.png)
 
 #### 三、textures path 選擇 { #textures-path }
 
@@ -433,7 +441,7 @@ hide: [navigation]
 
 設置完成後效果如下（以 Decal 為例）：
 
-![](../../assets/editor/049.png)
+![](../../assets/img/045.png)
 
 * * *
 ### RefpM 說明 { #reference-images }
