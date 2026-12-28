@@ -71,7 +71,9 @@ from __future__ import annotations
 import argparse
 import atexit
 import binascii
+import hashlib
 import http.server
+import importlib
 import json
 import os
 import re
@@ -96,6 +98,27 @@ for _dir in (str(TOOLS), str(PREVIEW)):
     if _dir not in sys.path:
         sys.path.insert(0, _dir)
 import edit_backend  # noqa: E402  只在本地预览里提供「改字回写」能力
+
+_BACKEND_MTIME = 0.0
+
+
+def _backend():
+    """edit_backend.py 改了就热重载，省得改完后端还得重启整个预览服务。"""
+    global edit_backend, _BACKEND_MTIME
+    mtime = (PREVIEW / "edit_backend.py").stat().st_mtime
+    if mtime != _BACKEND_MTIME:
+        edit_backend = importlib.reload(edit_backend)
+        _BACKEND_MTIME = mtime
+    return edit_backend
+
+
+def _source_digest(rel: str) -> str:
+    """当前源文件的短哈希：页面载入时嵌进 __RWR_EDIT__，保存前再比一次，
+    用来判断「页面看到的文字」和「源文件」是否还是同一版。"""
+    try:
+        return hashlib.sha256(_backend().resolve_source(rel).read_bytes()).hexdigest()[:16]
+    except Exception:
+        return ""
 
 #: 解释器候选，按顺序试，第一个能 `import zensical, yaml, zhconv` 的胜出：
 #:   1. `RWR_PYTHON` 环境变量（你的 venv 里那个 python）
@@ -506,12 +529,14 @@ def full_build() -> bool:
 
     if done.returncode != 0 and after > before:
         print("! 构建收尾报了 os error 5，但产物已更新——照常刷新", flush=True)
+        run([PY, str(TOOLS / "olist_start.py")])
         return True
     if done.returncode != 0:
         sys.stdout.write(done.stdout or "")
         sys.stderr.write(done.stderr or "")
         print("× 构建失败，改好之后会自动重试", flush=True)
         return False
+    run([PY, str(TOOLS / "olist_start.py")])
     return True
 
 
@@ -560,6 +585,10 @@ def rebuild(tag: str = "") -> bool:
         ok = full_build()
     if not ok:
         return False
+
+    # Python-Markdown 默认忽略有序列表起始编号（LAZY_OL=True），源里写 2./3./4.
+    # 被图片打断后刷新就全变 1；构建完按源文把 <ol start> 补回 HTML。
+    run([PY, str(TOOLS / "olist_start.py")])
 
     with lock:
         state["v"] += 1
@@ -754,25 +783,48 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 edits = payload.get("edits")
                 if not isinstance(source, str) or not isinstance(edits, list):
                     raise ValueError("请求格式不对")
-                result = edit_backend.apply_edits(source, edits[:200],
-                                                  payload.get("deleteImage"))
+                result = _backend().apply_edits(source, edits[:200],
+                                                payload.get("deleteImage"))
+                # 保存成功后源文件变了，把新哈希回给前端，免得下一次保存误判「不同步」
+                result["sourceHash"] = _source_digest(source)
             elif path_only == "/__edit/images":
-                result = edit_backend.save_image(payload.get("name", ""),
-                                                 payload.get("data", ""))
+                result = _backend().save_image(payload.get("name", ""),
+                                               payload.get("data", ""))
             else:
-                result = edit_backend.delete_image(payload.get("name", ""))
+                result = _backend().delete_image(payload.get("name", ""))
         except (ValueError, UnicodeDecodeError, json.JSONDecodeError,
                 binascii.Error) as exc:
             result = {"ok": False, "error": str(exc), "results": []}
+        except Exception as exc:
+            # 未预料到的后端异常必须回 JSON，不能让线程直接断连：
+            # 连接一断，浏览器只会报含糊的 TypeError: Failed to fetch，
+            # 既看不出真正原因，也误以为是「预览服务挂了」。
+            import traceback
+            traceback.print_exc()
+            result = {"ok": False, "error": "服务内部出错：" + str(exc), "results": []}
         body = json.dumps(result, ensure_ascii=False).encode("utf-8")
         self._serve_bytes(body, "application/json; charset=utf-8")
 
     def do_GET(self) -> None:
         path_only = self.path.split("?")[0]
         if path_only == "/__edit/images":
-            result = {"ok": True, **edit_backend.list_images()}
+            result = {"ok": True, **_backend().list_images()}
             self._serve_bytes(json.dumps(result, ensure_ascii=False).encode("utf-8"),
                               "application/json; charset=utf-8")
+            return
+        if path_only == "/__edit/source":
+            from urllib.parse import parse_qs, urlparse
+            rel = (parse_qs(urlparse(self.path).query).get("source") or [""])[0]
+            self._serve_bytes(json.dumps(
+                {"ok": True, "hash": _source_digest(rel)}, ensure_ascii=False
+            ).encode("utf-8"), "application/json; charset=utf-8")
+            return
+        if path_only == "/__edit/links":
+            from urllib.parse import parse_qs, urlparse
+            rel = (parse_qs(urlparse(self.path).query).get("source") or [""])[0]
+            self._serve_bytes(json.dumps(
+                _backend().link_targets(rel), ensure_ascii=False
+            ).encode("utf-8"), "application/json; charset=utf-8")
             return
         if path_only == "/__edit/ui.js":
             self._serve_bytes((PREVIEW / "edit-ui.js").read_bytes(),
@@ -830,9 +882,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             data = fh.read()
         # 编辑入口只由本地预览注入，线上构建出的 site/ 里没有任何痕迹。
         try:
-            cfg = edit_backend.page_source(Path(path).relative_to(SITE).as_posix())
+            cfg = _backend().page_source(Path(path).relative_to(SITE).as_posix())
         except ValueError:
-            cfg = edit_backend._disabled("这一页不在 site/ 下")
+            cfg = _backend()._disabled("这一页不在 site/ 下")
+        if cfg.get("source"):
+            cfg["sourceHash"] = _source_digest(cfg["source"])
         boot = (
             b'<link rel="stylesheet" href="/__edit/ui.css">'
             b'<script>window.__RWR_EDIT__=' +
@@ -973,6 +1027,8 @@ def main() -> int:
                 break
         if not builder.start():
             full_build()
+        # builder.start() 自己完成了首轮构建，不经过 rebuild/full_build，单独补一次
+        run([PY, str(TOOLS / "olist_start.py")])
     else:
         print("· 跳过启动构建（--no-build）：构建器等第一次改动再起（起来时要全量建一次）",
               flush=True)

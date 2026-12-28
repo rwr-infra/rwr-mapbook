@@ -1,8 +1,8 @@
 ---
 title: "Getting ready"
 description: "How to configure the editor once it is downloaded, link it to your RWR map folder, and switch on the free camera."
-source_sha256: 6eaa3b25ab7e11445c03daaf8c02ac8866b7e1c254219fd5bf989735c1559c94
-translated: 2026-12-27
+source_sha256: 0c27bd555cec9347bf3641501694fcb6a22a8e00f1b6a23d0707e22dc00da6f5
+translated: 2026-12-29
 nav_label: "Getting ready"
 icon: lucide/download
 # ⚠️ 由 tools/docsgen.py 从 content/prepare/index.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -25,12 +25,11 @@ hide: [navigation]
 
 <div class="grid cards" markdown>
 
--   __1 · Set up the editor__ <span class="badge badge--required">Required</span>
+-   __1 · Install the editor and get to know the folders__ <span class="badge badge--required">Required</span>
 
     ---
 
-    Once the editor itself is unzipped, create the editor's `templates` and `map` folders to
-    use it smoothly.
+    After unzipping the editor, take a look at the folders that matter\~
 
     [:octicons-arrow-right-24: Jump to this section](#setup)
 
@@ -38,7 +37,7 @@ hide: [navigation]
 
     ---
 
-    Use the `mklink` command to keep your map synced to RWR's map path when you save it.
+    Use a CMD command to keep your map synced straight to RWR's map path when you save it.
 
     [:octicons-arrow-right-24: Jump to this section](#sync)
 
@@ -52,61 +51,63 @@ hide: [navigation]
 
 </div>
 
-## 1. Configure the editor { #setup }
+## 1. Install the editor and get to know the folders { #setup }
 
 1. Download the [latest editor build](../download/index.md#download), then unzip the file to
-    whatever path you like.
+    whatever path you like — an English-only path is recommended, to avoid mysterious little
+    problems.
 
     ![](../../assets/img/001.png)
 
     /// caption
-    Unzip it to a path without Chinese characters
+    
     ///
 
-2. Inside `1007_Data`, create a `templates` folder and a `map` folder.
 
-    ![](../../assets/img/002.png)
+
+
+
+2. Only the prefab folder `assaumbles`, the map folder `map` and the template folder
+    `templates` matter; everything else has little to do with daily use.
+
+    ![](../../assets/img/581.png)
 
     /// caption
-    Create the two folders, templates and map
+    
     ///
 
-3. Pick and download a [template](../download/index.md#materials) and put it in the editor's
-    `templates` folder.
+3. The `assaumbles` folder holds prefabs with the `.asmb` suffix. You can get them from the
+    group files or the [prefab download section](../download/index.md#prefabs); in most cases
+    a prefab is not tied to a template and can be placed straight in the editor.
+
+    ![](../../assets/img/582.png)
+
+    /// caption
+    
+    ///
+
+
+4. The `map` folder holds all the project files, including the `.svg` — the latest editor
+    ships with an example file.<br>This folder may only hold one `.svg` map plus the related
+    config files; once the editor starts it reads this folder directly for the work that
+    follows.
+
+![](../../assets/img/005.png)
+{: style="text-align: center;" }
+
+5. The `templates` folder holds `.svg` templates — the latest editor ships with one
+    normal-mode template, and other templates are in the group files or the [template download
+    section](../download/index.md#materials).<br>RWR's vanilla maps come in three modes:
+    normal, desert and winter. Whichever mode you use you have to install the matching
+    template, and the three modes correspond to RWR's three folders `vanilla`, `vanilla.desert`
+    and `vanilla.winter` — so keep that in mind when you link the folders later: if you pick
+    the winter template but save into the `vanilla` folder, RWR will not open the map
+    properly.<br>
+    Of course, you can also copy the `.svg` file from your map folder straight into the
+    `templates` folder to serve as a template; this native template has not been polished by
+    hand, but it still matches the map you picked reasonably well.<br>
 
     ![](../../assets/img/003.png)
-
-    /// caption
-    Put the template into templates
-    ///
-
-4. Pick a map you like as the foundation you are about to hack on, and put it in the editor's
-    `map` folder. If you are not sure, use `map7` (it is the basis of the template file, and
-    keeping the two in step sidesteps a few mysterious problems).
-
-    ![](../../assets/img/004.png)
-
-    /// caption
-    Copy the map file you picked to work on
-    ///
-
-    ![](../../assets/img/005.png)
-
-    /// caption
-    Put it into the map folder
-    ///
-
-    !!! warning "Maps come in three kinds, and the template has to match"
-        RWR's vanilla maps come in three kinds: normal mode, desert mode, winter mode.
-        Whichever kind you use you have to install the matching template — they correspond
-        to the files in RWR's `vanilla`, `vanilla.desert` and `vanilla.winter` folders.
-
-        A few unusual maps (map19, for example) may have compatibility problems (opening
-        them to look is harmless, but do not use them as a base).
-
-        Of course, you can also copy the `.svg` file from your map folder straight into the
-        `templates` folder to serve as a template; this native template has not been polished
-        by hand, but it still matches the map you picked reasonably well.
 
 ## 2. Link the folders { #sync }
 

@@ -45,6 +45,9 @@ jobs:
       - name: Build site
         run: uv run zensical build --clean --strict
 
+      - name: Restore ordered list start numbers
+        run: uv run python tools/olist_start.py
+
       # ⚠️ 这一步必须与 `make build` 完全一致。
       # （标签索引按语言分家原先靠构建后另跑一个脚本，现在由 docsgen 生成，
       #   所以这里不再有那一步——本地与 CI 的差别也就少了一处。）

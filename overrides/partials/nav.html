@@ -37,11 +37,8 @@
     </a>
     {{ site_name }}
   </label>
-  {% if config.repo_url %}
-    <div class="md-nav__source">
-      {% include "partials/source.html" %}
-    </div>
-  {% endif %}
+  {#- 抽屉里原本还有一份主题的 md-nav__source（会请求 GitHub API 且只显示 rwrme）；
+      两个仓库入口已统一放到页眉右上角，这里不再重复。 -#}
   <ul class="md-nav__list" data-md-scrollfix>
     {#- 第一步：非当前版的内容挂在自己的 __ver: 分区里，先把它取出来当这一页的根。
         当前版没有版本分区，直接用整棵树。 -#}

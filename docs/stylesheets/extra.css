@@ -186,6 +186,26 @@ body :is(a, button, label, summary, [role="button"]):not(.md-clipboard):not(.md-
   margin: 0;
 }
 
+/* 图片左 / 中 / 右对齐：上面给 img 写了 `margin: 0 auto`，单靠父级 text-align
+   推不动图（图永远居中）。这里让 <p> / <figure> 上的对齐样式真正接管图的
+   左右 margin，图注也跟着对齐；切回「中」时移除样式，回到默认居中。 */
+.md-typeset p[style*="text-align: left"] img,
+.md-typeset figure[style*="text-align: left"] img {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.md-typeset p[style*="text-align: right"] img,
+.md-typeset figure[style*="text-align: right"] img {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.md-typeset figure[style*="text-align: left"] figcaption,
+.md-typeset figure[style*="text-align: right"] figcaption {
+  text-align: inherit;
+}
+
 .md-typeset figcaption {
   margin-top: 0.5em;
   color: var(--md-default-fg-color--light);
@@ -361,8 +381,117 @@ body :is(a, button, label, summary, [role="button"]):not(.md-clipboard):not(.md-
     font-size: 0.5rem;
   }
 
-  .brand-footer__bottom span {
+  .brand-footer__bottom > span {
     max-width: 70%;
+  }
+}
+
+/* 页眉右上角两个仓库入口：沿用主题 .md-source 的 GitHub 仓库头样式
+   （图标 + 仓库名 + 版本/星标/复刻数），名字后附角色小标签。
+   颜色继承 .md-header 的 currentColor，深浅色主题自动适配。 */
+.md-header__repos {
+  display: flex;
+  align-items: center;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  margin-left: 0.4rem;
+}
+
+.md-header__repos .repo-chip {
+  flex: none;
+  color: inherit;
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.md-header__repos .repo-chip:is(:focus, :hover) {
+  color: var(--md-accent-fg-color);
+}
+
+/* 主题给 .md-source__repository 设了 max-width/overflow，两枚并排时会被 flex 压窄，
+   把角色标签和 0.10.0 截成省略号；这里放开宽度让整行完整显示。 */
+.md-header__repos .md-source__repository {
+  max-width: none;
+  overflow: visible;
+}
+
+.md-header__repos .repo-chip__role {
+  margin-left: 0.35rem;
+  color: color-mix(in srgb, currentColor 65%, transparent);
+  font-size: 0.66rem;
+  font-weight: 400;
+}
+
+.md-header__repos .md-source__facts {
+  width: auto;
+  font-size: 0.56rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.md-header__repos .md-source__fact {
+  flex-shrink: 0;
+}
+
+.repo-chip__sep {
+  width: 1px;
+  height: 2rem;
+  flex: none;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+@media screen and (max-width: 44.9375em) {
+  /* 手机端：徽章挪到页眉标题下方独占一行、仍靠右上下并列，
+     中间的小竖线转成小横线；这样站名不会被挤成省略号 */
+  .md-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .md-header__repos {
+    order: 10;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+    margin-left: 0;
+    padding-bottom: 0.15rem;
+  }
+
+  .md-header__repos .repo-chip {
+    font-size: 0.62rem;
+    line-height: 1.2;
+  }
+
+  .md-header__repos .md-source__icon {
+    width: 1.5rem;
+    height: 1.7rem;
+  }
+
+  .md-header__repos .md-source__icon svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: 0.35rem 0 0 0.3rem;
+  }
+
+  .md-header__repos .md-source__icon + .md-source__repository {
+    padding-left: 1.5rem;
+    margin-left: -1.5rem;
+    margin-left: 0.3rem;
+  }
+
+  .md-header__repos .repo-chip__role {
+    font-size: 0.58rem;
+  }
+
+  .md-header__repos .md-source__facts {
+    font-size: 0.5rem;
+    margin-top: 0.05rem;
+  }
+
+  .repo-chip__sep {
+    width: 1.2rem;
+    height: 1px;
   }
 }
 

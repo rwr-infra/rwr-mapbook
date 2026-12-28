@@ -1,8 +1,8 @@
 ---
 title: "Welcome to the RWR Map Editor Handbook!"
 description: "The handbook for the Running With Rifles map editor: the model and wall inventories, what every panel does, key bindings and common workflows."
-source_sha256: 674d7c08ba918a866056e9a957a918bca95b3eeb5178821115a30c2ef777f382
-translated: 2026-12-27
+source_sha256: 35b3365028b62aca9557641fd366b33ac4c92296cc3483be9f6494555eaaa448
+translated: 2026-12-29
 nav_label: "Home"
 icon: lucide/house
 nav: ["prepare", "editor", "tables", "download", "about"]

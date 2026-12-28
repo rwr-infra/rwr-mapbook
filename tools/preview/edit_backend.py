@@ -42,7 +42,10 @@ VOID_TAGS = {"br", "img", "hr", "input", "meta", "link", "source", "area", "col"
 _TAG_RE = re.compile(r"<!--.*?-->|</?([A-Za-z][A-Za-z0-9-]*)\b[^>]*>", re.S)
 _HR_RE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
 _TABLE_SEP_RE = re.compile(r"^\s*\|[\s:|-]+\|\s*$")
-_HEAD_ATTR_RE = re.compile(r"\s*\{\s*#[^}]*\}\s*$")
+# 行尾的 {#id} 或独立一行的 attr_list 属性（{: style="text-align: center;" }）
+# 都不属于可见正文，plain_view 里要剥掉，免得对齐属性混进文字差分
+_ATTR_RE = re.compile(r"\s*\{(?:\s*:[^}]*|\s*#[^}]*)\}\s*$")
+_HEAD_ATTR_RE = _ATTR_RE
 _BLOCK_PREFIX_RE = re.compile(
     r"^(?P<indent>[ \t]*)"
     r"(?P<prefix>#{1,6}\s+|>\s?|(?:[-*+]|\d+[.)])\s+|\[[ xX]\]\s+)?"
@@ -59,6 +62,7 @@ _INLINE_RE = re.compile(
     r"|(?P<tag><[^>]*>)"
     r"|(?P<link>!?\[(?P<label>[^\]]*)\]\([^)]*\))"
     r"|(?P<code>`(?P<codebody>[^`]*)`)"
+    r"|(?P<kbd>\+\+(?:(?!\+\+).)+\+\+)"
     r"|(?P<esc>\\[\\`*_{}\[\]()#+\-.!|>~])"
     r"|(?P<bold>\*\*|__|~~)"
     # 词内下划线（gingerbread_house.vehicle）不是斜体记号，必须当可见字保留
@@ -125,6 +129,110 @@ def page_source(html_rel: str) -> dict:
 
 def _disabled(reason: str) -> dict:
     return {"source": None, "enabled": False, "reason": reason}
+
+
+_LANG_SUFFIX_RE = re.compile(r"^(?P<name>.+)\.(?P<lang>[a-z]{2,3}(?:-[a-z]{4})?)\.md$")
+_HEADING_RE = re.compile(r'<h([1-6])\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>', re.S)
+_HEADERLINK_RE = re.compile(r'<a[^>]*class="headerlink"[^>]*>.*?</a>', re.S)
+
+
+def link_targets(source_rel: str) -> dict:
+    """给「插入链接」面板列出可跳转的站内页面与页内标题锚点。
+
+    链接写成相对当前手写源文件的 `.md` 路径（去掉语言后缀），与正文里已有的
+    ``../download/index.md#materials`` 完全同形；锚点 id 直接取自 site/ 构建
+    产物里的 ``<hN id="...">``，所以自定义 ``{ #id }`` 和中文 slug 都对得上。
+    只列与当前页同版本、同语言的页面，避免面板给出跨语言或跨版本的坏链接。
+    """
+    import html as html_mod
+    import posixpath
+
+    src = (source_rel or "").replace("\\", "/")
+    m = _LANG_SUFFIX_RE.match(Path(src).name)
+    if not m:
+        return {"ok": False, "error": "当前页没有对应的手写源文件", "pages": []}
+    lang = m.group("lang")
+    parts = src.split("/")
+    ver_id = parts[3] if len(parts) >= 4 and parts[:3] == ["content", "versions"] else ""
+
+    def canonical(path: str) -> str:
+        return _LANG_SUFFIX_RE.sub(lambda mm: mm.group("name") + ".md", path)
+
+    def source_to_html(path: str) -> str:
+        """手写源文件 → site/ 下的 HTML 路径（与渲染后的 href 同形）。"""
+        segs = path.split("/")
+        if segs and segs[0] == "content":
+            segs = segs[1:]
+        ver = ""
+        if len(segs) >= 2 and segs[0] == "versions":
+            ver = segs[1]
+            segs = segs[2:]
+        lm = _LANG_SUFFIX_RE.match(segs[-1])
+        segs[-1] = "index.html"
+        if lm and lm.group("lang") != DEFAULT_LANG and lm.group("lang") not in langs.DERIVATIONS:
+            segs.insert(0, lm.group("lang"))
+        if ver:
+            segs.insert(0, ver)
+        return "/".join(segs)
+
+    cur_can = canonical(src)
+    cur_dir = posixpath.dirname(cur_can)
+    cur_html_dir = posixpath.dirname(source_to_html(src))
+
+    site = ROOT / "site"
+    pages: list[dict] = []
+    if site.is_dir():
+        for html_path in sorted(site.rglob("index.html")):
+            html_rel = html_path.relative_to(site).as_posix()
+            info = page_source(html_rel)
+            if not info.get("enabled") or not info.get("source"):
+                continue
+            target = info["source"]
+            tm = _LANG_SUFFIX_RE.match(Path(target).name)
+            if not tm or tm.group("lang") != lang:
+                continue
+            tparts = target.split("/")
+            tver = tparts[3] if len(tparts) >= 4 and tparts[:3] == ["content", "versions"] else ""
+            if tver != ver_id:
+                continue
+            rel = posixpath.relpath(canonical(target), cur_dir or ".").replace("\\", "/")
+            if not rel.endswith(".md"):
+                continue
+
+            raw = html_path.read_text(encoding="utf-8", errors="replace")
+            a0 = raw.find("<article")
+            a1 = raw.find("</article>", a0) if a0 >= 0 else -1
+            body = raw[a0:a1] if (a0 >= 0 and a1 > a0) else raw
+            tm_title = re.search(r"<title>(.*?)</title>", raw, re.S)
+            title = (html_mod.unescape(re.sub(r"<[^>]+>", "", tm_title.group(1)))
+                     if tm_title else rel)
+            title = re.sub(r"\s*·\s*RWR.*$", "", title).strip() or rel
+
+            anchors: list[dict] = []
+            for level, hid, inner in _HEADING_RE.findall(body):
+                if hid == "__skip":
+                    continue
+                clean = _HEADERLINK_RE.sub("", inner)
+                text = html_mod.unescape(re.sub(r"<[^>]+>", "", clean))
+                text = re.sub(r"\s+", " ", text).strip().rstrip("¶").strip()
+                anchors.append({
+                    "id": hid,
+                    "text": text or hid,
+                    "level": int(level),
+                    "path": ("#" + hid) if rel == "index.md" else (rel + "#" + hid),
+                })
+            href_dir = posixpath.relpath(
+                posixpath.dirname(source_to_html(target)) or ".", cur_html_dir or "."
+            ).replace("\\", "/")
+            html_href = "./" if href_dir == "." else href_dir.rstrip("/") + "/"
+            pages.append({
+                "title": title,
+                "path": "#" if rel == "index.md" else rel,
+                "htmlHref": html_href,
+                "source": target,
+                "anchors": anchors,
+            })
+    return {"ok": True, "lang": lang, "pages": pages}
 
 
 def _img_token(md: str) -> str:
@@ -280,6 +388,15 @@ def plain_view(text: str) -> tuple[str, list[int]]:
                     idx.append(at)
                     at += 1
                 continue
+            if kind == "kbd":
+                # ++按键++ 在浏览器里渲染成 <kbd>，只输出中间的可见文字
+                body_kbd = tok.group(0)[2:-2]
+                at = a + 2
+                for ch in body_kbd:
+                    out.append(ch)
+                    idx.append(at)
+                    at += 1
+                continue
             if kind == "esc":
                 ch = tok.group(0)[1:]
                 if ch:
@@ -310,7 +427,7 @@ def plain_view(text: str) -> tuple[str, list[int]]:
 
 
 def normalize(s: str) -> str:
-    """归一到 plain_view 的空间：\n（可见换行）转成 BR_SEP。"""
+    """归一到 plain_view 的空间：字面 \n 是源码软换行，<br> 用 BR_SEP。"""
     return inline_plain(s).strip()
 
 
@@ -326,7 +443,7 @@ def inline_plain(s: str) -> str:
     所以定位用的 before/old/after 也要按同样的行内规则剥掉语法记号，才能和
     plain_view(源文件) 对上；写回时则原样插入序列化后的 markdown，不做二次转义。
     """
-    text = (s or "").replace("\r\n", "\n").replace("\n", BR_SEP)
+    text = (s or "").replace("\r\n", "\n")
     out: list[str] = []
     for tok in _INLINE_RE.finditer(text):
         kind = tok.lastgroup
@@ -344,11 +461,15 @@ def inline_plain(s: str) -> str:
         if kind == "code":
             out.append(tok.group("codebody") or "")
             continue
+        if kind == "kbd":
+            out.append(tok.group(0)[2:-2])
+            continue
         if kind == "esc":
             out.append(tok.group(0)[1:])
             continue
         if kind == "ws":
-            out.append(" ")
+            # \n 是源码软换行（plain_view 里也是 LINE_SEP）；普通空白压成一个空格
+            out.append("\n" if "\n" in tok.group(0) else " ")
             continue
         out.append(tok.group(0))
     return re.sub(r"[ \t]+", " ", "".join(out))
@@ -368,7 +489,7 @@ def inline_plain_segments(parts: list[str]) -> tuple[str, int, int]:
     clean_chars: list[str] = []
     clean_seg: list[int] = []
     for si, part in enumerate(parts):
-        norm = (part or "").replace("\r\n", "\n").replace("\n", BR_SEP)
+        norm = (part or "").replace("\r\n", "\n")
         for ch in norm:
             clean_chars.append(ch)
             clean_seg.append(si)
@@ -399,11 +520,15 @@ def inline_plain_segments(parts: list[str]) -> tuple[str, int, int]:
             for k, ch in enumerate(inner):
                 emit(ch, a + 1 + k, seg)
             continue
+        if kind == "kbd":
+            for k, ch in enumerate(tok.group(0)[2:-2]):
+                emit(ch, a + 2 + k, seg)
+            continue
         if kind == "esc":
             emit(tok.group(0)[1:], a + 1, seg)
             continue
         if kind == "ws":
-            emit(" ", a, seg)
+            emit("\n" if "\n" in tok.group(0) else " ", a, seg)
             continue
         # 前后文只截 24 字，可能把行内语法（如代码反引号、链接括号）切在半截。
         # 正文里字面输入这些字符时前端会转义成 \* 等，由 esc 分支保留可见；
@@ -444,8 +569,8 @@ def _in_html_tag(line_prefix: str) -> bool:
 
 
 def render_replacement(new: str) -> str:
-    """前端序列化出的 markdown 片段：只把 \n 还原成 <br>，其余原样写入。"""
-    return (new or "").replace("\r\n", "\n").replace("\n", "<br>")
+    """前端序列化出的 markdown 片段：<br> 哨兵还原成 <br>，软换行按字面写回。"""
+    return (new or "").replace("\r\n", "\n").replace(BR_SEP, "<br>")
 
 
 # ── 打补丁 ────────────────────────────────────────────────────────────────
@@ -681,6 +806,39 @@ def _apply_cell(text: str, edit: dict) -> tuple[str, str]:
     return text[:left + 1] + replacement + text[right:], ""
 
 
+_INLINE_STRUCT_RE = re.compile(
+    r"<!--.*?-->|!?\[[^\]]*\]\([^)]*\)|<[^>]*>"
+    r"|`[^`]*`|\+\+[^+]*\+\+|\*\*[^*]*\*\*|~~[^~]*~~",
+    re.S,
+)
+_GAP_SAFE_RE = re.compile(r"<br\s*/?>|</?(?:strong|em|del|code|b|i|s)\b[^>]*>")
+
+
+def _gap_residual(gap: str) -> str:
+    """剥掉完整的行内语法后，剩下的半截记号就是危险信号。"""
+    return _INLINE_STRUCT_RE.sub("", _GAP_SAFE_RE.sub("", gap))
+
+
+def _expand_inline_bounds(text: str, start: int, end: int) -> tuple[int, int]:
+    """把替换区间扩到完整覆盖它碰到的链接 / 图片 / HTML 标签。
+
+    用户拖选跨过 `[label](url)` 或 `<a …>` 的边界时，可见字下标只落在文字上，
+    直接替换会把半截 URL 留在源文件里；把两端对齐到完整结构后整段替换才安全。
+    """
+    spans = [(m.start(), m.end()) for m in _INLINE_STRUCT_RE.finditer(text)]
+    changed = True
+    while changed:
+        changed = False
+        for a, b in spans:
+            if a < start < b:
+                start = a
+                changed = True
+            if a < end < b:
+                end = b
+                changed = True
+    return start, end
+
+
 def _apply_one(text: str, edit: dict) -> tuple[str, str]:
     """对一篇文本应用单条差分，返回 (新文本, 错误信息)。"""
     if edit.get("kind") == "code":
@@ -716,7 +874,7 @@ def _apply_one(text: str, edit: dict) -> tuple[str, str]:
     span = idx[old_start:old_end] if old else []
     if old:
         for k, i in enumerate(span):
-            if i < 0 and plain[old_start + k] != BR_SEP:
+            if i < 0 and plain[old_start + k] not in (BR_SEP, LINE_SEP):
                 return text, "这段修改跨了行或格式边界，请分小块改"
         pos = [i for i in span if i >= 0]
         if any(pos[k + 1] <= pos[k] for k in range(len(pos) - 1)):
@@ -732,12 +890,19 @@ def _apply_one(text: str, edit: dict) -> tuple[str, str]:
             raw_start = raw_end = idx[old_start]
         else:
             return text, "这段修改落在了不可编辑的位置"
-        # 检查被吃掉的间隙里没有链接/其它标签（<br>、行内格式标签与图片除外）
-        gap = re.sub(r"<br\s*/?>|</?(?:strong|em|del|code|b|i|s)\b[^>]*>", "",
-                     text[raw_start:raw_end])
-        gap = re.sub(r"!\[[^\]]*\]\([^)]*?assets/img/[^)]+\)", "", gap)
-        if "<" in gap or "](" in gap or "://" in gap:
-            return text, "这段修改跨了链接或标签，请只改文字部分"
+        # old/new 自带行内语法（拖选跨过链接或格式边界）时，可见字下标只覆盖
+        # label，必须把替换区间扩到完整结构，否则整段新链接会被塞进 label 里叠成双层。
+        # 这样用户可以直接拖选跨链接改写，不必绕开链接一小块一小块地改。
+        if _INLINE_STRUCT_RE.search(old_raw) or _INLINE_STRUCT_RE.search(new_raw):
+            raw_start, raw_end = _expand_inline_bounds(text, raw_start, raw_end)
+        gap = _gap_residual(text[raw_start:raw_end])
+        if "<" in gap or ">" in gap or "](" in gap or "://" in gap:
+            exp_start, exp_end = _expand_inline_bounds(text, raw_start, raw_end)
+            if (exp_start, exp_end) != (raw_start, raw_end):
+                raw_start, raw_end = exp_start, exp_end
+                gap = _gap_residual(text[raw_start:raw_end])
+            if "<" in gap or ">" in gap or "](" in gap or "://" in gap:
+                return text, "这段修改跨了链接或标签，请只改文字部分"
     else:
         # 纯插入：紧跟在 before 的最后一个可见字之后，避免被 <br> 或行内标记
         # 甩到下一行/下一个单元格去。
@@ -838,8 +1003,14 @@ def _find_admonition(text: str, edit: dict) -> tuple[int | None, str]:
         if not m or m.group("marker") != old_marker or m.group("type").lower() != old_type:
             continue
         title = m.group("title") if m.group("title") is not None else (m.group("title_s") or "")
-        if normalize(title) != old_title:
-            continue
+        title = normalize(title)
+        if title != old_title:
+            # 主题会给没写标题的提示框补一个默认标题（如 warning → "Warning"），
+            # 前端面板读回的就是它；允许空标题与默认标题互相匹配
+            default_title = old_type.capitalize()
+            if not ((not title and old_title == default_title)
+                    or (title == default_title and not old_title)):
+                continue
         if body_anchor:
             body = "".join(lines[i + 1:])
             body_plain, _ = plain_view(body)
@@ -872,6 +1043,38 @@ def _update_admonition(text: str, edit: dict) -> tuple[str, str]:
     return "".join(lines), ""
 
 
+def _delete_admonition(text: str, edit: dict) -> tuple[str, str]:
+    """整条删掉一个提示框（头行 + 属于它的缩进行正文），不留下空标题或空行堆。"""
+    r, err = _find_admonition(text, edit)
+    if err:
+        return text, err
+    lines = text.splitlines(keepends=True)
+    end = r + 1
+    while end < len(lines):
+        cur = lines[end].rstrip("\r\n")
+        # 缩进的正文行（含只有空白的缩进行）都属于这个提示框
+        if cur.startswith(("    ", "\t")):
+            end += 1
+            continue
+        if not cur.strip():
+            nxt = end + 1
+            while nxt < len(lines) and not lines[nxt].strip() \
+                    and not lines[nxt].startswith(("    ", "\t")):
+                nxt += 1
+            if nxt < len(lines) and lines[nxt].startswith(("    ", "\t")) \
+                    and not _ADM_HEAD_RE.match(lines[nxt].rstrip("\r\n")):
+                end = nxt
+                continue
+        break
+    out = lines[:r] + lines[end:]
+    # 顺带收掉删除处多出来的一行空行（保留原块之间的一个空行即可）
+    if r < len(out) and not out[r].strip() and r > 0 and not out[r - 1].strip():
+        out.pop(r)
+    elif r >= len(out) and len(out) > 1 and not out[-1].strip() and not out[-2].strip():
+        out.pop()
+    return "".join(out), ""
+
+
 def _insert_adm_body(text: str, edit: dict) -> tuple[str, str]:
     """往原本没有正文的提示框里写入第一段正文（保持 4 空格缩进）。"""
     body = (edit.get("body") or "").replace("\r\n", "\n").rstrip("\n")
@@ -886,11 +1089,436 @@ def _insert_adm_body(text: str, edit: dict) -> tuple[str, str]:
     return "".join(lines[:r + 1] + added + lines[r + 1:]), ""
 
 
-def _insert_block(text: str, edit: dict) -> tuple[str, str]:
-    """在指定正文块前/后插入一段 Markdown（普通段落，或 !!! / ??? / ???+ 提示框）。"""
+_LIST_LINE_RE = re.compile(
+    r"^(?P<indent>[ \t]*)(?P<marker>(?:\d+[.)]|[-*+]))(?P<space>[ \t]+)(?P<body>.*)$"
+)
+
+
+def _apply_list(text: str, edit: dict) -> tuple[str, str]:
+    """改写光标所在列表的序号与样式：改起始号 / 转无序 / 去掉序号转正文。
+
+    列表序号是 Markdown 的前缀、也是浏览器 <ol> 自动生成的 marker，都不属于
+    可见正文，走不了普通的 text 差分；这里按可见文本定位到对应行，整组连续
+    同级列表项一起重写前缀，缩进、原分隔符与行内内容原样保留。
+    """
+    mode = edit.get("mode")
+    if mode not in ("start", "bullet", "plain"):
+        return text, "不支持的列表操作"
+    start = edit.get("start", 1)
+    if mode == "start":
+        if not isinstance(start, int) or start < 1 or start > 9999:
+            return text, "起始序号需在 1–9999 之间"
+
+    plain, idx = plain_view(text)
+    anchor = inline_plain(edit.get("anchor", "")).strip()
+    if not anchor:
+        return text, "没有找到列表位置"
+    hits = _all_hits(plain, anchor)
+    if not hits:
+        return text, "源文件里找不到这段列表文字"
+    # 列表第一项的正文一定独占一行，排除「相同条目二」这类前缀子串命中
+    line_hits = [
+        p for p in hits
+        if (p == 0 or plain[p - 1] == LINE_SEP)
+        and (p + len(anchor) == len(plain) or plain[p + len(anchor)] == LINE_SEP)
+    ]
+    if line_hits:
+        hits = line_hits
+    ctx = inline_plain(edit.get("context", ""))
+    # 与前端 dupIndex 同义：只数完整块原文相同的行，不把「相同条目二」这类前缀算进去
+    ctx_hits = [c for c in hits if plain[c:c + len(ctx)] == ctx] if ctx else []
+    prev = inline_plain(edit.get("prev", ""))
+    nxt = inline_plain(edit.get("next", ""))
+    dup = edit.get("dupIndex")
+    dup = dup if isinstance(dup, int) else None
+    pos = max(
+        hits,
+        key=lambda p: _score_hit(plain, p, anchor, 0, ctx, ctx_hits, prev, nxt, dup),
+    )
+    src_pos = idx[pos] if pos < len(idx) else -1
+    if src_pos < 0:
+        return text, "无法定位列表所在行"
+
+    lines = text.splitlines(keepends=True)
+    first = text.count("\n", 0, src_pos)
+    if first >= len(lines):
+        return text, "无法定位列表所在行"
+    m0 = _LIST_LINE_RE.match(lines[first].rstrip("\r\n"))
+    if not m0:
+        return text, "该处不是列表项"
+    indent = m0.group("indent")
+    ordered = m0.group("marker")[0].isdigit()
+    delim = m0.group("marker")[-1] if ordered else "."
+
+    last = first
+    for ln in range(first + 1, len(lines)):
+        mm = _LIST_LINE_RE.match(lines[ln].rstrip("\r\n"))
+        if not mm or mm.group("indent") != indent:
+            break
+        if mm.group("marker")[0].isdigit() != ordered:
+            break
+        last = ln
+
+    for k, ln in enumerate(range(first, last + 1)):
+        mm = _LIST_LINE_RE.match(lines[ln].rstrip("\r\n"))
+        eol = "\r\n" if lines[ln].endswith("\r\n") else ("\n" if lines[ln].endswith("\n") else "")
+        if mode == "start":
+            prefix = f"{indent}{start + k}{delim} "
+        elif mode == "bullet":
+            prefix = f"{indent}- "
+        else:
+            prefix = indent
+        lines[ln] = prefix + mm.group("body") + eol
+    return "".join(lines), ""
+
+
+def _apply_list_line(text: str, edit: dict) -> tuple[str, str]:
+    """只改某一行自己的列表序号：顺延上面 / 新建从 1 开始 / 单独指定。
+
+    用可见正文定位到源文件行号；改写这一行的列表前缀，并在紧接上一条
+    列表项时补一个空行隔断连续编号，其它行一律不动。
+    """
+    mode = edit.get("mode")
+    if mode not in ("continue", "new", "custom"):
+        return text, "不支持的列表操作"
+    plain, idx = plain_view(text)
+    anchor = inline_plain(edit.get("anchor", "")).strip()
+    if not anchor:
+        return text, "没有找到列表位置"
+    hits = _all_hits(plain, anchor)
+    if not hits:
+        return text, "源文件里找不到这段列表文字"
+    line_hits = [
+        p for p in hits
+        if (p == 0 or plain[p - 1] == LINE_SEP)
+        and (p + len(anchor) == len(plain) or plain[p + len(anchor)] == LINE_SEP)
+    ]
+    if line_hits:
+        hits = line_hits
+    ctx = inline_plain(edit.get("context", ""))
+    ctx_hits = [c for c in hits if plain[c:c + len(ctx)] == ctx] if ctx else []
+    prev = inline_plain(edit.get("prev", ""))
+    nxt = inline_plain(edit.get("next", ""))
+    dup = edit.get("dupIndex")
+    dup = dup if isinstance(dup, int) else None
+    pos = max(
+        hits,
+        key=lambda p: _score_hit(plain, p, anchor, 0, ctx, ctx_hits, prev, nxt, dup),
+    )
+    src_pos = idx[pos] if pos < len(idx) else -1
+    if src_pos < 0:
+        return text, "无法定位列表所在行"
+
+    lines = text.splitlines(keepends=True)
+    first = text.count("\n", 0, src_pos)
+    if first >= len(lines):
+        return text, "无法定位列表所在行"
+    m0 = _LIST_LINE_RE.match(lines[first].rstrip("\r\n"))
+    if m0:
+        indent = m0.group("indent")
+        ordered = m0.group("marker")[0].isdigit()
+        delim = m0.group("marker")[-1] if ordered else "."
+        body = m0.group("body")
+    else:
+        # 普通正文行也可以直接「顺延上面的序号」变成列表项，不必先手动补 `1. `
+        raw = lines[first].rstrip("\r\n")
+        indent = re.match(r"^[ \t]*", raw).group(0)
+        body = raw[len(indent):]
+        delim = "."
+        if not body.strip():
+            return text, "这一行是空的，先写正文再设置序号"
+
+    if mode == "custom":
+        number = edit.get("number")
+        if not isinstance(number, int) or number < 1 or number > 9999:
+            return text, "序号需在 1–9999 之间"
+    elif mode == "new":
+        number = 1
+    else:  # continue：往前找最近的同一缩进有序列表项 +1
+        number = 1
+        for ln in range(first - 1, -1, -1):
+            mm = _LIST_LINE_RE.match(lines[ln].rstrip("\r\n"))
+            if mm and mm.group("indent") == indent and mm.group("marker")[0].isdigit():
+                number = int(mm.group("marker")[:-1]) + 1
+                break
+
+    eol = "\r\n" if lines[first].endswith("\r\n") else ("\n" if lines[first].endswith("\n") else "")
+    out = lines[:first]
+    if out and _LIST_LINE_RE.match(out[-1].rstrip("\r\n")):
+        out.append("\n")
+    out.append(f"{indent}{number}{delim} {body}{eol}")
+    out.extend(lines[first + 1:])
+    return "".join(out), ""
+
+
+# ── 段落转列表 & 文字对齐 ─────────────────────────────────────────────────
+
+_ALIGN_STYLE = {
+    "left": "text-align: left;",
+    "center": "text-align: center;",
+    "right": "text-align: right;",
+    "justify": "text-align: justify;",
+    "distribute": "text-align: justify; text-align-last: justify;",
+}
+# 图片 caption 块生成的 <figure> 自带 width: fit-content; margin: 1em auto; text-align: center，
+# 只给内部 <p> 写 text-align 无法让整个「框」靠左/靠右，必须把样式写到 <figure> 上。
+_FIG_ALIGN_STYLE = {
+    "left": "width: 100%; margin: 1em 0; text-align: left;",
+    "center": "",
+    "right": "width: 100%; margin: 1em 0; text-align: right;",
+    "justify": "width: 100%; margin: 1em 0; text-align: justify;",
+    "distribute": "width: 100%; margin: 1em 0; text-align: justify; text-align-last: justify;",
+}
+_FIG_CAPTION_RE = re.compile(r"^([ \t]*)\/{3}\s*caption\b")
+_ATTR_LINE_RE = re.compile(r"^(?P<indent>[ \t]*)\{:\s*(?P<attrs>[^}]*)\}\s*$")
+_TEXT_ALIGN_PROP_RE = re.compile(r"text-align\s*:\s*[a-zA-Z-]+", re.I)
+_HEAD_ATTR_INLINE_RE = re.compile(r"\s*\{(?P<inner>[^}]*)\}\s*$")
+_HEAD_STYLE_RE = re.compile(r"""\s*style\s*=\s*(?:"[^"]*"|'[^']*')""", re.I)
+
+
+def _para_lines_end(lines: list[str], r: int) -> int:
+    """普通段落 / 列表项 / 提示框正文这一小块的结束行（不含）。"""
+    cur = lines[r].rstrip("\r\n")
+    indent = re.match(r"^[ \t]*", cur).group(0)
+    quote = cur.lstrip().startswith(">")
+    end = r + 1
+    while end < len(lines):
+        ln = lines[end].rstrip("\r\n")
+        if not ln.strip() or re.match(r"^[ \t]*\{:", ln):
+            break
+        if re.match(r"^[ \t]*", ln).group(0) != indent:
+            break
+        body = ln[len(indent):]
+        if quote:
+            if not body.startswith(">"):
+                break
+        else:
+            if (body.startswith("#") or body.startswith(">") or _FENCE_RE.match(ln)
+                    or re.match(r"^(?:!!!|\?\?\?\+?)\s", body)
+                    or body.lstrip().startswith("|") or _HR_RE.match(body)
+                    or _LIST_LINE_RE.match(ln)):
+                break
+        end += 1
+    return end
+
+
+def _set_line_align(lines: list[str], r: int, align: str, heading: bool = False,
+                    attr_indent: int = 0) -> None:
+    """用 attr_list 给单个块设对齐；left 显式写 text-align: left，覆盖父级居中。"""
+    style = _ALIGN_STYLE.get(align, "")
+    eol = "\r\n" if lines[r].endswith("\r\n") else ("\n" if lines[r].endswith("\n") else "")
+    raw = lines[r].rstrip("\r\n")
+    if heading:
+        m = _HEAD_ATTR_INLINE_RE.search(raw)
+        inner = _HEAD_STYLE_RE.sub("", m.group("inner") if m else "").strip()
+        if style:
+            inner = (inner + " " if inner else "") + 'style="' + style + '"'
+        raw = (raw[:m.start()] if m else raw) + (" { " + inner + " }" if inner else "")
+        lines[r] = raw + eol
+        return
+    end = _para_lines_end(lines, r)
+    indent = (" " * attr_indent if attr_indent > 0
+              else re.match(r"^[ \t]*", raw).group(0))
+    if end < len(lines):
+        m = _ATTR_LINE_RE.match(lines[end].rstrip("\r\n"))
+        if m and _TEXT_ALIGN_PROP_RE.search(m.group("attrs")):
+            eol_attr = "\r\n" if lines[end].endswith("\r\n") else "\n"
+            if style:
+                lines[end] = indent + '{: style="' + style + '" }' + eol_attr
+            else:
+                lines.pop(end)
+            return
+    if style:
+        lines.insert(end, indent + '{: style="' + style + '" }' + eol)
+
+
+def _apply_figure_align(lines: list[str], r: int, align: str) -> bool:
+    """把对齐样式写进 caption 块的 YAML attrs（作用于生成的 <figure>）。
+
+    返回 True 表示 r 行确实属于一个 caption 块并已处理，无需再写 <p> 的 attr_list。
+    """
+    cap = -1
+    for k in range(r + 1, min(len(lines), r + 12)):
+        s = lines[k].rstrip("\r\n")
+        if not s.strip():
+            continue
+        m = _FIG_CAPTION_RE.match(s)
+        if not m:
+            break
+        cap = k
+        break
+    if cap < 0:
+        return False
+    cap_indent = _FIG_CAPTION_RE.match(lines[cap].rstrip("\r\n")).group(1)
+    attrs_indent = cap_indent + "    "
+    style_indent = attrs_indent + "  "
+    eol = "\r\n" if lines[cap].endswith("\r\n") else "\n"
+    style = _FIG_ALIGN_STYLE.get(align, "")
+    attrs_line = -1
+    style_line = -1
+    for k in range(cap + 1, len(lines)):
+        s = lines[k].rstrip("\r\n")
+        if s.strip() == "///":
+            break
+        if not s.strip():
+            break
+        if s.startswith(attrs_indent) and re.match(r"^attrs\s*:\s*$", s.strip()):
+            attrs_line = k
+        if s.startswith(style_indent) and re.match(r"^style\s*:", s.strip()):
+            style_line = k
+    if style:
+        if style_line >= 0:
+            lines[style_line] = style_indent + 'style: "' + style + '"' + (
+                "\r\n" if lines[style_line].endswith("\r\n") else "\n"
+            )
+        elif attrs_line >= 0:
+            lines.insert(attrs_line + 1, style_indent + 'style: "' + style + '"' + eol)
+        else:
+            lines.insert(cap + 1, attrs_indent + "attrs:" + eol)
+            lines.insert(cap + 2, style_indent + 'style: "' + style + '"' + eol)
+    else:
+        if style_line >= 0:
+            lines.pop(style_line)
+            if attrs_line >= 0 and attrs_line < style_line:
+                # 若 attrs 块已空，把整段 attrs 一起删掉
+                a_end = attrs_line + 1
+                while a_end < len(lines) and lines[a_end].startswith(style_indent):
+                    a_end += 1
+                if a_end == attrs_line + 1:
+                    lines.pop(attrs_line)
+    return True
+
+
+def _apply_align(text: str, edit: dict) -> tuple[str, str]:
+    """左/中/右/两端/分散对齐，按 Markdown 的 attr_list 写回块属性。"""
+    align = edit.get("align", "left")
+    if align not in _ALIGN_STYLE:
+        return text, "不支持的对齐方式"
+    full_raw, fm, r, err = _locate_plain_line(text, edit)
+    if err:
+        return text, err
+    lines = full_raw[fm:]
+    if edit.get("figureAlign") and _apply_figure_align(lines, r, align):
+        # 清掉旧版在 <p> 上写的 text-align 属性行，避免切回「中」时残留
+        if (r + 1 < len(lines) and lines[r + 1].startswith("    ")
+                and _ATTR_LINE_RE.match(lines[r + 1].rstrip("\r\n"))
+                and _TEXT_ALIGN_PROP_RE.search(lines[r + 1])):
+            lines.pop(r + 1)
+        return "".join(full_raw[:fm]) + "".join(lines), ""
+    heading = bool(re.match(r"^[ \t]*#{1,6}\s+", lines[r].rstrip("\r\n")))
+    attr_indent = edit.get("attrIndent")
+    attr_indent = attr_indent if isinstance(attr_indent, int) and attr_indent > 0 else 0
+    if edit.get("allItems") and not heading:
+        indent = re.match(r"^[ \t]*", lines[r].rstrip("\r\n")).group(0)
+        k = r
+        while k < len(lines):
+            m = _LIST_LINE_RE.match(lines[k].rstrip("\r\n"))
+            if not m or m.group("indent") != indent:
+                break
+            _set_line_align(lines, k, align, attr_indent=attr_indent)
+            k += 1
+            if k < len(lines) and _ATTR_LINE_RE.match(lines[k].rstrip("\r\n")):
+                k += 1
+    else:
+        _set_line_align(lines, r, align, heading=heading, attr_indent=attr_indent)
+    return "".join(full_raw[:fm]) + "".join(lines), ""
+
+
+def _convert_list(text: str, edit: dict) -> tuple[str, str]:
+    """把当前正文段落改写成列表（每行一项），保留缩进与行内语法。"""
+    mode = edit.get("mode", "decimal")
+    if mode not in ("decimal", "bullet"):
+        return text, "不支持的列表样式"
+    start = edit.get("start", 1)
+    if not isinstance(start, int) or start < 1 or start > 9999:
+        return text, "起始序号需在 1–9999 之间"
+    items = [ln.strip() for ln in (edit.get("body") or "").replace("\r\n", "\n").split("\n")]
+    items = [ln for ln in items if ln]
+    if not items:
+        return text, "请至少输入一项列表内容"
+    full_raw, fm, r, err = _locate_plain_line(text, edit)
+    if err:
+        return text, err
+    lines = full_raw[fm:]
+    end = _para_lines_end(lines, r)
+    indent = re.match(r"^[ \t]*", lines[r].rstrip("\r\n")).group(0)
+    eol = "\r\n" if lines[r].endswith("\r\n") else ("\n" if lines[r].endswith("\n") else "")
+    new_lines = [
+        indent + (f"{start + k}. " if mode == "decimal" else "- ") + ln + eol
+        for k, ln in enumerate(items)
+    ]
+    lines[r:end] = new_lines
+    return "".join(full_raw[:fm]) + "".join(lines), ""
+
+
+def _locate_plain_line(text: str, edit: dict) -> tuple[list[str], int, int, str]:
+    """按可见正文（含前后邻居与 dupIndex）定位源文件行号。
+
+    返回 ``(full_raw, fm, r, err)``，其中 ``r`` 是 ``full_raw[fm:]`` 里的下标，
+    与 ``plain_view`` 的行号一一对应。
+    """
     anchor = normalize(edit.get("anchor", ""))
     if not anchor:
-        return text, "没有可插入的位置，请先点进一个正文段落"
+        return [], 0, -1, "没有可插入的位置，请先点进一个正文段落"
+    full_raw = text.splitlines(keepends=True)
+    plain, _ = plain_view(text)
+    plain_lines = plain.splitlines(keepends=True)
+    fm = 0
+    if full_raw and full_raw[0].startswith("---"):
+        fm = 1
+        while fm < len(full_raw) and full_raw[fm].strip() != "---":
+            fm += 1
+        fm += 1
+    raw_lines = full_raw[fm:]
+    if len(raw_lines) != len(plain_lines):
+        return [], 0, -1, "页面与源文件结构不一致，请重启预览后再试"
+
+    plain_norm = [normalize(pl.rstrip("\n")) for pl in plain_lines]
+    # 一个 DOM 块可能含源码软换行（如第 5 条 templates 段占两行），前端序列化出的
+    # anchor 带 \n，在 plain_view 里对应连续多行；逐行比对比中不了，要按连续行窗口匹配。
+    parts = anchor.split("\n")
+    span = len(parts)
+    if span > 1:
+        hits = [i for i in range(len(plain_norm) - span + 1)
+                if plain_norm[i:i + span] == parts]
+    else:
+        hits = [i for i, pl in enumerate(plain_norm) if pl == anchor]
+    if not hits:
+        return [], 0, -1, "源文件里找不到这段正文（若页面与源文件不同步，请重启预览）"
+    if len(hits) > 1:
+        prev_txt = normalize(edit.get("prev", ""))
+        next_txt = normalize(edit.get("next", ""))
+        dup = edit.get("dupIndex")
+        prev_parts = prev_txt.split("\n") if prev_txt else []
+        next_parts = next_txt.split("\n") if next_txt else []
+
+        def _ctx_score(i: int) -> int:
+            s = 0
+            if prev_parts:
+                p = len(prev_parts)
+                for j in range(i - p, max(-1, i - 5), -1):
+                    if j >= 0 and plain_norm[j:j + p] == prev_parts:
+                        s += 10
+                        break
+            if next_parts:
+                n = len(next_parts)
+                for j in range(i + span, min(len(plain_norm) - n + 1, i + span + 4)):
+                    if plain_norm[j:j + n] == next_parts:
+                        s += 10
+                        break
+            return s
+
+        best = max(_ctx_score(i) for i in hits)
+        hits = [i for i in hits if _ctx_score(i) == best]
+        if isinstance(dup, int) and 0 <= dup < len(hits):
+            hits = [hits[dup]]
+    if len(hits) > 1:
+        return [], 0, -1, f"源文件里有 {len(hits)} 处相同正文，无法确定位置"
+    return full_raw, fm, hits[0], ""
+
+
+def _insert_block(text: str, edit: dict) -> tuple[str, str]:
+    """在指定正文块前/后插入一段 Markdown（普通段落，或 !!! / ??? / ???+ 提示框）。"""
     placement = "before" if edit.get("placement") == "before" else "after"
     if edit.get("kind") == "admonition":
         adm_type = (edit.get("type") or "note").strip().lower()
@@ -909,26 +1537,32 @@ def _insert_block(text: str, edit: dict) -> tuple[str, str]:
             return text, "请先输入要插入的正文内容"
         block_lines = [ln + "\n" for ln in body.split("\n")]
 
-    full_raw = text.splitlines(keepends=True)
-    plain, _ = plain_view(text)
-    plain_lines = plain.splitlines(keepends=True)
-    fm = 0
-    if full_raw and full_raw[0].startswith("---"):
-        fm = 1
-        while fm < len(full_raw) and full_raw[fm].strip() != "---":
-            fm += 1
-        fm += 1
+    full_raw, fm, r, err = _locate_plain_line(text, edit)
+    if err:
+        return text, err
     raw_lines = full_raw[fm:]
-    if len(raw_lines) != len(plain_lines):
-        return text, "页面与源文件结构不一致，请重启预览后再试"
+    # 锚点跨源码软换行时占连续多行，「插在之后」要落在整个块末尾，别把软换行拆成两段
+    anchor_span = len(normalize(edit.get("anchor", "")).split("\n"))
 
-    hits = [i for i, pl in enumerate(plain_lines)
-            if normalize(pl.rstrip("\n")) == anchor]
-    if not hits:
-        return text, "源文件里找不到这段正文（若页面与源文件不同步，请重启预览）"
-    if len(hits) > 1:
-        return text, f"源文件里有 {len(hits)} 处相同正文，无法确定插在哪一处"
-    r = hits[0]
+    # 锚点是列表项首行时，插在「之后」必须带上列表项的续行缩进（通常 4 空格），
+    # 否则顶格插入的图片/段落会跳出列表，把 <li> 连同后面的 /// caption 拆散。
+    indent = ""
+    if placement == "after" and r < len(raw_lines):
+        line_r = raw_lines[r].rstrip("\r\n")
+        if re.match(r"^\s*(?:[-*+]|\d+[.)])\s+", line_r):
+            indent = "    "
+            for k in range(r + 1, min(len(raw_lines), r + 16)):
+                cur = raw_lines[k].rstrip("\r\n")
+                if not cur.strip():
+                    continue
+                m_cont = re.match(r"^([ \t]+)\S", cur)
+                if m_cont and not re.match(r"^\s*(?:[-*+]|\d+[.)])\s+", cur):
+                    indent = m_cont.group(1)
+                break
+        else:
+            indent = re.match(r"^[ \t]*", line_r).group(0)
+    if indent:
+        block_lines = [indent + ln if ln.strip() else ln for ln in block_lines]
 
     if placement == "before":
         at = _block_start(raw_lines, r)
@@ -937,7 +1571,7 @@ def _insert_block(text: str, edit: dict) -> tuple[str, str]:
         prefix, suffix = raw_lines[:at], raw_lines[at:]
         new_lines = prefix + ["\n"] + block_lines + ["\n"] + suffix
     else:
-        end = _block_end(raw_lines, r)
+        end = _block_end(raw_lines, min(r + anchor_span - 1, len(raw_lines) - 1))
         # prefix 尾部不留空行，空行统一由下面补一个，避免插出两个空行
         while end > 0 and not raw_lines[end - 1].strip():
             end -= 1
@@ -1123,7 +1757,8 @@ def apply_edits(source_rel: str, edits: list[dict], delete_img: dict | None = No
     original = path.read_text(encoding="utf-8")
     current = original
     results: list[dict] = [{"ok": True, "error": ""}] * len(edits)
-    structural = ("insert", "admonition", "admonition-update", "adm-body")
+    structural = ("insert", "admonition", "admonition-update", "admonition-delete", "adm-body",
+                  "list", "list-convert", "list-line", "align")
     text_indices: list[int] = []
 
     # ① 结构性编辑先按原顺序应用
@@ -1136,6 +1771,16 @@ def apply_edits(source_rel: str, edits: list[dict], delete_img: dict | None = No
                 current, err = _insert_block(current, item)
             elif kind == "admonition-update":
                 current, err = _update_admonition(current, item)
+            elif kind == "admonition-delete":
+                current, err = _delete_admonition(current, item)
+            elif kind == "list":
+                current, err = _apply_list(current, item)
+            elif kind == "list-convert":
+                current, err = _convert_list(current, item)
+            elif kind == "list-line":
+                current, err = _apply_list_line(current, item)
+            elif kind == "align":
+                current, err = _apply_align(current, item)
             else:
                 current, err = _insert_adm_body(current, item)
             results[idx] = {"ok": not err, "error": err}

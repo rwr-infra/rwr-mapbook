@@ -55,6 +55,9 @@ jobs:
       - name: Build site
         run: uv run zensical build --clean --strict
 
+      - name: Restore ordered list start numbers
+        run: uv run python tools/olist_start.py
+
       - name: Check built links
         run: uv run python tools/linkcheck.py
 

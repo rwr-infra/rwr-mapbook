@@ -92,12 +92,7 @@
     </div>
     <div class="brand-footer__bottom">
       <span>{{ config.extra["footer_bottom" ~ L] | d(config.extra.footer_bottom | d(site_name, true), true) }}</span>
-      {#- 文档仓库入口：页眉那个指向地编程序，这一条指向**这份手册自己**——
-          谁发现哪句话写错了、哪张表缺了一行，顺着它就能找过来改。
-          链接文字取仓库短名（`https://github.com/` 去掉就是 `owner/repo`）；
-          去掉 `https://` 只是为了念起来顺（`replace` 是 MiniJinja 里就有的，
-          至于切 URL 的 split / find 它没有）。 -#}
-      {% if config.extra.footer_repo_url %}<a href="{{ config.extra.footer_repo_url }}">{{ config.extra["footer_repo" ~ L] | d(config.extra.footer_repo, true) }} {{ config.extra.footer_repo_url | replace("https://github.com/", "") | replace("http://github.com/", "") }} ↗</a>{% endif %}
+      {#- 两个仓库入口已挪到页眉右上角（见 partials/header.html），这里只留版权与回到顶部 -#}
       <a href="#top">{{ config.extra["footer_back_top" ~ L] | d(config.extra.footer_back_top, true) }}</a>
     </div>
   </div>

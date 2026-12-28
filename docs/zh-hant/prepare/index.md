@@ -11,11 +11,11 @@ hide: [navigation]
 
 <div class="grid cards" markdown>
 
--   __1 · 配置地編__ <span class="badge badge--required">必須</span>
+-   __1 · 安裝地編並熟悉環境__ <span class="badge badge--required">必須</span>
 
     ---
 
-    解壓完本體後，還需創建地編的 `templates` 與 `map` 文件夾以順利使用。
+    解壓完本體後了解一下相關文件夾\~
 
     [:octicons-arrow-right-24: 跳到這一節](#setup)
 
@@ -23,7 +23,7 @@ hide: [navigation]
 
     ---
 
-    使用 `mklink` 命令，讓你的地圖在保存時同步到 RWR 的地圖路徑中。
+    使用 CMD 命令讓你的地圖在保存時直接同步到 RWR 的地圖路徑中。
 
     [:octicons-arrow-right-24: 跳到這一節](#sync)
 
@@ -37,54 +37,47 @@ hide: [navigation]
 
 </div>
 
-## 一、配置地編 { #setup }
+## 一、安裝地編並熟悉環境 { #setup }
 
-1. 下載[最新版本地編](../download/index.md#download)後，將文件解壓到你自己喜歡的路徑。
+1. 下載[最新版本地編](../download/index.md#download)後，將文件解壓到你自己喜歡的路徑，推薦使用英文路徑防止出現神秘小問題。
 
     ![](../../assets/img/001.png)
 
     /// caption
-    解壓到任意非中文路徑
+    
     ///
 
 
-2. 在 `1007_Data` 中創建一個 `templates` 文件夾與 `map` 文件夾。
 
-    ![](../../assets/img/002.png)
+
+
+2. 只看組件文件夾 `assaumbles` 、地圖文件夾 `map` 、模板文件夾 `templates` 這三個就行，別的都和日常使用沒太大關係。
+
+    ![](../../assets/img/581.png)
 
     /// caption
-    新建 templates 與 map 兩個文件夾
+    
     ///
 
-3. 選擇並下載[模板](../download/index.md#materials)，放進地編的 `templates` 文件夾中。
+3. `assaumbles` 文件夾用於存放 `.asmb` 後綴的組件，可在群文件或[組件下載區](../download/index.md#prefabs)獲取，組件在大部分情況下都不受模板限制，可在地編直接擺放。
+
+    ![](../../assets/img/582.png)
+
+    /// caption
+    
+    ///
+
+
+4. `map` 文件夾用於存放包含 `.svg` 在內的所有項目工程文件，在最新版本地編中自帶例子文件。<br>這個文件夾中只能包含單張 `.svg` 地圖以及相關配置文件，啟動地編後將直接讀取這個文件夾的內容進行後面的修改工作。
+
+![](../../assets/img/005.png)
+{: style="text-align: center;" }
+
+5. `templates` 文件夾用於存放 `.svg` 模板，在最新版本地編中自帶一個普通模式的模板，可在群文件或[模板下載區](../download/index.md#materials)獲取其它模板。<br>RWR 原版地圖一共分為三個模式：普通模式、沙漠模式、雪地模式，用哪個模式就要裝對應的模板，三個模式也分別對應 RWR 中 `vanilla` 、 `vanilla.desert` 、 `vanilla.winter` 這三個不同文件夾，因此在後續文件夾聯接的時候也要注意這點，如果你選擇了雪地模板但是存到了 `vanilla` 文件夾中，那麼地圖將不會被 RWR 正常打開。<br>
+當然，你也可以把你地圖文件夾中的 .svg 文件直接複製到 templates 文件夾中充當模板，雖然這個原生模板沒經過人工完善，但仍然可以和你選的地圖較好適配。<br>
 
     ![](../../assets/img/003.png)
 
-    /// caption
-    把模板放進 templates
-    ///
-
-
-4. 選一個你喜歡的地圖作為等待魔改的底圖，放進地編的 `map` 文件夾。拿不準就用 `map7`（它就是模板文件的底稿，兩個相統一可以避開一些神秘問題）。
-
-    ![](../../assets/img/004.png)
-
-    /// caption
-    複製好你選的待魔改地圖文件
-    ///
-
-    ![](../../assets/img/005.png)
-
-    /// caption
-    放進 map 文件夾
-    ///
-
-    !!! warning "地圖分三類，模板要對得上"
-        RWR 原版地圖分為三個類型：普通模式、沙漠模式、雪地模式。用哪個類型就要裝對應的模板，分別對應RWR中 `vanilla` 、 `vanilla.desert` 、 `vanilla.winter` 這三個文件夾中的文件。
-
-        部分極特殊地圖（比如map19）可能會有適配問題（打開看看不影響，但拿它們當底子做就算了）。
-
-        當然，你也可以把你地圖文件夾中的 `.svg` 文件直接複製到 `templates` 文件夾中充當模板，雖然這個原生模板沒經過人工完善，但仍然可以和你選的地圖較好適配。
 
 ## 二、聯接文件夾 { #sync }
 

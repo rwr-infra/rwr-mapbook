@@ -13,7 +13,7 @@ hide: [navigation]
 
 #### [:material-wrench: 用地編之前要幹點什麼？](prepare/index.md)
 
-<p class="ts-first__note">強烈推薦第一次入手地編的地圖師們查看一下，會讓製圖過程更舒適~</p>
+<p class="ts-first__note">強烈推薦第一次入手地編的地圖師查看一下，會讓製圖過程更舒適~</p>
 
 -   [配置地編](prepare/index.md#setup)
 -   [聯接文件夾](prepare/index.md#sync)

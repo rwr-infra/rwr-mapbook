@@ -41,6 +41,7 @@ links: versions
 # ⚠️ --clean 会清空 site/，所以 serve 还开着的时候不要跑这个目标。
 build: gen
 	$(UV) run zensical build --clean --strict
+	$(UV) run python tools/olist_start.py
 	$(UV) run python tools/linkcheck.py
 	$(UV) run python tools/i18n_check.py
 
@@ -92,6 +93,7 @@ OFFLINE_ZIP = rwr-mapbook-offline.zip
 offline: gen $(OFFLINE_CONFIG)
 	@rm -rf $(OFFLINE_DIR)
 	$(UV) run zensical build -f $(OFFLINE_CONFIG) --strict
+	$(UV) run python tools/olist_start.py $(OFFLINE_DIR)
 	$(UV) run python tools/offline_stubs.py $(OFFLINE_DIR)
 	@rm -f $(OFFLINE_DIR)/404.html
 	$(UV) run python tools/offline_check.py $(OFFLINE_DIR)

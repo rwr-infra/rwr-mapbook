@@ -81,6 +81,9 @@ extra_javascript = [
   # 全站禁用连点两下的「双击选词」：中文无空格，点两下提示框会选中一大片。
   # 单击与拖选复制不受影响，见文件内注释。
   "javascripts/no-dblclick-select.js",
+  # 页眉右上角两个仓库徽章的版本 / 星标 / 复刻数：按各自仓库分别请求 GitHub 公开 API，
+  # 复用主题的 .md-source__facts 样式，见文件头注释。
+  "javascripts/repo-facts.js",
   # Building E 页面的 3D 预览：脚本自己判断是不是 building 页才启动，数据也到那时才 fetch。
   # 它与 data.json、贴图全在 docs/b3d/ 里，不跟别的脚本混在 javascripts/ 下。
   "b3d/viewer.js",
@@ -151,18 +154,21 @@ footer_back_top = "回到顶部 ↑"
 footer_back_top_en = "Back to top ↑"
 footer_back_top_zh_hant = "回到頂部 ↑"
 
-# ── 页脚上的「文档仓库」入口 ──────────────────────────────────────────────
-# 页眉那个入口指向**地编程序**的仓库（读者要下载、要提 issue 的是那个）；
-# 页脚这一条指向**这份手册自己的仓库**：谁发现哪句话写错了、哪张表缺了一行，
-# 顺着它就能找过来改。两个入口各服务一种人，不要合成一个。
-#
-# 链接文字取仓库的短名（`https://github.com/` 去掉就是 `owner/repo`），
-# 地址只有这一份配置。⚠️ 仓库改名或再换组织时，除了这里，还有本地 remote
-# 与 README 里那几处要一起改。
-footer_repo = "文档仓库"
-footer_repo_en = "Docs repository"
-footer_repo_zh_hant = "文檔倉庫"
+# ── 页眉右上角的两个仓库入口（GitHub 仓库头样式，并排、手机端上下排） ──────
+# 左：这份手册自己的仓库（谁发现哪句话写错了、哪张表缺一行，顺着它找过来改）；
+# 右：地编程序仓库（读者要下载、要提 issue 的是那个）。
+# 徽章显示「仓库名 + 角色小标签 + 版本/星标/复刻数」，由 repo-facts.js 按各自
+# 仓库分别读取 GitHub 公开 API（「关于」页声明已注明这处例外）。
+# ⚠️ 仓库改名或换组织时，除了这里还有本地 remote 与 README 里几处要一起改。
+footer_repo_name = "rwr-mapbook"
+footer_repo = "（手册书）"
+footer_repo_en = "(Handbook)"
+footer_repo_zh_hant = "（手冊書）"
 footer_repo_url = "https://github.com/rwr-infra/rwr-mapbook"
+
+editor_repo = "（地编）"
+editor_repo_en = "(Editor)"
+editor_repo_zh_hant = "（地編）"
 
 # ── 主题界面文案包 ────────────────────────────────────────────────────────
 # 主题自带的界面文案包是 partials/languages/<包名>.html，包名**不等于**语言代码：

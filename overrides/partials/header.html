@@ -20,6 +20,17 @@
 {% set site_name = config.extra["site_name" ~ L] | d(config.site_name, true) %}
 {#- 徽标与站名的落点：回「本版本本语言」的首页——非当前版里不要把人送回当前版 -#}
 {% set home_url = (route.base(here) | trim) or nav.homepage.url %}
+{% macro source_chip(url, name, role) %}
+<a class="md-source repo-chip" href="{{ url }}" title="{{ name }} {{ role }}" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">{{ name }}</span><span class="repo-chip__role">{{ role }}</span>
+  </div>
+</a>
+{% endmacro %}
 {% set class = "md-header" %}
 {% if "navigation.tabs.sticky" in features %}
   {% set class = class ~ " md-header--shadow md-header--lifted" %}
@@ -67,11 +78,22 @@
     {#- 这里原本是主题的搜索按钮（`partials/search.html` + `__search` 那个 label）。
         站内搜索整个删掉了，按钮随之消失；要恢复就把那段与 search 插件一起加回来。
         现在五张模型清单页的搜索框在正文里，由 docs/javascripts/table-tools.js 生成。 -#}
-    <div class="md-header__source">
+    {#- 右上角两个仓库入口，沿用主题 partials/source.html 的 GitHub 仓库头样式
+        （圆形图标 + 仓库名 + 版本/星标/复刻数），额外在名字后附角色标签：
+        左为手册书仓库，右为地编程序仓库，桌面左右并列、中间小竖线；手机端上下并列。
+        版本号与星标数由本站脚本 javascripts/repo-facts.js 按各自仓库分别读取，
+        两个 [data-repo-facts] 不挂主题的 data-md-component="source"，避免串数据。 -#}
+    {% if config.extra.footer_repo_url or config.repo_url %}
+    <div class="md-header__repos">
+      {% if config.extra.footer_repo_url %}
+      {{ source_chip(config.extra.footer_repo_url, config.extra.footer_repo_name | d('rwr-mapbook', true), config.extra["footer_repo" ~ L] | d(config.extra.footer_repo, true)) }}
+      {% endif %}
+      {% if config.extra.footer_repo_url and config.repo_url %}<span class="repo-chip__sep" aria-hidden="true"></span>{% endif %}
       {% if config.repo_url %}
-        {% include "partials/source.html" %}
+      {{ source_chip(config.repo_url, config.repo_name | d('rwrme', true), config.extra["editor_repo" ~ L] | d(config.extra.editor_repo, true)) }}
       {% endif %}
     </div>
+    {% endif %}
   </nav>
   {% if "navigation.tabs.sticky" in features %}
     {% if "navigation.tabs" in features %}
