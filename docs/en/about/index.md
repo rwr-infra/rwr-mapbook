@@ -1,8 +1,8 @@
 ---
 title: "About"
 description: "What this handbook is, who puts it together, and which sections it has."
-source_sha256: 9de8b6ddda60eebb298982e5d0425932f9cf587e9efe748f5dbffe82ab0da840
-translated: 2026-12-29
+source_sha256: 3a9fd24d2a139dbaadaba63048d1a1c7a62f309b4c8674c788d191f493cc7767
+translated: 2026-12-30
 nav_label: "About"
 icon: lucide/info
 # ⚠️ 由 tools/docsgen.py 从 content/about/index.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -11,7 +11,7 @@ hide: [navigation, toc]
 
 # About
 
-**Data & privacy**: This site collects no visitor data — no analytics, no advertising and no cookies. Fonts, styles and scripts are all self-hosted; apart from the two repository badges in the header fetching public version, star and fork counts from GitHub, any page contacts this site’s domain only. A single light/dark display preference is stored locally by the browser, and is removed when browser data is cleared.
+**Data & privacy**: This site collects no visitor data — no analytics, no advertising and no cookies. Fonts, styles and scripts are all self-hosted; apart from the two repository badges fetching public version, star and fork counts from GitHub, any page contacts this site’s domain only. A single light/dark display preference is stored locally by the browser, and is removed when browser data is cleared.
 
 <div class="grid cards" markdown>
 
@@ -21,7 +21,7 @@ hide: [navigation, toc]
 
     Handbook editor version: 0101 (0114 revision in progress)
 
-    Handbook edited: 20261229
+    Handbook edited: 20261230
 
     Current editors: HamSter
 

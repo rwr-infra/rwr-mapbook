@@ -386,51 +386,67 @@ body :is(a, button, label, summary, [role="button"]):not(.md-clipboard):not(.md-
   }
 }
 
-/* 页眉右上角两个仓库入口：沿用主题 .md-source 的 GitHub 仓库头样式
+/* 两个 GitHub 仓库入口：沿用主题 .md-source 的 GitHub 仓库头样式
    （图标 + 仓库名 + 版本/星标/复刻数），名字后附角色小标签。
-   颜色继承 .md-header 的 currentColor，深浅色主题自动适配。 */
-.md-header__repos {
+   桌面端在页眉右上角 .md-header__repos，手机端在左侧展开栏 .md-nav__repos
+   （原主题 partials/source.html 的位置），颜色继承 currentColor，深浅色自适应。 */
+.md-header__repos,
+.md-nav__repos {
   display: flex;
   align-items: center;
   flex: none;
   flex-wrap: nowrap;
   gap: 0.75rem;
+}
+
+.md-header__repos {
   margin-left: 0.4rem;
 }
 
-.md-header__repos .repo-chip {
+/* 抽屉版只在手机端显示 */
+.md-nav__repos {
+  display: none;
+}
+
+.md-header__repos .repo-chip,
+.md-nav__repos .repo-chip {
   flex: none;
   color: inherit;
   font-size: 0.72rem;
   text-decoration: none;
 }
 
-.md-header__repos .repo-chip:is(:focus, :hover) {
+.md-header__repos .repo-chip:is(:focus, :hover),
+.md-nav__repos .repo-chip:is(:focus, :hover) {
   color: var(--md-accent-fg-color);
 }
 
 /* 主题给 .md-source__repository 设了 max-width/overflow，两枚并排时会被 flex 压窄，
    把角色标签和 0.10.0 截成省略号；这里放开宽度让整行完整显示。 */
-.md-header__repos .md-source__repository {
+.md-header__repos .md-source__repository,
+.md-nav__repos .md-source__repository {
   max-width: none;
   overflow: visible;
 }
 
-.md-header__repos .repo-chip__role {
+.md-header__repos .repo-chip__role,
+.md-nav__repos .repo-chip__role {
   margin-left: 0.35rem;
   color: color-mix(in srgb, currentColor 65%, transparent);
   font-size: 0.66rem;
   font-weight: 400;
 }
 
-.md-header__repos .md-source__facts {
+.md-header__repos .md-source__facts,
+.md-nav__repos .md-source__facts {
   width: auto;
   font-size: 0.56rem;
   font-weight: 400;
   opacity: 0.8;
 }
 
-.md-header__repos .md-source__fact {
+.md-header__repos .md-source__fact,
+.md-nav__repos .md-source__fact {
   flex-shrink: 0;
 }
 
@@ -442,55 +458,49 @@ body :is(a, button, label, summary, [role="button"]):not(.md-clipboard):not(.md-
 }
 
 @media screen and (max-width: 44.9375em) {
-  /* 手机端：徽章挪到页眉标题下方独占一行、仍靠右上下并列，
-     中间的小竖线转成小横线；这样站名不会被挤成省略号 */
-  .md-header__inner {
-    flex-wrap: wrap;
-  }
-
+  /* 手机端：页眉不再放仓库块，回到左侧汉堡展开栏里上下并列，
+     中间的小竖线转成小横线；页眉恢复单行，站名不被挤占 */
   .md-header__repos {
-    order: 10;
-    flex-basis: 100%;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.1rem;
-    margin-left: 0;
-    padding-bottom: 0.15rem;
+    display: none;
   }
 
-  .md-header__repos .repo-chip {
-    font-size: 0.62rem;
+  .md-nav__repos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    color: var(--md-default-fg-color);
+  }
+
+  .md-nav__repos .repo-chip {
+    font-size: 0.7rem;
     line-height: 1.2;
   }
 
-  .md-header__repos .md-source__icon {
+  .md-nav__repos .md-source__icon {
     width: 1.5rem;
     height: 1.7rem;
   }
 
-  .md-header__repos .md-source__icon svg {
+  .md-nav__repos .md-source__icon svg {
     width: 0.9rem;
     height: 0.9rem;
     margin: 0.35rem 0 0 0.3rem;
   }
 
-  .md-header__repos .md-source__icon + .md-source__repository {
-    padding-left: 1.5rem;
-    margin-left: -1.5rem;
-    margin-left: 0.3rem;
+  .md-nav__repos .repo-chip__role {
+    font-size: 0.62rem;
   }
 
-  .md-header__repos .repo-chip__role {
-    font-size: 0.58rem;
-  }
-
-  .md-header__repos .md-source__facts {
-    font-size: 0.5rem;
+  .md-nav__repos .md-source__facts {
+    font-size: 0.54rem;
     margin-top: 0.05rem;
   }
 
   .repo-chip__sep {
-    width: 1.2rem;
+    width: 1.4rem;
     height: 1px;
   }
 }
@@ -1186,7 +1196,10 @@ html[data-ts-page] .md-typeset table:not(details table, .admonition table, .ts-p
    值那一段换成了 <code>）。所以这里管的是「那个小方块长什么样」，
    不管前缀——前缀跟着单元格的字体走。 */
 
-html[data-ts-page] .md-typeset .ts-tpl {
+/* 正文里的行内复制框 `.ts-copybox`（copy-box.js）与这里的芯片共用同一组样式，
+   做到和清单页示例完全一模一样：字体、底色、细灰边、圆角、图标与「已复制」回执。 */
+.md-typeset .ts-tpl,
+.md-typeset .ts-copybox {
   display: inline-flex;
   align-items: center;
   gap: 0.3em;
@@ -1203,17 +1216,17 @@ html[data-ts-page] .md-typeset .ts-tpl {
 /* 值本身那一段。`white-space: normal` 是给脚本插的 `<wbr>` 让路的——值里没有
    空格，所以除了下划线那几处不会在别的地方断开。`min-width: 0` 不能省：
    它是 flex 子项，默认「不许比内容更窄」，长值照样会把列顶宽。 */
-html[data-ts-page] .md-typeset .ts-tpl__text {
+.md-typeset .ts-tpl__text {
   min-width: 0;
   white-space: normal;
 }
 
-html[data-ts-page] .md-typeset .ts-tpl:hover,
-html[data-ts-page] .md-typeset .ts-tpl:focus-visible {
+.md-typeset .ts-tpl:is(:hover, :focus-visible),
+.md-typeset .ts-copybox:is(:hover, :focus-visible) {
   border-color: var(--md-accent-fg-color);
 }
 
-html[data-ts-page] .md-typeset .ts-tpl__icon {
+.md-typeset .ts-tpl__icon {
   flex: none;
   width: 0.85em;
   height: 0.85em;
@@ -1222,30 +1235,38 @@ html[data-ts-page] .md-typeset .ts-tpl__icon {
   transition: opacity 0.15s;
 }
 
-html[data-ts-page] .md-typeset .ts-tpl__icon--done,
-html[data-ts-page] .md-typeset .ts-tpl.is-copied .ts-tpl__icon--copy {
+.md-typeset .ts-tpl__icon--done,
+.md-typeset .ts-tpl.is-copied .ts-tpl__icon--copy,
+.md-typeset .ts-copybox.is-copied .ts-tpl__icon--copy {
   display: none;
 }
 
-html[data-ts-page] .md-typeset .ts-tpl.is-copied .ts-tpl__icon--done {
+.md-typeset .ts-tpl.is-copied .ts-tpl__icon--done,
+.md-typeset .ts-copybox.is-copied .ts-tpl__icon--done {
   display: block;
 }
 
 /* 回执写在芯片里而不是浮层：表格被主题裹在 `overflow-x: auto` 的滚动容器里，
    浮出去的那半截会被裁掉。代价是芯片会临时宽一点，`.ts-tpl` 已经 nowrap。 */
-html[data-ts-page] .md-typeset .ts-tpl.is-copied,
-html[data-ts-page] .md-typeset .ts-tpl.is-failed {
+.md-typeset .ts-tpl.is-copied,
+.md-typeset .ts-tpl.is-failed,
+.md-typeset .ts-copybox.is-copied,
+.md-typeset .ts-copybox.is-failed {
   border-color: var(--md-accent-fg-color);
   color: var(--md-accent-fg-color);
 }
 
-html[data-ts-page] .md-typeset .ts-tpl.is-copied .ts-tpl__icon,
-html[data-ts-page] .md-typeset .ts-tpl.is-failed .ts-tpl__icon {
+.md-typeset .ts-tpl.is-copied .ts-tpl__icon,
+.md-typeset .ts-tpl.is-failed .ts-tpl__icon,
+.md-typeset .ts-copybox.is-copied .ts-tpl__icon,
+.md-typeset .ts-copybox.is-failed .ts-tpl__icon {
   opacity: 1;
 }
 
-html[data-ts-page] .md-typeset .ts-tpl.is-copied::after,
-html[data-ts-page] .md-typeset .ts-tpl.is-failed::after {
+.md-typeset .ts-tpl.is-copied::after,
+.md-typeset .ts-tpl.is-failed::after,
+.md-typeset .ts-copybox.is-copied::after,
+.md-typeset .ts-copybox.is-failed::after {
   content: attr(data-ts-done);
   font-size: 0.9em;
 }
@@ -3944,4 +3965,96 @@ html[data-ts-page="vehicle"] .md-typeset table:not(details table, .admonition ta
   }
   .v3d-item__meta { flex: 0 0 auto; }
   .v3d-slot { width: 150px; height: 120px; }
+}
+
+/* ── 文本复制框：线上态见上面 .ts-tpl / .ts-copybox 共用的那一组规则。
+      这里只管本地预览编辑态：保留 <code> 供直接改字，外观（字体、底色、细灰边、
+      圆角、Material 复制图标、点击后的「已复制」回执）与线上态完全同一套。
+      图标与回执都走伪元素，不进 DOM 差分。 ── */
+.language-copybox.ts-copybox-edit,
+.md-typeset pre.language-copybox.ts-copybox-edit,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.05em 1.5em 0.05em 0.35em;
+  background: var(--md-code-bg-color);
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.25rem;
+  overflow: visible;
+  vertical-align: baseline;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.92em;
+  font-weight: 400;
+  color: var(--md-code-fg-color);
+  white-space: pre;
+  cursor: text;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.language-copybox.ts-copybox-edit:is(:hover, :focus-visible),
+.md-typeset code.ts-copybox-inline.ts-copybox-edit:is(:hover, :focus-visible) {
+  border-color: var(--md-accent-fg-color);
+}
+
+.language-copybox.ts-copybox-edit::after,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit::after {
+  content: "";
+  position: absolute;
+  right: 0.35em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.85em;
+  height: 0.85em;
+  background-color: currentColor;
+  opacity: 0.45;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.language-copybox.ts-copybox-edit.is-copied::after,
+.language-copybox.ts-copybox-edit.is-failed::after,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit.is-copied::after,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit.is-failed::after {
+  opacity: 1;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z'/%3E%3C/svg%3E");
+}
+
+/* 回执写在框内，不靠浮点 toast：和清单页芯片的表现一致，绝不会被容器裁掉 */
+.language-copybox.ts-copybox-edit.is-copied::before,
+.language-copybox.ts-copybox-edit.is-failed::before,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit.is-copied::before,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit.is-failed::before {
+  content: " " attr(data-ts-done);
+  font-size: 0.9em;
+  color: var(--md-accent-fg-color);
+}
+
+.language-copybox.ts-copybox-edit.is-copied,
+.language-copybox.ts-copybox-edit.is-failed,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit.is-copied,
+.md-typeset code.ts-copybox-inline.ts-copybox-edit.is-failed {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+.language-copybox.ts-copybox-edit > code {
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.language-copybox.ts-copybox-edit .md-clipboard,
+.language-copybox.ts-copybox-edit .md-fullscreen-button {
+  display: none;
 }

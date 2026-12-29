@@ -1,4 +1,4 @@
-/* 页眉右上角两个 GitHub 仓库徽章的版本 / 星标 / 复刻数。
+/* 两个 GitHub 仓库入口（桌面端在页眉右上角、手机端在左侧展开栏）的版本 / 星标 / 复刻数。
  *
  * 与主题原本的 partials/source.html + bundle 里 Sc() 行为一致：
  * 向 GitHub 公开 API 读 /repos/<owner>/<repo> 与 /releases/latest，

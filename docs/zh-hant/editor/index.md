@@ -9,10 +9,12 @@ hide: [navigation]
 
 # 功能介紹 { #overview }
 
-![](../../assets/img/014.png)
+
+
+![](../../assets/img/583.png)
 
 /// caption
-地編主界面。
+0114版本地編主界面
 ///
 
 
@@ -59,7 +61,7 @@ hide: [navigation]
 
     - 按 ++r++ 鍵啟用旋轉模式，此時移動鼠標可將選擇的對象旋轉至某個角度。
 
-    !!! warning 
+    !!! quote "注"
         無法同時選擇多個平臺。
 
         俯視角模式（正交）下會導致部分平臺無法正常顯示與選擇，此時需要切換到飛行模式（透視）來進行選擇。
@@ -118,7 +120,7 @@ hide: [navigation]
     使用快捷鍵 ++shift+6++ 以快速切換到 BuildingE 中的 HeightUp 工具。
 
     * * *
-    在搜索欄中可搜索對應名稱來快速選擇對象，每種建築的模型見[模型清單 · Building E](../tables/building.md)。
+    在搜索欄中可搜索對應名稱來快速選擇建築物樣式，每種建築的樣式可參考[建築物預覽區](../tables/building.md#3d-preview)。
 
     ![](../../assets/img/019.png)
 
@@ -127,18 +129,7 @@ hide: [navigation]
 
     ![](../../assets/img/020.png)
 
-    !!! quote "建議先調整完 Height 後再在上方疊加新的對象，上方的對象高度不會隨下方 Building 高度的變化而變化。"
-
-    * * *
-    在用 Select 選中後，可以在這個界面查看 id、當前層、屋頂是否為尖頂、建築物的種類。
-
-    Offset 的作用是設置自定義偏移度（第一項為 X 軸向右增長、第二項為 Z 軸向頂部增長、第三項為 Y 軸向下增長）。
-
-    ![](../../assets/img/021.png)
-
-    !!! warning 
-        目前 X 軸無法修改。
-        如果你想在一個 Building 上面放 Wall、Building、Platform 之類的東西，那麼應該在構思完之後從下往上繪製，繪製的時候需要保證起點在上一個元素之內，這樣所有的對象就都會按照 layer1、layer2… 去逐個疊加，並自動銜接上一個的高度，攀爬等判定也會正常生效。
+    !!! warning "目前 X 軸無法修改。 如果你想在一個 Building 上面放 Wall、Building、Platform 之類的東西，那麼應該在構思完之後從下往上繪製，繪製的時候需要保證起點在上一個元素之內，這樣所有的對象就都會按照 layer1、layer2… 去逐個疊加，並自動銜接上一個的高度，攀爬等判定也會正常生效。"
 
 * * *
 ### PlatformE 說明 { #platforme }
@@ -150,7 +141,7 @@ hide: [navigation]
 
     使用快捷鍵 ++shift+0++ 以快速切換到 PlatformE 中的 PlatformBasewallChanger 工具。
     * * *
-    搜索欄與 Wall 類似，不再贅述，每種平臺的模型見[模型清單 · Wall E & Platform E](../tables/wall.md)。
+    搜索欄與 Wall 類似，不再贅述，每種平臺的模型見[牆&平臺預覽區](../tables/wall.md#wall)。
     
     ![](../../assets/img/022.png)
     * * *
@@ -169,40 +160,41 @@ hide: [navigation]
     * * *
     在用 Select 選中後，可以在這個界面查看 type、id、當前層、頂部材質、平臺側面牆的種類、平臺上方附加牆的種類、牆的高度。
     平臺上方附加牆的種類可以使用 WallE 工具進行更改。
-    SetMaterial 中添加的值可以是 wood、grass、pavement、terrian。
 
     ![](../../assets/img/025.png)
-    !!! warning "材質預覽這一塊還沒寫完"
-    * * *
-    ??? quote "如何畫平臺？"
 
-        以過渡的山崖平臺為例：
+    SetMaterial 中添加的值可以是 `wood`{: .ts-copybox-inline }、`wood2`{: .ts-copybox-inline }、`grass`{: .ts-copybox-inline }、`pavement`{: .ts-copybox-inline }、`terrian`{: .ts-copybox-inline }，但是在某些情況下這些值可能並不會起效果。<br>相關配置位於 `RunningWithRifles\media\packages\vanilla\materials`{: .ts-copybox-inline } 中的 `platform.material`{: .ts-copybox-inline }     文件中，以material Wood2Platform為例，值就是Wood2。
 
-        我們這次的目的是要從左側的高處用緩坡到達谷底的水中，可以看到在**箭頭方向**的左側是一個不那麼平  緩的坡，右側則為陡崖，那我們就應該以左側的坡的高度為基準製作一個過度的山崖。
+    ??? quote "各個值的填寫效果"
+        ![](../../assets/img/584.png)
+        {: style="text-align: center;" }
+        /// caption
+        wood的效果
+        ///
 
-        ![](../../assets/img/037.png)
+        ![](../../assets/img/585.png)
+        {: style="text-align: center;" }
+        /// caption
+        wood2的效果（測試時無法正常渲染）
+        ///
 
-        因為**繪製平臺時需保證終點邊在起點邊行進方向右邊**，同時起點邊為判定高度的邊，所以我們應該先在  箭頭的左側緩坡處，沿着圖一的箭頭方向繪製。
-        ![](../../assets/img/038.png)
+        ![](../../assets/img/586.png)
+        {: style="text-align: center;" }
+        /// caption
+        grass的效果
+        ///
 
-        （畫了八個點，如果想讓變化更均勻可以多點幾個）之後按空格，在箭頭右側放置另外對應的八個點，再按  一次空格完成繪製。
- 
-        ![](../../assets/img/039.png)
+        ![](../../assets/img/587.png)
+        {: style="text-align: center;" }
+        /// caption
+        pavement的效果
+        ///
 
-        ![](../../assets/img/040.png)
-
-        之後對平臺進行細緻調整，使其合理。
-
-        （藍色點為基準點，也就是第一次畫線生成的點，藍點到粉點之間的連線就是地形的過渡）
-
-        （如果你的平臺是紫黑相間的錯誤渲染顏色，那麼恭喜你你放反了，請再次注意繪製平臺時需保證終點邊在  起點邊行進方向右邊）
-
-        ![](../../assets/img/041.png)
-
-        進遊戲看看~
-
-        <span class="redact" tabindex="0">果不其然做的一坨，可見多加幾個錨點和完善地形的重要性，希望各位引以為戒:(</span>
-        ![](../../assets/img/042.png)
+        ![](../../assets/img/588.png)
+        {: style="text-align: center;" }
+        /// caption
+        terrian（或不填寫）的效果
+        ///
 
 
 * * *
@@ -311,7 +303,7 @@ hide: [navigation]
 * * *
 ### Assaum 說明 { #assaum }
 ??? note "用來在列表中選擇各種組件，例如已經製作好碰撞箱和判定區的軍械庫等，選擇後左鍵即可放置。（展開以查看詳細介紹）"
-    可以在[文件下載 · 組件下載](../download/index.md#prefabs)處預覽並下載相關組件。
+    可以在[組件下載區](../download/index.md#prefabs)預覽並下載相關組件。
     * * *
     搜索欄與 Wall 類似，不再贅述。
     * * *
@@ -378,7 +370,7 @@ hide: [navigation]
 !!! note "暫無已校驗內容。"
 
 ??? example "**待校驗內容。**（展開以查看）"
-    | 字段 | 示例 | 備註 | 說明 |
+    | 字段 | 示例（0是關、1是開） | 備註 | 說明 |
     | --- | --- | --- | --- |
     | `ambience_alert_day_sound` | `ambient_alert_daytime.wav`<br>`ambient_lightrain_alert.wav` |  | 沒試，不知道這是啥 |
     | `ambience_day_sound` | `ambient_daytime.wav`<br>`ambient_lightrain.wav` |  | 白天的背景音效 |
@@ -389,7 +381,7 @@ hide: [navigation]
     | `global_effect` | `ambience_alert_day_sound`<br>`ambient_alert_daytime.wav`<br>`ambient_lightrain_alert.wav` |  | 全局效果 |
     | `name` | `Route 666` | 可任意填寫 | 地圖名 |
     | `night_color` | `#136395`<br>`#5f5fc0ff`<br>`stroke` | 任意 16 進制顏色 | 晚上的顏色 |
-    | `randomize_faction_index` | `0`<br>`1` |  | 沒試，不知道這是啥 |
+    | `randomize_faction_index` | `0`<br>`1` |  | 隨機分配陣營的控制區<br>會對基地（也就是base，地編上的黃色區域）屬性中的`faction_index` 分配產生影響，導致玩家歸屬陣營的默認隊伍編號不固定是0。<br>舉個例子，當這個代碼未生效時，隊伍編號0控制着甲乙區域、編號1控制着丙丁區域，這時候玩家必被歸屬於0隊，開局就接管甲乙區域；當這個代碼生效時，開局玩家既有可能是編號0也有可能是編號1，開局可能控制甲乙區域也可能控制丙丁區域。 |
     | `show_base_names_in_map_view` | `0` |  | 不知道這是啥，沒試 |
     | `starting_day_phase` | `0.1`<br>`6` |  | 戰役開始的時間 |
     | `visible_in_menu` | `0`<br>`1` |  | 是否在列表可見 |

@@ -1,8 +1,8 @@
 ---
 title: "Building E"
 description: "Placeable houses."
-source_sha256: 27d4d6eba9d29bd85b15e5f7887a72bda506a1e5d0de3ee221b9e5b08126de33
-translated: 2026-12-27
+source_sha256: ca98057fb93ca21fabdf49c9ec7c296d2fb8b6c141092e80e6268d1534a97d32
+translated: 2026-12-30
 nav_label: "Building E"
 icon: lucide/box
 # ⚠️ 由 tools/docsgen.py 从 content/tables/building.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -10,7 +10,7 @@ icon: lucide/box
 
 # Building E { #building }
 
-## 3D preview
+## 3D preview { #3d-preview }
 
 Below is a building assembled from the definitions in the editor template `vao0822.svg`: each floor has its **own texture on each of the four sides** (front / right / back / left), floors are separated by a slab, and the roof has its own set of rules. Drag to rotate, scroll to zoom.
 

@@ -13,7 +13,7 @@ nav: ["prepare", "editor", "tables", "download", "about"]
 
 <p class="ts-first__note">强烈推荐第一次入手地编的地图师查看一下，会让制图过程更舒适~</p>
 
--   [配置地编](prepare/index.md#setup)
+-   [安装地编并熟悉环境](prepare/index.md#setup)
 -   [联接文件夹](prepare/index.md#sync)
 -   [开启 RWR 自由视角](prepare/index.md#camera-mod)
 

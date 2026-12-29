@@ -15,7 +15,7 @@ hide: [navigation]
 
 <p class="ts-first__note">強烈推薦第一次入手地編的地圖師查看一下，會讓製圖過程更舒適~</p>
 
--   [配置地編](prepare/index.md#setup)
+-   [安裝地編並熟悉環境](prepare/index.md#setup)
 -   [聯接文件夾](prepare/index.md#sync)
 -   [開啟 RWR 自由視角](prepare/index.md#camera-mod)
 

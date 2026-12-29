@@ -9,10 +9,12 @@ hide: [navigation]
 
 # 功能介绍 { #overview }
 
-![](../assets/img/014.png)
+
+
+![](../assets/img/583.png)
 
 /// caption
-地编主界面。
+0114版本地编主界面
 ///
 
 
@@ -59,7 +61,7 @@ hide: [navigation]
 
     - 按 ++r++ 键启用旋转模式，此时移动鼠标可将选择的对象旋转至某个角度。
 
-    !!! warning 
+    !!! quote "注"
         无法同时选择多个平台。
 
         俯视角模式（正交）下会导致部分平台无法正常显示与选择，此时需要切换到飞行模式（透视）来进行选择。
@@ -118,7 +120,7 @@ hide: [navigation]
     使用快捷键 ++shift+6++ 以快速切换到 BuildingE 中的 HeightUp 工具。
 
     * * *
-    在搜索栏中可搜索对应名称来快速选择对象，每种建筑的模型见[模型清单 · Building E](../tables/building.md)。
+    在搜索栏中可搜索对应名称来快速选择建筑物样式，每种建筑的样式可参考[建筑物预览区](../tables/building.md#3d-preview)。
 
     ![](../assets/img/019.png)
 
@@ -127,18 +129,7 @@ hide: [navigation]
 
     ![](../assets/img/020.png)
 
-    !!! quote "建议先调整完 Height 后再在上方叠加新的对象，上方的对象高度不会随下方 Building 高度的变化而变化。"
-
-    * * *
-    在用 Select 选中后，可以在这个界面查看 id、当前层、屋顶是否为尖顶、建筑物的种类。
-
-    Offset 的作用是设置自定义偏移度（第一项为 X 轴向右增长、第二项为 Z 轴向顶部增长、第三项为 Y 轴向下增长）。
-
-    ![](../assets/img/021.png)
-
-    !!! warning 
-        目前 X 轴无法修改。
-        如果你想在一个 Building 上面放 Wall、Building、Platform 之类的东西，那么应该在构思完之后从下往上绘制，绘制的时候需要保证起点在上一个元素之内，这样所有的对象就都会按照 layer1、layer2… 去逐个叠加，并自动衔接上一个的高度，攀爬等判定也会正常生效。
+    !!! warning "目前 X 轴无法修改。 如果你想在一个 Building 上面放 Wall、Building、Platform 之类的东西，那么应该在构思完之后从下往上绘制，绘制的时候需要保证起点在上一个元素之内，这样所有的对象就都会按照 layer1、layer2… 去逐个叠加，并自动衔接上一个的高度，攀爬等判定也会正常生效。"
 
 * * *
 ### PlatformE 说明 { #platforme }
@@ -150,7 +141,7 @@ hide: [navigation]
 
     使用快捷键 ++shift+0++ 以快速切换到 PlatformE 中的 PlatformBasewallChanger 工具。
     * * *
-    搜索栏与 Wall 类似，不再赘述，每种平台的模型见[模型清单 · Wall E & Platform E](../tables/wall.md)。
+    搜索栏与 Wall 类似，不再赘述，每种平台的模型见[墙&平台预览区](../tables/wall.md#wall)。
     
     ![](../assets/img/022.png)
     * * *
@@ -169,40 +160,41 @@ hide: [navigation]
     * * *
     在用 Select 选中后，可以在这个界面查看 type、id、当前层、顶部材质、平台侧面墙的种类、平台上方附加墙的种类、墙的高度。
     平台上方附加墙的种类可以使用 WallE 工具进行更改。
-    SetMaterial 中添加的值可以是 wood、grass、pavement、terrian。
 
     ![](../assets/img/025.png)
-    !!! warning "材质预览这一块还没写完"
-    * * *
-    ??? quote "如何画平台？"
 
-        以过渡的山崖平台为例：
+    SetMaterial 中添加的值可以是 `wood`{: .ts-copybox-inline }、`wood2`{: .ts-copybox-inline }、`grass`{: .ts-copybox-inline }、`pavement`{: .ts-copybox-inline }、`terrian`{: .ts-copybox-inline }，但是在某些情况下这些值可能并不会起效果。<br>相关配置位于 `RunningWithRifles\media\packages\vanilla\materials`{: .ts-copybox-inline } 中的 `platform.material`{: .ts-copybox-inline }     文件中，以material Wood2Platform为例，值就是Wood2。
 
-        我们这次的目的是要从左侧的高处用缓坡到达谷底的水中，可以看到在**箭头方向**的左侧是一个不那么平  缓的坡，右侧则为陡崖，那我们就应该以左侧的坡的高度为基准制作一个过度的山崖。
+    ??? quote "各个值的填写效果"
+        ![](../assets/img/584.png)
+        {: style="text-align: center;" }
+        /// caption
+        wood的效果
+        ///
 
-        ![](../assets/img/037.png)
+        ![](../assets/img/585.png)
+        {: style="text-align: center;" }
+        /// caption
+        wood2的效果（测试时无法正常渲染）
+        ///
 
-        因为**绘制平台时需保证终点边在起点边行进方向右边**，同时起点边为判定高度的边，所以我们应该先在  箭头的左侧缓坡处，沿着图一的箭头方向绘制。
-        ![](../assets/img/038.png)
+        ![](../assets/img/586.png)
+        {: style="text-align: center;" }
+        /// caption
+        grass的效果
+        ///
 
-        （画了八个点，如果想让变化更均匀可以多点几个）之后按空格，在箭头右侧放置另外对应的八个点，再按  一次空格完成绘制。
- 
-        ![](../assets/img/039.png)
+        ![](../assets/img/587.png)
+        {: style="text-align: center;" }
+        /// caption
+        pavement的效果
+        ///
 
-        ![](../assets/img/040.png)
-
-        之后对平台进行细致调整，使其合理。
-
-        （蓝色点为基准点，也就是第一次画线生成的点，蓝点到粉点之间的连线就是地形的过渡）
-
-        （如果你的平台是紫黑相间的错误渲染颜色，那么恭喜你你放反了，请再次注意绘制平台时需保证终点边在  起点边行进方向右边）
-
-        ![](../assets/img/041.png)
-
-        进游戏看看~
-
-        <span class="redact" tabindex="0">果不其然做的一坨，可见多加几个锚点和完善地形的重要性，希望各位引以为戒:(</span>
-        ![](../assets/img/042.png)
+        ![](../assets/img/588.png)
+        {: style="text-align: center;" }
+        /// caption
+        terrian（或不填写）的效果
+        ///
 
 
 * * *
@@ -311,7 +303,7 @@ hide: [navigation]
 * * *
 ### Assaum 说明 { #assaum }
 ??? note "用来在列表中选择各种组件，例如已经制作好碰撞箱和判定区的军械库等，选择后左键即可放置。（展开以查看详细介绍）"
-    可以在[文件下载 · 组件下载](../download/index.md#prefabs)处预览并下载相关组件。
+    可以在[组件下载区](../download/index.md#prefabs)预览并下载相关组件。
     * * *
     搜索栏与 Wall 类似，不再赘述。
     * * *
@@ -378,7 +370,7 @@ hide: [navigation]
 !!! note "暂无已校验内容。"
 
 ??? example "**待校验内容。**（展开以查看）"
-    | 字段 | 示例 | 备注 | 说明 |
+    | 字段 | 示例（0是关、1是开） | 备注 | 说明 |
     | --- | --- | --- | --- |
     | `ambience_alert_day_sound` | `ambient_alert_daytime.wav`<br>`ambient_lightrain_alert.wav` |  | 没试，不知道这是啥 |
     | `ambience_day_sound` | `ambient_daytime.wav`<br>`ambient_lightrain.wav` |  | 白天的背景音效 |
@@ -389,7 +381,7 @@ hide: [navigation]
     | `global_effect` | `ambience_alert_day_sound`<br>`ambient_alert_daytime.wav`<br>`ambient_lightrain_alert.wav` |  | 全局效果 |
     | `name` | `Route 666` | 可任意填写 | 地图名 |
     | `night_color` | `#136395`<br>`#5f5fc0ff`<br>`stroke` | 任意 16 进制颜色 | 晚上的颜色 |
-    | `randomize_faction_index` | `0`<br>`1` |  | 没试，不知道这是啥 |
+    | `randomize_faction_index` | `0`<br>`1` |  | 随机分配阵营的控制区<br>会对基地（也就是base，地编上的黄色区域）属性中的`faction_index` 分配产生影响，导致玩家归属阵营的默认队伍编号不固定是0。<br>举个例子，当这个代码未生效时，队伍编号0控制着甲乙区域、编号1控制着丙丁区域，这时候玩家必被归属于0队，开局就接管甲乙区域；当这个代码生效时，开局玩家既有可能是编号0也有可能是编号1，开局可能控制甲乙区域也可能控制丙丁区域。 |
     | `show_base_names_in_map_view` | `0` |  | 不知道这是啥，没试 |
     | `starting_day_phase` | `0.1`<br>`6` |  | 战役开始的时间 |
     | `visible_in_menu` | `0`<br>`1` |  | 是否在列表可见 |

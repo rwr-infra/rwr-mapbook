@@ -61,6 +61,11 @@ _INLINE_RE = re.compile(
     r"|(?P<autolink><(?:https?://|mailto:)[^>]*>)"
     r"|(?P<tag><[^>]*>)"
     r"|(?P<link>!?\[(?P<label>[^\]]*)\]\([^)]*\))"
+    # 行内一键复制框：`TEXT`{: .ts-copybox-inline }（pymdownx.inlinehilite + attr_list）
+    r"|(?P<copybox>(?P<ticks>`+)(?P<copybody>[^`]*)(?P=ticks)\{:\s*\.ts-copybox-inline\s*\})"
+    # 差分边界可能把 attr_list 标记切在半截（如 `wood2`{: .ts-copybox-inline ），
+    # 孤立的标记不产生可见字，剥掉后再和 plain_view 对齐
+    r"|(?P<attr>\{:\s*\.ts-copybox-inline\s*\}?)"
     r"|(?P<code>`(?P<codebody>[^`]*)`)"
     r"|(?P<kbd>\+\+(?:(?!\+\+).)+\+\+)"
     r"|(?P<esc>\\[\\`*_{}\[\]()#+\-.!|>~])"
@@ -353,7 +358,7 @@ def plain_view(text: str) -> tuple[str, list[int]]:
         for tok in _INLINE_RE.finditer(body):
             kind = tok.lastgroup
             a, b = start + begin + tok.start(), start + begin + tok.end()
-            if kind in ("comment", "tag", "autolink"):
+            if kind in ("comment", "tag", "autolink", "attr"):
                 continue
             if kind == "br":
                 # <br> 在浏览器里是可见换行，前端 blockText 会把它读成 \n
@@ -380,9 +385,10 @@ def plain_view(text: str) -> tuple[str, list[int]]:
                     idx.append(at)
                     at += 1
                 continue
-            if kind == "code":
-                body_code = tok.group("codebody") or ""
-                at = a + 1
+            if kind in ("code", "copybox"):
+                body_code = tok.group("copybody") if kind == "copybox" else tok.group("codebody")
+                body_code = body_code or ""
+                at = a + (len(tok.group("ticks")) if kind == "copybox" else 1)
                 for ch in body_code:
                     out.append(ch)
                     idx.append(at)
@@ -458,8 +464,8 @@ def inline_plain(s: str) -> str:
             else:
                 out.append(tok.group("label") or "")
             continue
-        if kind == "code":
-            out.append(tok.group("codebody") or "")
+        if kind in ("code", "copybox"):
+            out.append((tok.group("copybody") if kind == "copybox" else tok.group("codebody")) or "")
             continue
         if kind == "kbd":
             out.append(tok.group(0)[2:-2])
@@ -505,7 +511,10 @@ def inline_plain_segments(parts: list[str]) -> tuple[str, int, int]:
             out.append(ch)
             out_seg.append(clean_seg[src] if 0 <= src < len(clean_seg) else fallback)
 
-        if kind in ("comment", "tag", "autolink", "bold", "em", "pipe"):
+        if kind in ("comment", "tag", "autolink", "bold", "em", "attr"):
+            continue
+        if kind == "pipe":
+            emit(CELL_SEP, -1, seg)
             continue
         if kind == "br":
             emit(BR_SEP, -1, seg)
@@ -515,10 +524,12 @@ def inline_plain_segments(parts: list[str]) -> tuple[str, int, int]:
             for k, ch in enumerate(token):
                 emit(ch, _img_indices(a, tok.end(), len(token))[k], seg)
             continue
-        if kind in ("link", "code"):
-            inner = (tok.group("label") if kind == "link" else tok.group("codebody")) or ""
+        if kind in ("link", "code", "copybox"):
+            inner = (tok.group("label") if kind == "link"
+                     else (tok.group("copybody") if kind == "copybox" else tok.group("codebody"))) or ""
+            lead = len(tok.group("ticks")) if kind == "copybox" else 1
             for k, ch in enumerate(inner):
-                emit(ch, a + 1 + k, seg)
+                emit(ch, a + lead + k, seg)
             continue
         if kind == "kbd":
             for k, ch in enumerate(tok.group(0)[2:-2]):
@@ -806,10 +817,15 @@ def _apply_cell(text: str, edit: dict) -> tuple[str, str]:
     return text[:left + 1] + replacement + text[right:], ""
 
 
+# 行内结构只在同一行内配对：早先开了 re.S，源文件里两个相隔几百行的
+# `++...++`（快捷键）会被吞成一个 8000+ 字符的"行内结构"，一旦新文本
+# 带反引号触发 _expand_inline_bounds，就会把中间整段正文删掉。
 _INLINE_STRUCT_RE = re.compile(
-    r"<!--.*?-->|!?\[[^\]]*\]\([^)]*\)|<[^>]*>"
-    r"|`[^`]*`|\+\+[^+]*\+\+|\*\*[^*]*\*\*|~~[^~]*~~",
-    re.S,
+    r"<!--[^\n]*?-->|!?\[[^\]\n]*\]\([^)\n]*\)|<[^>\n]*>"
+    # 完整行内复制框（含 attr_list）：必须排在裸反引号分支之前，
+    # 否则替换已有复制框时只覆盖 `TEXT`，把 `{: .ts-copybox-inline }` 留在外面
+    r"|(`+)[^`\n]*\1\{:\s*\.ts-copybox-inline\s*\}"
+    r"|`[^`\n]*`|\+\+[^+\n]*\+\+|\*\*[^*\n]*\*\*|~~[^~\n]*~~",
 )
 _GAP_SAFE_RE = re.compile(r"<br\s*/?>|</?(?:strong|em|del|code|b|i|s)\b[^>]*>")
 
@@ -825,7 +841,12 @@ def _expand_inline_bounds(text: str, start: int, end: int) -> tuple[int, int]:
     用户拖选跨过 `[label](url)` 或 `<a …>` 的边界时，可见字下标只落在文字上，
     直接替换会把半截 URL 留在源文件里；把两端对齐到完整结构后整段替换才安全。
     """
-    spans = [(m.start(), m.end()) for m in _INLINE_STRUCT_RE.finditer(text)]
+    spans = [
+        (m.start(), m.end()) for m in _INLINE_STRUCT_RE.finditer(text)
+        # 护栏：任何行内结构都不该横跨多行、更不该长达数千字符；
+        # 即便以后正则放宽，也不能让一次替换吞掉整段正文。
+        if "\n" not in text[m.start():m.end()] and m.end() - m.start() <= 800
+    ]
     changed = True
     while changed:
         changed = False
@@ -913,11 +934,27 @@ def _apply_one(text: str, edit: dict) -> tuple[str, str]:
         else:
             return text, "这段修改落在了不可编辑的位置"
 
-    line_start = text.rfind("\n", 0, raw_start) + 1
-    line_end = text.find("\n", raw_end)
-    line_end = len(text) if line_end < 0 else line_end
     replacement = render_replacement(new_raw)
-    return text[:raw_start] + replacement + text[raw_end:], ""
+    result = text[:raw_start] + replacement + text[raw_end:]
+    # 纯删除后清掉紧邻的「只剩 <br>」占位行：提示框正文删光时，
+    # <br> 在 plain_view 里是独立哨兵，常规差分只删可见字，容易留一个空行
+    if not replacement.strip():
+        lines = result.splitlines(keepends=True)
+        li = 0
+        acc = 0
+        for i, ln in enumerate(lines):
+            if acc + len(ln) > raw_start:
+                li = i
+                break
+            acc += len(ln)
+        else:
+            li = len(lines) - 1
+        for k in range(max(0, li - 1), min(len(lines), li + 3)):
+            body = lines[k].rstrip("\r\n").strip()
+            if re.fullmatch(r"(?:<br\s*/?>\s*)+", body):
+                lines[k] = ""
+        result = "".join(lines)
+    return result, ""
 
 
 ADMONITION_TYPES = {
@@ -1284,7 +1321,8 @@ def _para_lines_end(lines: list[str], r: int) -> int:
     end = r + 1
     while end < len(lines):
         ln = lines[end].rstrip("\r\n")
-        if not ln.strip() or re.match(r"^[ \t]*\{:", ln):
+        if (not ln.strip() or re.match(r"^[ \t]*\{:", ln)
+                or _FIG_CAPTION_RE.match(ln) or ln.strip() == "///"):
             break
         if re.match(r"^[ \t]*", ln).group(0) != indent:
             break
@@ -1387,6 +1425,152 @@ def _apply_figure_align(lines: list[str], r: int, align: str) -> bool:
                 if a_end == attrs_line + 1:
                     lines.pop(attrs_line)
     return True
+
+
+def _apply_caption(text: str, edit: dict) -> tuple[str, str]:
+    """往原本可见文字为空的图注（`<hr>` 占位或空 `/// caption`）里写小字。
+
+    前端把 `<hr>` 序列化成空串，文本差分没有定位串，因此带图片文件名来定位
+    紧跟其后的 `/// caption` 块，把占位内容（如 `****`）替换成新图注。
+    """
+    name = (edit.get("anchor", "") or "").strip()
+    body = render_replacement(edit.get("body", "") or "")
+    if not name:
+        return text, "找不到这张图，没法写入图下小字"
+    lines = text.splitlines(keepends=True)
+    img_line = -1
+    for i, ln in enumerate(lines):
+        if name in ln and ("![" in ln or "assets/img/" in ln):
+            img_line = i
+            break
+    if img_line < 0:
+        return text, "源文件里找不到这张图"
+
+    cap = -1
+    cap_indent = ""
+    for k in range(img_line + 1, min(len(lines), img_line + 14)):
+        s = lines[k].rstrip("\r\n")
+        m = _FIG_CAPTION_RE.match(s)
+        if m:
+            cap, cap_indent = k, m.group(1)
+            break
+        if s.strip() and not s.strip().startswith("///"):
+            break
+    if cap < 0:
+        return text, "这张图还没有图下小字块"
+
+    end = cap + 1
+    while end < len(lines) and lines[end].rstrip("\r\n").strip() != "///":
+        end += 1
+    if end >= len(lines):
+        return text, "图下小字块没有结束标记"
+
+    eol = "\r\n" if lines[cap].endswith("\r\n") else "\n"
+    attrs_indent = cap_indent + "    "
+    keep = [
+        ln for ln in lines[cap + 1:end]
+        if ln.rstrip("\r\n").startswith(attrs_indent)
+        and (re.match(r"^attrs\s*:\s*$", ln.strip())
+             or re.match(r"^style\s*:", ln.strip()))
+    ]
+    # 图注正文与 `/// caption` 同级缩进；只有 YAML attrs 才需要多缩进一层，
+    # 正文多缩进 4 空格会让 zensical 认不出 caption 块，整段退化成普通 <p>
+    content_indent = cap_indent
+    written = "".join(
+        (content_indent + bl if bl.strip() else "") + eol
+        for bl in body.split("\n")
+    )
+    lines[cap + 1:end] = keep + [written]
+    return "".join(lines), ""
+
+
+def _apply_caption_add(text: str, edit: dict) -> tuple[str, str]:
+    """给原本没有 `/// caption` 块的图片新增一个图下小字块。
+
+    与 `_apply_caption` 共用图片名定位；若右侧已有 caption 块则直接改写，
+    否则插在图片行（及其紧随的 `{: ... }` 属性行）之后，缩进与图片行一致。
+    """
+    name = (edit.get("anchor", "") or "").strip()
+    body = render_replacement(edit.get("body", "") or "").strip()
+    if not name:
+        return text, "找不到这张图，没法插入图下小字"
+    lines = text.splitlines(keepends=True)
+    img_line = -1
+    for i, ln in enumerate(lines):
+        if name in ln and ("![" in ln or "assets/img/" in ln):
+            img_line = i
+            break
+    if img_line < 0:
+        return text, "源文件里找不到这张图"
+    for k in range(img_line + 1, min(len(lines), img_line + 14)):
+        if _FIG_CAPTION_RE.match(lines[k].rstrip("\r\n")):
+            return _apply_caption(text, edit)
+    if not body:
+        return text, ""
+    cap_indent = re.match(r"^[ \t]*", lines[img_line]).group(0)
+    insert_at = img_line + 1
+    # 图片块的属性行（如 `{: style="text-align: center;" }`）属于图片本身，
+    # caption 必须排在它后面，否则 attr_list 会错挂到 caption 上。
+    while insert_at < len(lines):
+        s = lines[insert_at].rstrip("\r\n")
+        if _ATTR_LINE_RE.match(s) and s.startswith(cap_indent):
+            insert_at += 1
+            continue
+        break
+    eol = "\r\n" if lines[img_line].endswith("\r\n") else "\n"
+    cap = (cap_indent + "/// caption" + eol
+           + "".join((cap_indent + bl if bl.strip() else "") + eol for bl in body.split("\n"))
+           + cap_indent + "///" + eol)
+    lines.insert(insert_at, cap)
+    return "".join(lines), ""
+
+
+_STANDALONE_BR_RE = re.compile(r"^[ \t]*(?:<br\s*/?>\s*)+$")
+
+
+def _apply_delete_empty_p(text: str, edit: dict) -> tuple[str, str]:
+    """删掉编辑态里一个空白横行对应的源码行。
+
+    页面上的 `<p><br></p>` 空行来自源码里独立成行的 `<br>`（plain_view 里是
+    BR_SEP 哨兵，没有源下标，普通文本差分定位不到）。按前后相邻块的原文
+    （prev / next）给每个候选 `<br>` 行打分，命中后整行删除。
+    """
+    lines = text.splitlines(keepends=True)
+    cands = []
+    pos = 0
+    for i, ln in enumerate(lines):
+        if _STANDALONE_BR_RE.match(ln.rstrip("\r\n")):
+            cands.append((i, len(plain_view(text[:pos])[0])))
+        pos += len(ln)
+    if not cands:
+        return text, "源文件里没有可删除的空行"
+    prev = normalize(edit.get("prev", ""))
+    nxt = normalize(edit.get("next", ""))
+    plain = plain_view(text)[0]
+    best = None
+    for li, off in cands:
+        score = 0
+        if prev:
+            k = plain.rfind(prev, 0, off + 1)
+            if k >= 0 and off - k <= 600:
+                score += 100 - min(99, (off - k) // 10)
+        if nxt:
+            q = plain.find(nxt, off + 2)
+            if q >= 0 and q - off <= 600:
+                score += 100 - min(99, (q - off) // 10)
+        if best is None or score > best[0]:
+            best = (score, li)
+    if best is None or best[0] <= 0:
+        if len(cands) == 1:
+            best = (1, cands[0][0])
+        else:
+            return text, "没找到这一空行，请刷新页面后重试"
+    li = best[1]
+    lines.pop(li)
+    # 删掉整行后若相邻两行都是空行，合并成一个，避免留下多余空档
+    if 0 < li < len(lines) and not lines[li - 1].strip() and not lines[li].strip():
+        lines.pop(li)
+    return "".join(lines), ""
 
 
 def _apply_align(text: str, edit: dict) -> tuple[str, str]:
@@ -1515,6 +1699,76 @@ def _locate_plain_line(text: str, edit: dict) -> tuple[list[str], int, int, str]
     if len(hits) > 1:
         return [], 0, -1, f"源文件里有 {len(hits)} 处相同正文，无法确定位置"
     return full_raw, fm, hits[0], ""
+
+
+def _apply_selection_copybox(text: str, edit: dict) -> tuple[str, str]:
+    """把正文里扩选的一段文字**就地**换成行内一键复制框。
+
+    语法 `` `TEXT`{: .ts-copybox-inline } ``（pymdownx.inlinehilite + attr_list），
+    渲染成「文字 + 复制图标」的紧凑小块；前后文字留在同一段同一行，不拆段、
+    不强制换行。before / old / after 是前端对原段落做的差分（old 即被选中文字，
+    空串表示未扩选、在光标处插入占位框）。
+    """
+    before = (edit.get("before", "") or "").replace("\r\n", "\n")
+    old_raw = (edit.get("old", "") or "").replace("\r\n", "\n")
+    after = (edit.get("after", "") or "").replace("\r\n", "\n")
+    body = (edit.get("body", "") or "").replace("\r\n", "\n").strip("\n")
+    if not body.strip():
+        return text, "复制框内容不能为空"
+    if "\n" in body:
+        return text, "行内复制框只支持单行文字"
+    needle, rel_start, rel_end = inline_plain_segments([before, old_raw, after])
+    old = needle[rel_start:rel_end]
+    context = normalize(edit.get("context", ""))
+    plain, idx = plain_view(text)
+    at, err = _locate(
+        plain, needle, context,
+        before_len=rel_start,
+        prev=edit.get("prev", ""), nxt=edit.get("next", ""),
+        dup_index=edit.get("dupIndex"), hit_index=edit.get("_hit_index"),
+    )
+    if err:
+        return text, err
+    old_start, old_end = at + rel_start, at + rel_end
+    span = idx[old_start:old_end]
+    positions = [i for i in span if i >= 0]
+
+    if not old.strip():
+        # 未扩选：在光标处（before 之后、after 之前）就地插入占位框
+        pos = at + rel_start
+        if pos > 0 and pos - 1 < len(idx) and idx[pos - 1] >= 0:
+            raw_start = raw_end = idx[pos - 1] + 1
+        elif pos < len(idx) and idx[pos] >= 0:
+            raw_start = raw_end = idx[pos]
+        elif positions:
+            raw_start = raw_end = positions[0]
+        else:
+            near = [i for i in idx[at:at + max(1, len(needle))] if i >= 0]
+            if not near:
+                return text, "这段选中文字无法定位，请重试"
+            raw_start = raw_end = near[-1] + 1
+    else:
+        if not positions:
+            return text, "这段选中文字无法定位，请重试"
+        raw_start, raw_end = positions[0], positions[-1] + 1
+        # 无条件扩到完整行内结构：选区落在已有复制框 / 行内代码 / 链接的文字上时，
+        # 可见字下标只覆盖内部文字，直接替换会把外层的 `…`{: .ts-copybox-inline }
+        # 留在原地，叠出双重围栏。_expand_inline_bounds 对普通正文是空操作。
+        raw_start, raw_end = _expand_inline_bounds(text, raw_start, raw_end)
+        gap = _gap_residual(text[raw_start:raw_end])
+        if "<" in gap or ">" in gap or "](" in gap or "://" in gap:
+            return text, "这段选中文字跨了链接或标签，请缩小选区"
+
+    # 正文自带反引号时加长围栏；首尾空格或反引号时补空格（CommonMark 行内代码规则）
+    ticks = max((len(m.group(0)) for m in re.finditer(r"`+", body)), default=0)
+    tick = "`" * (ticks + 1)
+    pad = " " if (body.startswith("`") or body.endswith("`")
+                  or body.startswith(" ") or body.endswith(" ")) else ""
+    replacement = f"{tick}{pad}{body}{pad}{tick}{{: .ts-copybox-inline }}"
+    result = text[:raw_start] + replacement + text[raw_end:]
+    if result and not result.endswith("\n"):
+        result += "\n"
+    return result, ""
 
 
 def _insert_block(text: str, edit: dict) -> tuple[str, str]:
@@ -1758,7 +2012,8 @@ def apply_edits(source_rel: str, edits: list[dict], delete_img: dict | None = No
     current = original
     results: list[dict] = [{"ok": True, "error": ""}] * len(edits)
     structural = ("insert", "admonition", "admonition-update", "admonition-delete", "adm-body",
-                  "list", "list-convert", "list-line", "align")
+                  "list", "list-convert", "list-line", "align", "caption", "caption-add",
+                  "selection-copybox", "delete-empty-p")
     text_indices: list[int] = []
 
     # ① 结构性编辑先按原顺序应用
@@ -1767,7 +2022,11 @@ def apply_edits(source_rel: str, edits: list[dict], delete_img: dict | None = No
             continue
         kind = item.get("kind")
         if kind in structural:
-            if kind in ("admonition", "insert"):
+            if kind == "caption":
+                current, err = _apply_caption(current, item)
+            elif kind == "caption-add":
+                current, err = _apply_caption_add(current, item)
+            elif kind in ("admonition", "insert"):
                 current, err = _insert_block(current, item)
             elif kind == "admonition-update":
                 current, err = _update_admonition(current, item)
@@ -1781,6 +2040,10 @@ def apply_edits(source_rel: str, edits: list[dict], delete_img: dict | None = No
                 current, err = _apply_list_line(current, item)
             elif kind == "align":
                 current, err = _apply_align(current, item)
+            elif kind == "selection-copybox":
+                current, err = _apply_selection_copybox(current, item)
+            elif kind == "delete-empty-p":
+                current, err = _apply_delete_empty_p(current, item)
             else:
                 current, err = _insert_adm_body(current, item)
             results[idx] = {"ok": not err, "error": err}
@@ -1811,7 +2074,70 @@ def apply_edits(source_rel: str, edits: list[dict], delete_img: dict | None = No
 
     failed = [r["error"] for r in results if not r["error"] == ""]
     if failed:
-        # 整批放弃：不写半截改动
+        # 整批放弃：不写半截改动。把失败差分落到本地诊断文件，便于复现定位
+        # （只写在 tools/preview/，不进 content/，也不影响线上站点）。
+        try:
+            import datetime
+            import json as _json
+            plain_now, _ = plain_view(current)
+            plain_orig, _ = plain_view(original)
+            diag = {
+                "time": datetime.datetime.now().isoformat(timespec="seconds"),
+                "source": source_rel,
+                "error": "；".join(dict.fromkeys(failed)),
+                "originalLen": len(original),
+                "currentLen": len(current),
+                "priorDiff": (
+                    "\n".join(
+                        list(__import__("difflib").unified_diff(
+                            original.splitlines(), current.splitlines(),
+                            lineterm="", n=1,
+                        ))[:40]
+                    ) if current != original else ""
+                ),
+                "allEdits": [
+                    {
+                        "kind": (e.get("kind") if isinstance(e, dict) else None),
+                        "order": (e.get("order") if isinstance(e, dict) else None),
+                        "before": (e.get("before", "") or "")[:80] if isinstance(e, dict) else "",
+                        "old": (e.get("old", "") or "")[:80] if isinstance(e, dict) else "",
+                        "new": (e.get("new", "") or "")[:80] if isinstance(e, dict) else "",
+                        "after": (e.get("after", "") or "")[:80] if isinstance(e, dict) else "",
+                        "context": (e.get("context", "") or "")[:120] if isinstance(e, dict) else "",
+                        "anchor": (e.get("anchor", "") or "")[:80] if isinstance(e, dict) else "",
+                    }
+                    for e in edits
+                ],
+                "failed": [],
+            }
+            for i, r in enumerate(results):
+                if r["error"] == "":
+                    continue
+                item = edits[i] if isinstance(edits[i], dict) else {}
+                needle, rs, re_ = inline_plain_segments(
+                    [item.get("before", ""), item.get("old", ""), item.get("after", "")]
+                )
+                ctx_plain, _, _ = inline_plain_segments([item.get("context", "")])
+                diag["failed"].append({
+                    "kind": item.get("kind"),
+                    "error": r["error"],
+                    "before": (item.get("before", "") or "")[:200],
+                    "old": (item.get("old", "") or "")[:200],
+                    "after": (item.get("after", "") or "")[:200],
+                    "context": (item.get("context", "") or "")[:300],
+                    "needle": needle[:300],
+                    "needleInPlain": needle in plain_now,
+                    "needleInOriginal": bool(needle and needle in plain_orig),
+                    "needleHitsOriginal": plain_orig.count(needle) if needle else 0,
+                    "needleHitsNow": plain_now.count(needle) if needle else 0,
+                    "contextInPlain": bool(ctx_plain and ctx_plain in plain_now),
+                    "anchor": (item.get("anchor", "") or "")[:200],
+                })
+            Path(__file__).with_name("last_save_error.json").write_text(
+                _json.dumps(diag, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+        except Exception:
+            pass
         return {"ok": False, "error": "；".join(dict.fromkeys(failed)), "results": results}
 
     if current != original:

@@ -29,9 +29,9 @@ icon: "lucide/box"
 </div>
 
 
-## 特殊载具表 <span class="ts-count">6 项</span> { #special }
+## 特殊载具表（tag） <span class="ts-count">6 项</span> { #special }
 
-**下表中的载具通常使用key进行生成，材质以及模型会随阵营改变。**
+**下表中的载具通常使用 `tag` 进行生成，材质以及模型会随阵营改变。**
 
 | 预览 | 名称 | 备注 |
 | --- | --- | --- |
@@ -42,9 +42,9 @@ icon: "lucide/box"
 |  | 老兵包坦克<br>tank_alt |  |
 |  | 不给玩家生成的坦克<br>tank_denied_player | 一种特殊的生成机制，玩家占领这个据点后，里面的tank不会生成。 |
 
-## 普通载具表 <span class="ts-count">227 项</span> { #normal }
+## 普通载具表（key） <span class="ts-count">227 项</span> { #normal }
 
-**下表中的载具使用tag进行生成。**
+**下表中的载具使用 `key` 进行生成。**
 
 | 预览 | 名称 | 备注 |
 | --- | --- | --- |

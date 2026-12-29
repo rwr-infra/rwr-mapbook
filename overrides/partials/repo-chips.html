@@ -1,0 +1,33 @@
+{#-
+  两枚仿 GitHub 仓库头的入口（手册书 + 地编程序），页眉与侧栏抽屉共用。
+
+  桌面端放在页眉右上角（.md-header__repos），手机端放在左侧汉堡展开的
+  抽屉里（.md-nav__repos，原主题 partials/source.html 的位置），
+  避免手机端页眉被撑成两行。版本号与星标/复刻数由 javascripts/repo-facts.js
+  按各自仓库分别读取，两个 [data-repo-facts] 不挂 data-md-component="source"。
+-#}
+{% macro source_chip(url, name, role) %}
+<a class="md-source repo-chip" href="{{ url }}" title="{{ name }} {{ role }}" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">{{ name }}</span><span class="repo-chip__role">{{ role }}</span>
+  </div>
+</a>
+{% endmacro %}
+{% macro chips(container_class) %}
+{% set here = page.url | default("", true) %}
+{% import "partials/route.html" as route with context %}
+{% set L = route.suffix(route.lang(here) | trim) | trim %}
+<div class="{{ container_class }}">
+  {% if config.extra.footer_repo_url %}
+  {{ source_chip(config.extra.footer_repo_url, config.extra.footer_repo_name | d('rwr-mapbook', true), config.extra["footer_repo" ~ L] | d(config.extra.footer_repo, true)) }}
+  {% endif %}
+  {% if config.extra.footer_repo_url and config.repo_url %}<span class="repo-chip__sep" aria-hidden="true"></span>{% endif %}
+  {% if config.repo_url %}
+  {{ source_chip(config.repo_url, config.repo_name | d('rwrme', true), config.extra["editor_repo" ~ L] | d(config.extra.editor_repo, true)) }}
+  {% endif %}
+</div>
+{% endmacro %}

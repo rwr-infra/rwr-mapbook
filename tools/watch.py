@@ -53,12 +53,15 @@ WATCH_DIRS = (
                                  # 生效，用户那边却一直是旧版渲染）。
     ROOT / "docs" / "v3d",       # Vehicle Scatter 的 3D 脚本与模型/贴图，同上。
 )
-WATCH_FILES = (
-    ROOT / "zensical.toml",
-)
-#: `tools/*.py`：生成器改了也得跟上（但不盯 __pycache__）。
+#: 本地预览编辑器的注入脚本/样式：serve.py 每次读文件，但页面不重建就不 reload，
+#: 不盯的话改了工具栏/复制框交互，用户那边永远是旧脚本（踩过：图标点了没反应）。
 WATCH_GLOBS = (
     (ROOT / "tools", "*.py"),
+    (ROOT / "tools" / "preview", "*.js"),
+    (ROOT / "tools" / "preview", "*.css"),
+)
+WATCH_FILES = (
+    ROOT / "zensical.toml",
 )
 
 #: 生成链。顺序固定：先出页面，再出导航（导航要读生成后的树）。

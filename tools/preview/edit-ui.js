@@ -35,6 +35,7 @@
   var toggle, bar, tools, admPanel, admAnchorEl, paraPanel, paraAnchorEl, countEl, tip, tipTimer;
   var listPanel, listAnchorEl;
   var imgPanel, imgConfirm, imgAnchorEl, imgList = [], imgNext = "581.png", imgTab = "existing";
+  var activeImg = null; // 最近点过的图片，「+ 小字」按钮据此定位
   var linkPanel, linkSel = null, linkEditA = null, linkData = null, linkTab = "site", linkPageIdx = 0, linkPageInit = false, entering = false;
   var stagedFile = null; // 预览确认阶段暂存的图片文件，点「确认导入」才写盘
 
@@ -120,6 +121,17 @@
     if (tag === "STRONG" || tag === "B") return "**" + serializeChildren(el) + "**";
     if (tag === "EM" || tag === "I") return "*" + serializeChildren(el) + "*";
     if (tag === "DEL" || tag === "S" || tag === "STRIKE") return "~~" + serializeChildren(el) + "~~";
+    // 行内一键复制框：还原成 `TEXT`{: .ts-copybox-inline }，与后端 plain_view 对齐
+    if (tag === "CODE" && el.classList && el.classList.contains("ts-copybox-inline")) {
+      var cb = el.textContent || "";
+      var cbTicks = 1;
+      var mTick;
+      var cbRe = /`+/g;
+      while ((mTick = cbRe.exec(cb))) cbTicks = Math.max(cbTicks, mTick[0].length + 1);
+      var cbFence = new Array(cbTicks + 1).join("`");
+      var cbPad = /^\s|^\`|\s$|\`$/.test(cb) ? " " : "";
+      return cbFence + cbPad + cb + cbPad + cbFence + "{: .ts-copybox-inline }";
+    }
     if (tag === "CODE") return "`" + (el.textContent || "").replace(/`/g, "\\`") + "`";
     if (tag === "KBD") return "++" + serializeChildren(el) + "++";
     if (tag === "A") {
@@ -150,7 +162,16 @@
   function blockText(el) {
     if (isCode(el)) {
       // 代码块里空格与换行都是字面内容，不能压成一行；主题渲染会在末尾多给一个 \n
-      return (el.textContent || "").replace(/\u200B/g, "").replace(/\r\n?/g, "\n").replace(/\n$/, "");
+      // 新建的复制框用 <br> 分行时也要还原成 \n（textContent 会把 <br> 吞掉）
+      var parts = [];
+      (function walk(n) {
+        if (n.nodeType === 3) parts.push(n.nodeValue || "");
+        else if (n.nodeType === 1) {
+          if (n.tagName === "BR") { parts.push("\n"); return; }
+          for (var i = 0; i < n.childNodes.length; i++) walk(n.childNodes[i]);
+        }
+      })(el);
+      return parts.join("").replace(/\u200B/g, "").replace(/\r\n?/g, "\n").replace(/\n$/, "");
     }
     return cleanMd(serializeNode(el));
   }
@@ -270,7 +291,7 @@
       .catch(function () { return true; });
   }
 
-  function showSyncDialog() {
+  function showSyncDialog(reason) {
     var text = Array.prototype.slice.call(document.querySelectorAll(".rwr-edit-dirty"))
       .map(function (el) { return (el.textContent || "").trim(); })
       .filter(function (t) { return t; }).join("\n");
@@ -283,7 +304,8 @@
       'border:1px solid #3b4557;border-radius:.6rem;padding:1.2rem 1.4rem;' +
       'box-shadow:0 12px 40px rgba(0,0,0,.45);font:14px/1.65 system-ui,sans-serif">' +
       '<strong style="display:block;font-size:1rem;margin-bottom:.5rem">页面与源文件不同步</strong>' +
-      '<p style="margin:0 0 1rem;opacity:.85">这篇源文件在页面打开之后被改动过（或上一次保存没真正写盘），' +
+      '<p style="margin:0 0 1rem;opacity:.85">' +
+      (reason || "这篇源文件在页面打开之后被改动过（或上一次保存没真正写盘），") +
       '编辑栏记的「原文」已经过期，所以刚才没能保存。刷新页面即可恢复同步，' +
       '但当前未保存的改动会丢失；可以先复制你写的新文字再刷新。</p>' +
       '<div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap">' +
@@ -382,6 +404,15 @@
       }
       if (n.parentNode) n.remove();
     }
+    // 撤销「扩选转复制框」时，把原段落完整还原（优先用进入编辑态时的 HTML 保真）
+    if (entry.edit && entry.edit.kind === "selection-copybox" && entry.sourceBlock) {
+      var sb = entry.sourceBlock;
+      if (entry.sourceHTML != null) sb.innerHTML = entry.sourceHTML;
+      else setEditableText(sb, entry.sourceOriginal);
+      original.set(sb, entry.sourceOriginal);
+      touched.delete(sb);
+      sb.classList.remove("rwr-edit-dirty", "rwr-edit-error");
+    }
     updateBar();
     updateTools();
     return true;
@@ -425,7 +456,7 @@
 
   // 光标下标是否落在完整行内结构之外（链接 / 图片 / 行内代码 / 强调 / HTML）
   function outsideInlineSyntax(str, pos) {
-    var re = /(?:<!--[\s\S]*?-->|!?\[[^\]]*\]\([^)]*\)|<[^>]*>|`[^`]*`|\+\+[^+]*\+\+|\*\*[^*]*\*\*|~~[^~]*~~)/g;
+    var re = /(?:<!--[\s\S]*?-->|!?\[[^\]]*\]\([^)]*\)|<[^>]*>|`[^`]*`(?:\{:\s*\.ts-copybox-inline\s*\})?|\+\+[^+]*\+\+|\*\*[^*]*\*\*|~~[^~]*~~)/g;
     var m;
     while ((m = re.exec(str))) {
       if (pos > m.index && pos < m.index + m[0].length) return false;
@@ -533,8 +564,84 @@
     }
   }
 
+  function isEmptyBlankP(el) {
+    if (!el || el.tagName !== "P" || el.hasAttribute("data-rwr-synth")
+        || el.hasAttribute("data-rwr-new")) return false;
+    var t = blockText(el);
+    return !t || t === "\u0001";
+  }
+
+  // 锚点计算供 save() 与删除空白横行共用
+  function anchorsOf(ordered) {
+    var posOf = new Map();
+    for (var i = 0; i < ordered.length; i++) posOf.set(ordered[i], i);
+    return function (el) {
+      var pos = posOf.has(el) ? posOf.get(el) : -1;
+      var orig = original.get(el) || "";
+      var seen = 0;
+      for (var j = 0; j < pos; j++) {
+        if ((original.get(ordered[j]) || "") === orig) seen++;
+      }
+      return {
+        order: pos,
+        dupIndex: seen,
+        prev: pos > 0 ? (original.get(ordered[pos - 1]) || "").slice(0, 80) : "",
+        next: pos >= 0 && pos + 1 < ordered.length ? (original.get(ordered[pos + 1]) || "").slice(0, 80) : ""
+      };
+    };
+  }
+
+  function markEmptyP(el) {
+    if (!isEmptyBlankP(el)) return;
+    el.classList.add("rwr-edit-empty-p");
+    if (el.querySelector(":scope > .rwr-edit-empty-del")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "rwr-edit-empty-del";
+    btn.title = "删掉这一空白处（也可按 Backspace）";
+    btn.textContent = "✕";
+    btn.addEventListener("mousedown", function (e) { e.preventDefault(); e.stopPropagation(); });
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      deleteEmptyBlock(el);
+    });
+    el.appendChild(btn);
+  }
+
+  function restoreEmptyPDel(snap) {
+    if (snap.style === null) snap.el.removeAttribute("style");
+    else snap.el.setAttribute("style", snap.style);
+    markEmptyP(snap.el);
+  }
+
+  function deleteEmptyBlock(el) {
+    if (!active || !isEmptyBlankP(el)) return;
+    var ordered = candidates().filter(function (x) { return !x.hasAttribute("data-rwr-new"); });
+    var a = anchorsOf(ordered)(el);
+    var edit = {
+      kind: "delete-empty-p",
+      order: a.order,
+      dupIndex: a.dupIndex,
+      prev: a.prev,
+      next: a.next
+    };
+    var snap = { kind: "empty-p-del", el: el, html: el.innerHTML, style: el.getAttribute("style") };
+    el.style.display = "none";
+    pendingList.push({ edit: edit, snapshot: snap });
+    updateBar();
+    updateTools();
+    toast("已删掉这一空白处，按 Ctrl+S 保存");
+  }
+
   function onKey(event) {
     if (event.target && event.target !== event.currentTarget) return;
+    if ((event.key === "Backspace" || event.key === "Delete")
+        && isEmptyBlankP(event.currentTarget)) {
+      event.preventDefault();
+      deleteEmptyBlock(event.currentTarget);
+      return;
+    }
     if (event.key === "Enter") {
       event.preventDefault();
       insertNewline(event.currentTarget);
@@ -672,6 +779,10 @@
     }
     paraBtn.disabled = !!paraReason;
     paraBtn.title = paraReason || "插入正文段落";
+
+    var cbBtn = tools.querySelector(".rwr-edit-tools__copybox");
+    cbBtn.disabled = !!paraReason;
+    cbBtn.title = paraReason || "文本复制框：扩选文字变成可复制框；未扩选则插入占位框";
 
     var admBtn = tools.querySelector(".rwr-edit-tools__adm");
     var admReason = reason;
@@ -931,8 +1042,10 @@
       '<button type="button" data-fmt="italic" data-title="斜体"><i>I</i></button>' +
       '<button type="button" data-fmt="strike" data-title="删除线"><s>S</s></button>' +
       '<button type="button" data-fmt="code" data-title="行内代码">&lt;/&gt;</button>' +
+      '<button type="button" class="rwr-edit-tools__copybox" title="文本复制框：扩选文字变成可复制框；未扩选则插入占位框" aria-label="文本复制框"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2"/><path d="M7.5 8.5h5M7.5 11.5h5"/><path d="M9 20h9a2 2 0 0 0 2-2V9"/></svg></button>' +
       '<button type="button" data-fmt="kbd" data-title="按键名（++…++）">⌨</button>' +
       '<button type="button" data-fmt="link" data-title="插入链接（可选站内页面与小节）">链</button>' +
+      '<button type="button" data-fmt="unlink" data-title="去掉光标处/选中文字携带的链接，保留文字">去链</button>' +
       '<span class="rwr-edit-tools__sep"></span>' +
       '<button type="button" data-align="left" data-title="左对齐">左</button>' +
       '<button type="button" data-align="center" data-title="居中对齐">中</button>' +
@@ -943,7 +1056,8 @@
       '<button type="button" class="rwr-edit-tools__list" title="列表：给当前段加列表 / 插入新列表 / 改序号">列表</button>' +
       '<button type="button" class="rwr-edit-tools__para" title="插入正文段落">+ 正文</button>' +
       '<button type="button" class="rwr-edit-tools__adm" title="插入提示框">+ 提示框</button>' +
-      '<button type="button" class="rwr-edit-tools__img" title="插入图片">+ 图片</button>';
+      '<button type="button" class="rwr-edit-tools__img" title="插入图片">+ 图片</button>' +
+      '<button type="button" class="rwr-edit-tools__caption" title="在当前图片下方插入图下小字行">+ 小字</button>';
     tools.hidden = true;
     document.body.appendChild(tools);
     var btns = tools.querySelectorAll("button");
@@ -966,6 +1080,7 @@
       fmtBtns[j].addEventListener("click", toolClick(function () {
         var key = this.getAttribute("data-fmt");
         if (key === "link") openLinkPanel();
+        else if (key === "unlink") removeLink();
         else applyFormat(key);
       }));
     }
@@ -975,8 +1090,12 @@
     }
     tools.querySelector(".rwr-edit-tools__list").addEventListener("click", toolClick(openListPanel));
     tools.querySelector(".rwr-edit-tools__para").addEventListener("click", toolClick(openParagraph));
+    tools.querySelector(".rwr-edit-tools__copybox").addEventListener("click", toolClick(applyCopyBox));
     tools.querySelector(".rwr-edit-tools__adm").addEventListener("click", toolClick(openAdmonition));
     tools.querySelector(".rwr-edit-tools__img").addEventListener("click", toolClick(openImage));
+    tools.querySelector(".rwr-edit-tools__caption").addEventListener("click", toolClick(function () {
+      insertCaptionLine();
+    }));
 
     paraPanel = document.createElement("div");
     paraPanel.className = "rwr-edit-para";
@@ -986,7 +1105,7 @@
       '<div class="rwr-edit-para__title">插入正文段落</div>' +
       '<div class="rwr-edit-panel__grip" title="拖动调整大小"></div>' +
       '<label>内容 <textarea name="body" rows="3" placeholder="在这里写正文。"></textarea></label>' +
-      '<label>样式 <select name="style">' +
+      '<label class="rwr-edit-para__style">样式 <select name="style">' +
         '<option value="p">普通正文</option>' +
         '<option value="quote">引用 &gt;</option>' +
         '<option value="h2">二级标题 ##</option>' +
@@ -1004,6 +1123,7 @@
     document.body.appendChild(paraPanel);
     paraPanel.querySelector(".rwr-edit-para__cancel").addEventListener("click", function () {
       paraPanel.hidden = true;
+      setupParaPanel();
     });
     paraPanel.querySelector(".rwr-edit-para__insert").addEventListener("click", insertParagraph);
 
@@ -1325,6 +1445,43 @@
     if (btn) btn.classList.add("is-on");
   }
 
+  // 去掉光标所在 / 选区覆盖的链接，只保留文字；不用删掉重打再建新链接
+  function removeLink() {
+    var info = selectionInfo() || toolSel;
+    if (!info || isCode(info.el)) {
+      toast("请点进带链接的文字后再点「去链」", "error");
+      return;
+    }
+    var range = info.range;
+    var links = [];
+    var p = range.commonAncestorContainer.nodeType === 3
+      ? range.commonAncestorContainer.parentNode : range.commonAncestorContainer;
+    var a = p && p.closest ? p.closest("a[href]") : null;
+    if (a && info.el.contains(a)) links.push(a);
+    if (!range.collapsed && info.el.contains(range.commonAncestorContainer)) {
+      var all = info.el.querySelectorAll("a[href]");
+      for (var i = 0; i < all.length; i++) {
+        if (range.intersectsNode(all[i]) && links.indexOf(all[i]) < 0) links.push(all[i]);
+      }
+    }
+    if (!links.length) {
+      toast("这里没有链接，把光标点到链接文字上再试", "error");
+      return;
+    }
+    for (var j = 0; j < links.length; j++) {
+      var link = links[j], parent = link.parentNode;
+      if (!parent) continue;
+      while (link.firstChild) parent.insertBefore(link.firstChild, link);
+      parent.removeChild(link);
+    }
+    touched.add(info.el);
+    var dirty = blockText(info.el) !== original.get(info.el);
+    info.el.classList.toggle("rwr-edit-dirty", dirty);
+    info.el.classList.remove("rwr-edit-error");
+    updateBar();
+    toast("已去掉 " + links.length + " 处链接，文字保留（点保存后生效）", "ok");
+  }
+
   function openLinkPanel() {
     var info = selectionInfo() || toolSel;
     if (!info || isCode(info.el) || info.node.closest(INLINE_UI_SEL)) {
@@ -1376,7 +1533,14 @@
     applyFormat("link", href);
   }
 
-  function openParagraph() {
+  function setupParaPanel() {
+    paraPanel.querySelector(".rwr-edit-para__title").textContent = "插入正文段落";
+    paraPanel.querySelector('[name="body"]').placeholder = "在这里写正文。";
+    paraPanel.querySelector(".rwr-edit-para__style").hidden = false;
+    paraPanel.querySelector('[name="style"]').value = "p";
+  }
+
+  function openParaPanel() {
     var info = selectionInfo();
     if (!info || isCode(info.el) || !ADM_BLOCK_TAG.test(info.el.tagName)
         || info.node.closest(INLINE_UI_SEL)) {
@@ -1384,10 +1548,123 @@
       return;
     }
     paraAnchorEl = info.el;
+    setupParaPanel();
     paraPanel.querySelector('[name="body"]').value = "";
+    paraPanel.querySelector('[name="placement"]').value = "after";
     if (admPanel) admPanel.hidden = true;
     paraPanel.hidden = false;
     paraPanel.querySelector('[name="body"]').focus();
+  }
+
+  function openParagraph() { openParaPanel(); }
+
+  var COPYBOX_PLACEHOLDER = "在这里输入需要一键复制的文字";
+
+  // 把选区（含 <br> 换行）摊成纯文本，作为复制框里要被一键复制的内容
+  function copyBoxBody(range) {
+    function plain(node) {
+      if (node.nodeType === 3) return node.nodeValue.replace(/\u200B/g, "");
+      if (node.nodeType !== 1 && node.nodeType !== 11) return "";
+      if (node.tagName === "BR") return "\n";
+      var out = "";
+      for (var i = 0; i < node.childNodes.length; i++) out += plain(node.childNodes[i]);
+      return out;
+    }
+    return plain(range.cloneContents()).replace(/\r\n?/g, "\n").replace(/\n+$/, "");
+  }
+
+  // 与 </> / ⌨ 一样的直接操作：扩选文字 → 就地变成行内一键复制小块；
+  // 光标未扩选 → 就地插入带占位文字的行内复制小块，选中占位文字可立即改写。
+  // 两者都不拆段、不插入块级围栏，前后文字留在同一行，不产生强制换行。
+  function applyCopyBox() {
+    var info = selectionInfo() || toolSel;
+    if (!info || isCode(info.el) || info.node.closest(INLINE_UI_SEL)
+        || !ADM_BLOCK_TAG.test(info.el.tagName)) {
+      toast("该处不可用：请点进可编辑的正文段落", "error");
+      return;
+    }
+    // 已是复制框的块别再套一层：否则源文里会叠出 `` ``TEXT`{: .ts-copybox-inline }`{: ... } ``
+    var nodeEl = info.node.nodeType === 1 ? info.node : info.node.parentElement;
+    if (nodeEl && nodeEl.closest("code.ts-copybox-inline")) {
+      toast("这一块已经是复制框，直接改字即可", "info");
+      return;
+    }
+    var block = info.el;
+    // 这一段若还有未保存的打字/换行等改动，applyCopyBox 会把「原文快照」更新为
+    // 当前 DOM（1565 行），把尚未写盘的 <br>/空格 一起写进基线；之后的差分全都
+    // 拿这份脏基线去源文件里找，必然「找不到这段文字」。先要求保存再转换。
+    if (touched.has(block)) {
+      toast("这一段还有未保存的改动，请先按 Ctrl+S 保存后再转换成复制框", "error");
+      return;
+    }
+    // 正文段落可能在顶层，也可能在列表项、提示框/折叠块里（源文件里带缩进），
+    // 都要支持；只排除表格单元格、图注与新建未保存的块。
+    if (block.hasAttribute("data-rwr-new") || block.hasAttribute("data-rwr-synth")
+        || !block.parentElement || block.closest("figure, td, th")) {
+      toast("请在正文段落里扩选文字；表格、图注或新建未保存的块暂不支持直接转换", "error");
+      return;
+    }
+    var range = info.range;
+    var hadSel = !range.collapsed;
+    var body = hadSel ? copyBoxBody(range) : COPYBOX_PLACEHOLDER;
+    if (!body.trim()) {
+      toast("选中的是空白内容，无法转换成复制框", "error");
+      return;
+    }
+    if (body.indexOf("\n") >= 0) {
+      toast("行内复制框只支持单行文字，请重新选中", "error");
+      return;
+    }
+    var orig = sourceTextOf(block);
+    var a = anchorsFor(block);
+    var htmlBefore = originalHTML.has(block) ? originalHTML.get(block) : block.innerHTML;
+    if (hadSel) range.deleteContents();
+    var code = document.createElement("code");
+    code.className = "ts-copybox-inline ts-copybox-edit";
+    code.textContent = body;
+    range.insertNode(code);
+    // 清掉选区抽空后留下的空行内标签（如 <strong></strong>），别碰刚插入的复制框
+    var empties = block.querySelectorAll("strong,b,em,i,del,s,code,kbd,a");
+    for (var ei = 0; ei < empties.length; ei++) {
+      if (empties[ei] !== code && !empties[ei].textContent
+          && !empties[ei].querySelector("img")) empties[ei].remove();
+    }
+    var now = blockText(block);
+    var d = diff(orig, now);
+    if (!d.new.trim()) {
+      block.innerHTML = htmlBefore;
+      toast("这段选区无法转换，请重新选中文字", "error");
+      return;
+    }
+    pending.push({
+      edit: {
+        kind: "selection-copybox",
+        before: d.before, old: d.old, after: d.after, context: d.context,
+        body: body,
+        anchor: orig, order: a.order, dupIndex: a.dupIndex,
+        prev: a.prev, next: a.next
+      },
+      // 不套 .rwr-edit-pending 外壳：行内小块嵌在原段里，外壳会破坏行内布局；
+      // Ctrl+Z /「取消编辑」走 discardPending 还原整段原 HTML。
+      nodes: [code], bodyEl: code, style: "copybox-inline",
+      sourceBlock: block, sourceOriginal: orig, sourceHTML: htmlBefore
+    });
+    // 把当前 DOM 的序列化文本同步为原文快照，免得 save() 再为它生成
+    // 一条与 selection-copybox 冲突的文本差分；同段连续转换也能正确衔接。
+    original.set(block, now);
+    touched.delete(block);
+    block.classList.remove("rwr-edit-dirty", "rwr-edit-error");
+    var r = document.createRange();
+    r.selectNodeContents(code);
+    if (hadSel) r.collapse(false);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    updateBar();
+    updateTools();
+    toast(hadSel
+      ? "已把选中文字变成行内复制框，点「保存」后写入（不换行）"
+      : "已插入行内复制框占位，直接改字即可；点「保存」后写入", "ok");
   }
 
   function setEditableText(el, text) {
@@ -1403,6 +1680,7 @@
 
   function paraMarkdown(body, style) {
     var lines = String(body || "").replace(/\r\n?/g, "\n").split("\n");
+    if (style === "copybox") return "```copybox\n" + lines.join("\n") + "\n```";
     if (style === "quote") return lines.map(function (l) { return "> " + l; }).join("\n");
     if (style === "h2") return "## " + lines.join(" ");
     if (style === "h3") return "### " + lines.join(" ");
@@ -1423,17 +1701,31 @@
       body: md,
       prev: a.prev, next: a.next, dupIndex: a.dupIndex
     };
-    var el = document.createElement(style === "quote" ? "blockquote" : (style === "h2" ? "h2" : (style === "h3" ? "h3" : "p")));
-    if (style === "hr") {
-      el = document.createElement("hr");
+    var el, editEl = null;
+    if (style === "copybox") {
+      // 编辑态里就是一个可直接改字的代码块（isCode 判定），保存重建后
+      // 由 copy-box.js 渲染成只读文本框 + 一键复制按钮
+      el = document.createElement("pre");
+      el.className = "language-copybox ts-copybox-edit";
+      var code = document.createElement("code");
+      code.textContent = body; // <pre> 保留真实换行，和构建后的代码块 DOM 一致
+      el.appendChild(code);
+      editEl = code;
+      bindBlock(code, true);
     } else {
-      setEditableText(el, body);
-      bindBlock(el, true);
+      el = document.createElement(style === "quote" ? "blockquote" : (style === "h2" ? "h2" : (style === "h3" ? "h3" : "p")));
+      if (style === "hr") {
+        el = document.createElement("hr");
+      } else {
+        setEditableText(el, body);
+        bindBlock(el, true);
+        editEl = el;
+      }
     }
     placeNode(anchor, placement, el);
     var holder = markPending(el);
     pending.push({
-      edit: edit, nodes: [holder], bodyEl: style === "hr" ? null : el,
+      edit: edit, nodes: [holder], bodyEl: editEl,
       bodyPrefix: "", style: style
     });
     updateBar();
@@ -1446,8 +1738,13 @@
     if (!paraAnchorEl) return;
     var body = paraPanel.querySelector('[name="body"]').value.trim();
     var style = paraPanel.querySelector('[name="style"]').value;
+    if (style === "copybox" && !body) {
+      toast("请先输入要被一键复制的文字", "error");
+      return;
+    }
     queueParagraph(paraAnchorEl, paraPanel.querySelector('[name="placement"]').value, body, style);
     paraPanel.hidden = true;
+    setupParaPanel();
     paraAnchorEl = null;
   }
 
@@ -1708,6 +2005,14 @@
       toast("已撤回删除提示框");
       return true;
     }
+    if (last.snapshot.kind === "empty-p-del") {
+      pendingList.pop();
+      restoreEmptyPDel(last.snapshot);
+      updateBar();
+      updateTools();
+      toast("已撤回删除空行");
+      return true;
+    }
     if (last.snapshot.kind !== "list-line" && last.snapshot.kind !== "list-line-para") return false;
     pendingList.pop();
     rebuildFromListLineSnapshot(last.snapshot);
@@ -1728,6 +2033,10 @@
       }
       if (snap.kind === "adm-del") {
         restoreAdmDel(snap);
+        continue;
+      }
+      if (snap.kind === "empty-p-del") {
+        restoreEmptyPDel(snap);
         continue;
       }
       if (snap.alignBlocks) {
@@ -2309,12 +2618,85 @@
   }
 
   // 给可编辑区里的每张库图片套一层带「✕」删除按钮的壳；退出编辑时 originalHTML 会还原
+  // 给一张没有图下小字的图片就地插入一行可编辑小字，保存时写 `/// caption` 块。
+  // 图片角标的「小字」按钮与工具栏的「+ 小字」都走这里。
+  function insertCaptionLine(explicitImg) {
+    if (!active) return;
+    var info = selectionInfo() || toolSel;
+    var im = explicitImg || activeImg;
+    if (!im && info && info.el) {
+      var inside = info.el.querySelector("img");
+      if (inside) im = inside;
+    }
+    if (!im || !im.isConnected || !article.contains(im)) {
+      toast("请先点一下图片，或把光标放在图片所在的段落，再按「+ 小字」", "error");
+      return;
+    }
+    var name = imgNameOf(im.getAttribute("src"));
+    if (!name) {
+      toast("这张图不在统一图片库里，暂不支持插图下小字", "error");
+      return;
+    }
+    var fig = im.closest("figure");
+    var existing = fig && fig.querySelector("figcaption");
+    if (existing) {
+      existing.focus();
+      toast("这张图已经有小字了，直接在这里改字即可", "info");
+      return;
+    }
+    for (var pi = 0; pi < pending.length; pi++) {
+      if (pending[pi].style === "caption" && pending[pi].edit.anchor === name) {
+        pending[pi].bodyEl.focus();
+        toast("小字行已经插好了，直接写小字即可", "info");
+        return;
+      }
+    }
+    var host = im.closest("p") || im.closest("li") || im.closest("figure") || im.parentNode;
+    var capEl = document.createElement("p");
+    capEl.className = "rwr-edit-caption";
+    capEl.setAttribute("contenteditable", "true");
+    capEl.setAttribute("data-rwr-new", "1");
+    var align = (host.getAttribute("style") || "").match(/text-align\s*:\s*([^;]+)/i);
+    if (align) capEl.style.textAlign = align[1].trim();
+    if (host.tagName === "LI") host.appendChild(capEl);
+    else placeNode(host, "after", capEl);
+    bindBlock(capEl, true);
+    pending.push({
+      edit: { kind: "caption-add", anchor: name, body: "" },
+      nodes: [capEl], bodyEl: capEl, style: "caption"
+    });
+    activeImg = null;
+    capEl.focus();
+    updateBar();
+    toast("已在图片下方插入小字行，输入后按 Ctrl+S 保存", "ok");
+  }
+
   function wrapSingleImage(im) {
     if (!im || im.closest(".rwr-edit-img-wrap")) return;
     var wrap = document.createElement("span");
     wrap.className = "rwr-edit-img-wrap";
     im.parentNode.insertBefore(wrap, im);
     wrap.appendChild(im);
+    var capBtn = document.createElement("button");
+    capBtn.type = "button";
+    capBtn.className = "rwr-edit-img-cap";
+    capBtn.title = "在这张图下方插入图下小字行";
+    capBtn.textContent = "小字";
+    wrap.appendChild(capBtn);
+    capBtn.addEventListener("mousedown", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      activeImg = im;
+    });
+    capBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      insertCaptionLine(im);
+    });
+    // 点图片本体也记住它，方便随后用工具栏的「+ 小字」
+    wrap.addEventListener("mousedown", function (e) {
+      if (e.target !== capBtn && !e.target.closest(".rwr-edit-img-del")) activeImg = im;
+    }, true);
     var del = document.createElement("button");
     del.type = "button";
     del.className = "rwr-edit-img-del";
@@ -2369,6 +2751,18 @@
   function syncPending() {
     for (var i = 0; i < pending.length; i++) {
       var p = pending[i];
+      if (p.edit.kind === "selection-copybox") {
+        // 行内复制框的 bodyEl 是 <code class="ts-copybox-inline">，直接取纯文字，
+        // 别让 serializeNode 把它再包一层短码
+        p.edit.body = p.style === "copybox-inline"
+          ? (p.bodyEl.textContent || "").replace(/\r\n?/g, " ")
+          : blockText(p.bodyEl).replace(/\r\n?/g, "\n");
+        continue;
+      }
+      if (p.style === "caption") {
+        p.edit.body = blockText(p.bodyEl).trim();
+        continue;
+      }
       if (p.captionEl) {
         // 带图下小字的新建图片块：小字可就地改，保存前重新拼 /// caption 块
         var cap = blockText(p.captionEl).trim();
@@ -2434,7 +2828,8 @@
     var ignoredBlank = 0;
     for (var pi = pending.length - 1; pi >= 0; pi--) {
       var pe = pending[pi];
-      if (pe.edit.kind === "insert" && !(pe.edit.body || "").trim()) {
+      if ((pe.edit.kind === "insert" || pe.edit.kind === "caption-add")
+          && !(pe.edit.body || "").trim()) {
         discardPending(pe);
         ignoredBlank++;
       } else {
@@ -2461,22 +2856,7 @@
     // 按 DOM 顺序给每条差分附上「位置锚点」：原文相同块里的第几个、前后邻居块。
     // 这几项让后端能按文档结构定位，而不是只靠文字内容唯一性去猜。
     var ordered = candidates().filter(function (el) { return !el.hasAttribute("data-rwr-new"); });
-    var posOf = new Map();
-    for (var oi = 0; oi < ordered.length; oi++) posOf.set(ordered[oi], oi);
-    function anchors(el) {
-      var pos = posOf.has(el) ? posOf.get(el) : -1;
-      var orig = original.get(el) || "";
-      var seen = 0;
-      for (var j = 0; j < pos; j++) {
-        if ((original.get(ordered[j]) || "") === orig) seen++;
-      }
-      return {
-        order: pos,
-        dupIndex: seen,
-        prev: pos > 0 ? (original.get(ordered[pos - 1]) || "").slice(0, 80) : "",
-        next: pos >= 0 && pos + 1 < ordered.length ? (original.get(ordered[pos + 1]) || "").slice(0, 80) : ""
-      };
-    }
+    var anchors = anchorsOf(ordered);
 
     touched.forEach(function (el) {
       if (el.hasAttribute("data-rwr-new") || inDeletedAdm(el)) return;
@@ -2504,6 +2884,20 @@
         d.row = loc.row;
         d.cellIndex = loc.cellIndex;
         d.context = loc.row.map(function (c) { return c || ""; }).join(" ");
+      } else if (!old && el.tagName === "FIGCAPTION") {
+        // 图注里原本只有 <hr>（源码是 `****`）或完全为空：可见原文是空串，
+        // 文本差分没有定位串，带图片名让后端替换对应的 /// caption 块
+        var fig = el.closest("figure");
+        var img = fig && fig.querySelector("img");
+        var src = img && (img.getAttribute("src") || "");
+        var im = src && src.match(/assets\/img\/([^/?#]+)$/);
+        if (!im) return;
+        d = {
+          kind: "caption",
+          anchor: im[1],
+          body: now,
+          before: "", old: "", after: "", context: ""
+        };
       } else {
         d.kind = "text";
       }
@@ -2547,8 +2941,9 @@
         var msg = res.error || "服务返回异常";
         if (/源文件里找不到这段文字|不同步/.test(msg)) {
           sourceSynced().then(function (ok) {
-            if (!ok) showSyncDialog();
-            else toast("未保存：" + msg, "error");
+            showSyncDialog(ok
+              ? "页面里累积的编辑基线已经和源文件脱节（常见于在未保存的段落上继续套复制框），"
+              : "");
           });
         } else {
           toast("未保存：" + msg, "error");
@@ -2663,6 +3058,7 @@
       el.addEventListener("keydown", onKey);
       el.addEventListener("beforeinput", onBeforeInput);
       el.addEventListener("paste", onPaste);
+      markEmptyP(el);
     }
     for (var s = 0; s < blocks.length; s++) {
       var b = blocks[s];
@@ -2807,14 +3203,71 @@
   // 若它先弹层，工具栏就被盖住，点图片设「左/中/右」根本没机会触发。
   // 在捕获阶段截断（叉号删除按钮除外），让点击落到图片所在的 <p> 上。
   function stopLightboxInEdit(event) {
-    if (!active) return;
+    // 只拦 click 弹灯箱；mousedown 要放行，图片的 mousedown 才能记住 activeImg
+    if (!active || event.type !== "click") return;
     var t = event.target;
-    if (t && t.closest && t.closest("a.glightbox") && !t.closest(".rwr-edit-img-del")) {
+    if (t && t.closest && t.closest("a.glightbox")
+        && !t.closest(".rwr-edit-img-del, .rwr-edit-img-cap")) {
       event.stopPropagation();
     }
   }
   article.addEventListener("mousedown", stopLightboxInEdit, true);
   article.addEventListener("click", stopLightboxInEdit, true);
+
+  // 编辑态复制框的图标是 ::after 伪元素（不进 DOM，避免污染正文差分），
+  // 所以用捕获阶段按图标坐标接管点击，让「点图标即复制」在编辑态也能用。
+  function copyEditInlineBox(event) {
+    if (!active) return null;
+    var t = event.target;
+    if (!t || !t.closest) return null;
+    var box = t.closest("code.ts-copybox-inline.ts-copybox-edit");
+    if (!box) return null;
+    var r = box.getBoundingClientRect();
+    // 图标命中区放宽到框右侧：短框至少 28px，长框取约一半，
+    // 上下各留 6px，免得图标小、点偏一点就没反应
+    var hitW = Math.max(28, r.width * 0.48);
+    if (event.clientX < r.right - hitW || event.clientX > r.right + 6
+        || event.clientY < r.top - 6 || event.clientY > r.bottom + 6) return null;
+    return box;
+  }
+  function legacyCopyText(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    try {
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      return document.execCommand("copy");
+    } catch (e) { return false; }
+    finally { ta.remove(); }
+  }
+  document.addEventListener("mousedown", function (event) {
+    if (copyEditInlineBox(event)) event.preventDefault();
+  }, true);
+  document.addEventListener("click", function (event) {
+    var box = copyEditInlineBox(event);
+    if (!box) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var text = (box.textContent || "").replace(/\r\n?/g, "\n");
+    function done(ok) {
+      // 与清单页芯片、线上态复制框同一套框内回执：图标变勾 + 显示「已复制」，
+      // 不依赖浮层 toast（可能被容器裁掉或错过），toast 只当双保险。
+      box.classList.remove("is-copied", "is-failed");
+      box.classList.add(ok ? "is-copied" : "is-failed");
+      box.setAttribute("data-ts-done", ok ? "已复制" : "复制失败");
+      window.clearTimeout(box.__tsTimer);
+      box.__tsTimer = window.setTimeout(function () {
+        box.classList.remove("is-copied", "is-failed");
+      }, 1400);
+      toast(ok ? "已复制：" + (text.length > 16 ? text.slice(0, 16) + "…" : text)
+               : "复制失败，请手动选中复制", ok ? "ok" : "error");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); },
+        function () { done(legacyCopyText(text)); });
+    } else done(legacyCopyText(text));
+  }, true);
 
   // 提示框标题点一下就打开「编辑提示框」；单击空白不建块，双击空白才在所在行新建正文段
   article.addEventListener("click", function (event) {
@@ -2927,8 +3380,18 @@
       save();
     } else if ((event.ctrlKey || event.metaKey) && !event.shiftKey
                && (event.key === "z" || event.key === "Z")) {
-      // 列表序号改动是 JS 直接改 DOM，不进浏览器原生撤销栈；自己兜住 Ctrl+Z
+      // 列表序号与行内复制框都是 JS 直接改 DOM，不进浏览器原生撤销栈；自己兜住 Ctrl+Z
       if (undoLastListEdit()) event.preventDefault();
+      else {
+        for (var pi = pending.length - 1; pi >= 0; pi--) {
+          if (pending[pi].edit && (pending[pi].edit.kind === "selection-copybox"
+                                   || pending[pi].edit.kind === "caption-add")) {
+            discardPending(pending[pi]);
+            event.preventDefault();
+            break;
+          }
+        }
+      }
     } else if (event.key === "Escape") {
       if (imgConfirm && !imgConfirm.hidden) { cancelImage(); return; }
       if (imgPanel && !imgPanel.hidden) { imgPanel.hidden = true; return; }

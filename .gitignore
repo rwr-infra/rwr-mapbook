@@ -45,3 +45,6 @@ creds.env
 # 本地开发现场：解包出来的 zensical 模板、wheel、试渲染脚本、截图……都是干活时的
 # 临时物（2026-12 那次就有 2.5 万个文件 / 63 MB），**不入库**。
 _scratch/
+
+# 本机预览的编辑功能：保存失败时留下的诊断快照，跑一次就可能再写一遍。
+tools/preview/last_save_error.json

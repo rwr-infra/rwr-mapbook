@@ -29,9 +29,9 @@ icon: "lucide/box"
 </div>
 
 
-## 特殊載具表 <span class="ts-count">6 項</span> { #special }
+## 特殊載具表（tag） <span class="ts-count">6 項</span> { #special }
 
-**下表中的載具通常使用key進行生成，材質以及模型會隨陣營改變。**
+**下表中的載具通常使用 `tag` 進行生成，材質以及模型會隨陣營改變。**
 
 | 預覽 | 名稱 | 備註 |
 | --- | --- | --- |
@@ -42,9 +42,9 @@ icon: "lucide/box"
 |  | 老兵包坦克<br>tank_alt |  |
 |  | 不給玩家生成的坦克<br>tank_denied_player | 一種特殊的生成機制，玩家佔領這個據點後，裡面的tank不會生成。 |
 
-## 普通載具表 <span class="ts-count">227 項</span> { #normal }
+## 普通載具表（key） <span class="ts-count">227 項</span> { #normal }
 
-**下表中的載具使用tag進行生成。**
+**下表中的載具使用 `key` 進行生成。**
 
 | 預覽 | 名稱 | 備註 |
 | --- | --- | --- |

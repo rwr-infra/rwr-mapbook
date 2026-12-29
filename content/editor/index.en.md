@@ -1,18 +1,18 @@
 ---
 title: "Feature guide"
 description: "The editor's features: every toolbar tool in turn, the key bindings, ID search, and the mapSettings / 3rdParSettings / RefpM configuration files."
-source_sha256: 5bf60155810f57cbbc8bc1509a7de987d975ed7e6e82c3c5f654a4495808fa6e
-translated: 2026-12-28
+source_sha256: 62e7e2537d9accdcbecdce94445a607061e50de0eb5b5e5085d869884fca989b
+translated: 2026-12-30
 nav_label: "Feature guide"
 icon: lucide/layout-grid
 ---
 
 # Feature guide { #overview }
 
-![](../assets/img/014.png)
+![](../assets/img/583.png)
 
 /// caption
-The editor's main panel.
+The editor's main panel, version 0114
 ///
 
 
@@ -58,7 +58,7 @@ The editor's main panel.
 
     - Press ++r++ to switch on rotate mode; moving the mouse then rotates the selected objects to some angle.
 
-    !!! warning 
+    !!! quote "Note"
         You cannot select several platforms at once.
 
         In top-down view (orthographic) some platforms will not display or select properly; you have to switch to free camera (perspective) to select them.
@@ -117,7 +117,7 @@ Write the text here.
     Use the ++shift+6++ shortcut to jump quickly to the HeightUp tool inside BuildingE.
 
     * * *
-    The search bar finds an object quickly by name, and for what each building's model looks like see [Model inventories · Building E](../tables/building.md).
+    The search bar finds a building style quickly by name; for what each building's style looks like see the [building preview section](../tables/building.md#3d-preview).
 
     ![](../assets/img/019.png)
 
@@ -126,18 +126,7 @@ Write the text here.
 
     ![](../assets/img/020.png)
 
-    !!! quote "It is best to finish adjusting Height first and then stack new objects on top: the height of the objects above does not follow changes in the height of the Building below."
-
-    * * *
-    With it selected by Select, you can see the id, the current layer, whether the roof is pitched and the building kind on this panel.
-
-    Offset sets a custom offset (the first field grows along X to the right, the second grows along Z towards the top, the third grows along Y downwards).
-
-    ![](../assets/img/021.png)
-
-    !!! warning 
-        Right now the X axis cannot be changed.
-        If you want to put a Wall, Building, Platform or the like on top of a Building, then once you have thought it through you should draw from the bottom up; when drawing you have to make sure the start point is inside the previous element. That way all the objects stack one by one as layer1, layer2…, pick up the height of the previous one automatically, and climbing and other checks work properly too.
+    !!! warning "Right now the X axis cannot be changed. If you want to put a Wall, Building, Platform or the like on top of a Building, then once you have thought it through you should draw from the bottom up; when drawing you have to make sure the start point is inside the previous element. That way all the objects stack one by one as layer1, layer2…, pick up the height of the previous one automatically, and climbing and other checks work properly too."
 
 * * *
 ### PlatformE { #platforme }
@@ -149,7 +138,7 @@ Write the text here.
 
     Use the ++shift+0++ shortcut to jump quickly to the PlatformBasewallChanger tool inside PlatformE.
     * * *
-    The search bar is like Wall's, so no more detail here — for what each platform's model looks like see [Model inventories · Wall E & Platform E](../tables/wall.md).
+    The search bar is like Wall's, so no more detail here — for what each platform's model looks like see the [wall & platform preview area](../tables/wall.md#wall).
     
     ![](../assets/img/022.png)
     * * *
@@ -171,37 +160,39 @@ Write the text here.
     The value added in SetMaterial can be wood, grass, pavement, terrian.
 
     ![](../assets/img/025.png)
-    !!! warning "The material preview part is not finished"
-    * * *
-    ??? quote "How do you draw a platform?"
 
-        Take a transition cliff platform as the example:
+    The value added in SetMaterial can be `wood`{: .ts-copybox-inline }, `wood2`{: .ts-copybox-inline }, `grass`{: .ts-copybox-inline }, `pavement`{: .ts-copybox-inline } or `terrian`{: .ts-copybox-inline }, though in some cases these values may not take effect.<br>The setting lives in the `platform.material`{: .ts-copybox-inline } file inside `RunningWithRifles\media\packages\vanilla\materials`{: .ts-copybox-inline }; as an example, `material Wood2Platform` has the value Wood2.
 
-        The goal this time is to get from the high ground on the left down a gentle slope into the water at the bottom of the valley. You can see that to the left of the **arrow direction** there is a slope that is not all that gentle, and to the right a sheer cliff, so the transition cliff should take the height of the slope on the left as its baseline.
+    ??? quote "What each value looks like"
+        ![](../assets/img/584.png)
+        {: style="text-align: center;" }
+        /// caption
+        the effect of wood
+        ///
 
-        ![](../assets/img/037.png)
+        ![](../assets/img/585.png)
+        {: style="text-align: center;" }
+        /// caption
+        the effect of wood2 (it would not render properly in testing)
+        ///
 
-        Because **when drawing a platform you have to make sure the end edge is to the right of the direction the start edge travels in**, and the start edge is the edge that decides the height, we should first draw on the gentle slope to the left of the arrow, following the arrow direction of figure 1.
-        ![](../assets/img/038.png)
+        ![](../assets/img/586.png)
+        {: style="text-align: center;" }
+        /// caption
+        the effect of grass
+        ///
 
-        (Eight points were drawn; if you want the change to be more even you can place a few more.) Then press space, place the other corresponding eight points to the right of the arrow, and press space a second time to finish drawing.
- 
-        ![](../assets/img/039.png)
+        ![](../assets/img/587.png)
+        {: style="text-align: center;" }
+        /// caption
+        the effect of pavement
+        ///
 
-        ![](../assets/img/040.png)
-
-        Then fine-tune the platform to make it reasonable.
-
-        (The blue points are the reference points, that is the points generated by the first line drawn; the line between a blue point and a pink point is the terrain's transition.)
-
-        (If your platform is that purple-and-black broken render colour, then congratulations, you placed it the wrong way round — please note once more that when drawing a platform you have to make sure the end edge is to the right of the direction the start edge travels in.)
-
-        ![](../assets/img/041.png)
-
-        Have a look in game~
-
-        <span class="redact" tabindex="0">Sure enough it came out a total mess — which shows how important it is to add a few more anchors and polish the terrain. Let this be a warning to you all :(</span>
-        ![](../assets/img/042.png)
+        ![](../assets/img/588.png)
+        {: style="text-align: center;" }
+        /// caption
+        the effect of terrian (or leaving it blank)
+        ///
 
 
 * * *
@@ -310,7 +301,7 @@ Write the text here.
 * * *
 ### Assaum { #assaum }
 ??? note "Used to pick assemblies from the list, an armory with its collision box and trigger area already built for example. Once picked, left click to place it. (expand for details)"
-    Ready-made assemblies (armory, stash, hangar) can be previewed and downloaded on the [File downloads · Prefabs](../download/index.md#prefabs) page — drop one into the editor's `assaumbles` folder and it shows up here.
+    You can preview and download the related assemblies in the [prefab download section](../download/index.md#prefabs).
     * * *
     The search bar is like Wall's, so no more detail here.
     * * *
@@ -378,7 +369,7 @@ Write the text here.
 !!! note "Nothing verified yet."
 
 ??? example "**Content still to be verified.** (expand)"
-    | Field | Example | Notes | Description |
+    | Field | Example (0 = off, 1 = on) | Notes | Description |
     | --- | --- | --- | --- |
     | `ambience_alert_day_sound` | `ambient_alert_daytime.wav`<br>`ambient_lightrain_alert.wav` |  | not tried, no idea what this is |
     | `ambience_day_sound` | `ambient_daytime.wav`<br>`ambient_lightrain.wav` |  | daytime ambient sound |
@@ -389,7 +380,7 @@ Write the text here.
     | `global_effect` | `ambience_alert_day_sound`<br>`ambient_alert_daytime.wav`<br>`ambient_lightrain_alert.wav` |  | global effect |
     | `name` | `Route 666` | you can enter anything | the map name |
     | `night_color` | `#136395`<br>`#5f5fc0ff`<br>`stroke` | any hex colour | the nighttime colour |
-    | `randomize_faction_index` | `0`<br>`1` |  | not tried, no idea what this is |
+    | `randomize_faction_index` | `0`<br>`1` |  | randomly assigns which faction controls an area<br>This affects how `faction_index` is assigned in the base's properties (the yellow area in the editor), so the default team number a player belongs to is no longer fixed at 0.<br>For example: with this turned off, team 0 controls areas A and B while team 1 controls C and D, so the player is always put on team 0 and starts in control of A and B; with it turned on, the player may start on either team 0 or team 1, and may start in control of either A and B or C and D. |
     | `show_base_names_in_map_view` | `0` |  | no idea what this is, not tried |
     | `starting_day_phase` | `0.1`<br>`6` |  | when the campaign starts |
     | `visible_in_menu` | `0`<br>`1` |  | whether it shows up in the list |

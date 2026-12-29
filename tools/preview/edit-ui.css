@@ -151,10 +151,17 @@ body.rwr-edit-mode .rwr-edit-error {
   filter: grayscale(1);
 }
 .rwr-edit-tools__sep { width: 1px; height: 1.1rem; margin: 0 .25rem; background: rgba(255, 255, 255, .18); }
-.rwr-edit-tools__adm, .rwr-edit-tools__para, .rwr-edit-tools__img,
-.rwr-edit-tools__list { white-space: nowrap; }
+.rwr-edit-tools__adm, .rwr-edit-tools__para, .rwr-edit-tools__copybox,
+.rwr-edit-tools__img, .rwr-edit-tools__list { white-space: nowrap; }
 .rwr-edit-tools button[data-fmt="kbd"] { font-size: .9rem; }
 .rwr-edit-tools button[data-align] { padding: 0 .36rem; }
+.rwr-edit-tools__copybox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 .4rem;
+}
+.rwr-edit-tools__copybox svg { display: block; flex: none; }
 
 .rwr-edit-adm, .rwr-edit-para {
   position: fixed;
@@ -325,6 +332,67 @@ body.rwr-edit-mode .md-typeset img:not(.rwr-edit-img__grid img) { max-width: 100
 .rwr-edit-img-del:focus-visible { opacity: 1; }
 .rwr-edit-img-del:hover { background: #ef4444; }
 
+/* 图片右上角的「小字」角标：点一下在该图下方插一行图下小字 */
+.rwr-edit-img-cap {
+  position: absolute;
+  top: 2px; right: 24px;
+  z-index: 3;
+  height: 18px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(20, 24, 34, .82);
+  color: #fff;
+  font: 600 9px/18px system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  opacity: .35;
+  transition: opacity .12s;
+}
+.rwr-edit-img-wrap:hover .rwr-edit-img-cap,
+.rwr-edit-img-cap:focus-visible { opacity: 1; }
+.rwr-edit-img-cap:hover { background: #526cfe; }
+
+/* 空白横行（源码里独立 <br> 或空行）：悬停显示 ✕ 删除角标，
+   或直接在空行里按 Backspace / Delete 删除。 */
+body.rwr-edit-mode .rwr-edit-empty-p { position: relative; }
+.rwr-edit-empty-del {
+  position: absolute;
+  top: 50%; right: 0.5rem;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 18px; height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 24, 34, .82);
+  color: #fff;
+  font: 700 11px/18px system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  opacity: .35;
+  transition: opacity .12s, background-color .12s;
+}
+.rwr-edit-empty-p:hover .rwr-edit-empty-del,
+.rwr-edit-empty-del:focus-visible { opacity: 1; }
+.rwr-edit-empty-del:hover { background: #ef4444; }
+
+/* 就地插入的图下小字行：与线上 <figcaption> 同款小字居中，
+   编辑态给一圈淡虚线提示可写，保存后由 /// caption 渲染成正式图注。 */
+body.rwr-edit-mode .rwr-edit-caption {
+  margin: 0.5em 0 0;
+  padding: 2px 4px;
+  border: 1px dashed rgba(226, 228, 233, .28);
+  border-radius: 0.2rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  text-align: center;
+  outline: none;
+}
+body.rwr-edit-mode .rwr-edit-caption:focus { border-color: #526cfe; }
+body.rwr-edit-mode .rwr-edit-caption:empty::before { content: "点这里写图下小字…"; }
+
 .rwr-edit-img { width: 21rem; max-width: calc(100vw - 2rem); }
 .rwr-edit-img__tabs { display: flex; gap: .3rem; margin-bottom: .55rem; }
 .rwr-edit-img__tabs button {
@@ -472,11 +540,13 @@ body.rwr-edit-mode .rwr-edit-pending > figure { margin: .6rem 0; }
   background: rgba(0, 0, 0, .18);
 }
 .rwr-edit-link__anchor {
-  display: block; width: 100%; text-align: left;
-  padding: .28rem .45rem;
+  /* flex 列容器里默认 flex-shrink:1，锚点多了会把每行压扁、文字被裁成一截；
+     必须 flex:none 让列表滚动而不是压缩行高 */
+  display: block; flex: none; width: 100%; text-align: left;
+  padding: .32rem .5rem;
   border: 1px solid transparent; border-radius: .25rem;
   background: rgba(255, 255, 255, .05); color: inherit;
-  font: inherit; cursor: pointer;
+  font: inherit; line-height: 1.45; min-height: 1.9rem; cursor: pointer;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .rwr-edit-link__anchor:hover { border-color: #526cfe; background: rgba(82, 108, 254, .22); }

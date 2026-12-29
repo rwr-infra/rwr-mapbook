@@ -76,6 +76,9 @@ extra_javascript = [
   "javascripts/redact.js",
   "javascripts/abbr-tap.js",
   "javascripts/copy-code.js",
+  # 作者自设文字的「行内文本复制框」（`TEXT`{: .ts-copybox-inline }，兼容旧 ```copybox 围栏）：
+  # 宽度贴合内容的紧凑小方块 + 复制图标，不强制换行。见 copy-box.js 头注释。
+  "javascripts/copy-box.js",
   "javascripts/download.js",
   "javascripts/lightbox-zoom.js",
   # 全站禁用连点两下的「双击选词」：中文无空格，点两下提示框会选中一大片。
@@ -415,6 +418,9 @@ pymdownx.smartsymbols = {}
 pymdownx.snippets.base_path = "includes"
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+  # 一键复制文本框：未知语言名会被 pygments 降级成 language-text，
+  # 这里给它专属 class，由 javascripts/copy-box.js 认领后渲染。
+  { name = "copybox", class = "language-copybox", format = "pymdownx.superfences.fence_code_format" },
 ]
 pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true

@@ -1,8 +1,8 @@
 ---
 title: "Welcome to the RWR Map Editor Handbook!"
 description: "The handbook for the Running With Rifles map editor: the model and wall inventories, what every panel does, key bindings and common workflows."
-source_sha256: 35b3365028b62aca9557641fd366b33ac4c92296cc3483be9f6494555eaaa448
-translated: 2026-12-29
+source_sha256: b0d283f4df0b4ef46dd8841006b4a249966c10455bba0971fa2c94208a9b4f92
+translated: 2026-12-30
 nav_label: "Home"
 icon: lucide/house
 nav: ["prepare", "editor", "tables", "download", "about"]
@@ -20,7 +20,7 @@ hide: [navigation]
 
 <p class="ts-first__note">Strongly recommended for first-time map makers — it makes the mapping process a lot more comfortable~</p>
 
--   [1. Configure the editor](prepare/index.md#setup)
+-   [1. Install the editor and get to know the folders](prepare/index.md#setup)
 -   [2. Link the folders](prepare/index.md#sync)
 -   [3. Switch on RWR's free camera](prepare/index.md#camera-mod)
 

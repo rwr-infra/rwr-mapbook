@@ -1,8 +1,8 @@
 ---
 title: "Vehicle Scatter"
 description: "The vehicle list."
-source_sha256: cee0fd282b1d6b9d875a547056c5c1e30c359fda04113179bbe62084d2baeecd
-translated: 2026-12-27
+source_sha256: dcd5232af777fd42cc0bef9875a4c6603edbd930871a033a3c8fa9a631813c42
+translated: 2026-12-30
 nav_label: "Vehicle Scatter"
 icon: lucide/box
 # ⚠️ 由 tools/docsgen.py 从 content/tables/vehicle.en.md 生成，请勿手改；要改请改 content/ 下的源文件。
@@ -36,9 +36,9 @@ icon: lucide/box
 *[template]: the name an object is referred to by in `template = …`; that is how you look it up
 
 
-## Special vehicles <span class="ts-count">6 items</span> { #special }
+## Special vehicles (tag) <span class="ts-count">6 items</span> { #special }
 
-**The vehicles below are usually spawned by key; their materials and models change with the faction.**
+**The vehicles below are usually spawned by `tag`; their materials and models change with the faction.**
 
 | Preview | Name | Notes |
 | --- | --- | --- |
@@ -49,9 +49,9 @@ icon: lucide/box
 |  | Veteran pack tank<br>tank_alt |  |
 |  | Tank not spawned for players<br>tank_denied_player | A special spawn mechanic: once the player captures this outpost, the tank inside is not spawned. |
 
-## Ordinary vehicles <span class="ts-count">227 items</span> { #normal }
+## Ordinary vehicles (key) <span class="ts-count">227 items</span> { #normal }
 
-**The vehicles below are spawned by tag.**
+**The vehicles below are spawned by `key`.**
 
 | Preview | Name | Notes |
 | --- | --- | --- |
