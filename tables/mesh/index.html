@@ -1,0 +1,3264 @@
+
+<!doctype html>
+<html lang="zh-Hans" class="no-js">
+  <head>
+    
+
+  
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <meta name="description" content="石头、植物、小物件、大物件、特殊物件与有严重问题的物件。">
+  
+  
+    <meta name="author" content="RWR 地图编辑组">
+  
+  
+    <link rel="canonical" href="https://rwrme.rwr-infra.uk/tables/mesh/">
+  
+  
+    <link rel="prev" href="../vehicle/">
+  
+  
+    <link rel="next" href="../decal/">
+  
+  
+    
+    
+    
+    
+    <link rel="alternate" href="./" hreflang="zh-Hans">
+  
+    
+    
+    
+    
+    <link rel="alternate" href="../../zh-hant/tables/mesh/" hreflang="zh-Hant">
+  
+    
+    
+    
+    
+    <link rel="alternate" href="../../en/tables/mesh/" hreflang="en">
+  
+  
+  <link rel="icon" href="../../assets/favicon.png">
+  <meta name="generator" content="zensical-0.0.62">
+
+    
+  
+    <title>MESH E · RWR 地编手册</title>
+  
+
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ce62732f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.812a03bb.min.css">
+      
+      
+
+
+    
+    
+
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/glightbox.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/fonts.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    <script id="__trailing-slash">
+  (() => {
+    const path = location.pathname;
+    if (path.endsWith("/")) return;
+    const last = path.split("/").pop();
+    if (last && !last.includes(".")) {
+      history.replaceState(null, "", path + "/" + location.search + location.hash);
+    }
+  })();
+</script><script>(function(){var m=/\/tables\/([a-z0-9_-]+)\/?$/.exec(location.pathname);if(m){document.documentElement.setAttribute("data-ts-page",m[1]);}else if(/\/download\/?$/.test(location.pathname)){document.documentElement.setAttribute("data-ts-page","download");}document.documentElement.style.setProperty("--ts-none","\"略\"");})();</script>
+  
+  
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RWR 地编手册">
+  <meta property="og:title" content="MESH E">
+  <meta property="og:description" content="石头、植物、小物件、大物件、特殊物件与有严重问题的物件。">
+  <meta property="og:url" content="https://rwrme.rwr-infra.uk/tables/mesh/">
+  <meta property="og:locale" content="zh_Hans">
+  
+  <meta property="og:locale:alternate" content="zh_Hant">
+  
+  <meta property="og:locale:alternate" content="en">
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MESH E">
+  <meta name="twitter:description" content="石头、植物、小物件、大物件、特殊物件与有严重问题的物件。">
+  <meta name="twitter:image" content="https://rwrme.rwr-infra.uk/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://rwrme.rwr-infra.uk/",
+        "url": "https://rwrme.rwr-infra.uk/",
+        "name": "RWR 地编手册",
+        "alternateName": "RWR 地编手册",
+        "description": "石头、植物、小物件、大物件、特殊物件与有严重问题的物件。",
+        "inLanguage": "zh-Hans"
+      },
+      {
+        "@type": "Organization",
+        "name": "RWR 地图编辑组",
+        "alternateName": "RWR 地编手册",
+        "url": "https://rwrme.rwr-infra.uk/"
+      }
+    ]
+  }
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="导航栏"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mesh" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+
+
+
+
+
+
+
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="RWR 地编手册" class="md-header__button md-logo" aria-label="RWR 地编手册" data-md-component="logo">
+      
+
+
+
+
+
+  <img src="../../assets/rwricon.png" alt="RWR 地编手册">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="导航栏">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RWR 地编手册
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MESH E
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        
+
+
+
+<form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深浅色"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深浅色" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到深色" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="切换到浅色" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+
+
+<div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="zh-Hans"
+               class="md-select__link" aria-current="true">
+              简体中文
+            </a>
+          </li>
+        
+          
+          
+          
+          <li class="md-select__item">
+            <a href="../../zh-hant/tables/mesh/" hreflang="zh-Hant"
+               class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+          
+          
+          
+          <li class="md-select__item">
+            <a href="../../en/tables/mesh/" hreflang="en"
+               class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+
+
+
+<div class="md-header__repos">
+  
+  
+<a class="md-source repo-chip" href="https://github.com/rwr-infra/rwr-mapbook" title="rwr-mapbook （手册书）" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwr-mapbook</span><span class="repo-chip__role">（手册书）</span>
+  </div>
+</a>
+
+  
+  <span class="repo-chip__sep" aria-hidden="true"></span>
+  
+  
+<a class="md-source repo-chip" href="https://github.com/Autumnsnail/rwrme" title="rwrme （地编）" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwrme</span><span class="repo-chip__role">（地编）</span>
+  </div>
+</a>
+
+  
+</div>
+
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+
+
+
+
+
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+      
+        
+        
+        
+          
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  首页
+
+      </a>
+    </li>
+  
+
+        
+      
+        
+        
+        
+          
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../prepare/" class="md-tabs__link">
+          
+  
+  准备工作
+
+        </a>
+      </li>
+    
+  
+
+        
+      
+        
+        
+        
+          
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../editor/" class="md-tabs__link">
+          
+  
+  功能介绍
+
+        </a>
+      </li>
+    
+  
+
+        
+      
+        
+        
+        
+          
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  模型清单
+
+        </a>
+      </li>
+    
+  
+
+        
+      
+        
+        
+        
+          
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../download/" class="md-tabs__link">
+          
+  
+  文件下载
+
+        </a>
+      </li>
+    
+  
+
+        
+      
+        
+        
+        
+          
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../about/" class="md-tabs__link">
+          
+  
+  关于
+
+        </a>
+      </li>
+    
+  
+
+        
+      
+        
+        
+        
+      
+        
+        
+        
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+
+
+
+
+
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RWR 地编手册" class="md-nav__button md-logo" aria-label="RWR 地编手册" data-md-component="logo">
+      
+
+
+
+
+
+  <img src="../../assets/rwricon.png" alt="RWR 地编手册">
+
+    </a>
+    RWR 地编手册
+  </label>
+  
+  
+
+
+
+<div class="md-nav__repos">
+  
+  
+<a class="md-source repo-chip" href="https://github.com/rwr-infra/rwr-mapbook" title="rwr-mapbook （手册书）" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwr-mapbook</span><span class="repo-chip__role">（手册书）</span>
+  </div>
+</a>
+
+  
+  <span class="repo-chip__sep" aria-hidden="true"></span>
+  
+  
+<a class="md-source repo-chip" href="https://github.com/Autumnsnail/rwrme" title="rwrme （地编）" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwrme</span><span class="repo-chip__role">（地编）</span>
+  </div>
+</a>
+
+  
+</div>
+
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  首页
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+      
+    
+      
+      
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../prepare/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-download" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  准备工作
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  准备工作
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+      
+    
+      
+      
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../editor/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  功能介绍
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  功能介绍
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+      
+    
+      
+      
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  模型清单
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  模型清单
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wall/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Wall E & Platform E
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Building E
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Vehicle Scatter
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  MESH E
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  MESH E
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#nature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        自然类（石头/植物） <span class="ts-count">57 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#small" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        小物件 <span class="ts-count">136 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        大物件 <span class="ts-count">26 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#special" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        特殊物件 <span class="ts-count">4 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        有严重问题的物件 <span class="ts-count">88 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decal/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Decal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+      
+    
+      
+      
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../download/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  文件下载
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  文件下载
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+      
+    
+      
+      
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../about/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  关于
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  关于
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#nature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        自然类（石头/植物） <span class="ts-count">57 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#small" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        小物件 <span class="ts-count">136 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        大物件 <span class="ts-count">26 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#special" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        特殊物件 <span class="ts-count">4 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        有严重问题的物件 <span class="ts-count">88 项</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+
+
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="导航栏" >
+    <ol class="md-path__list">
+      
+        
+          
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+      </a>
+    </li>
+  
+
+        
+        
+          
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    模型清单
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+<h1 id="mesh">MESH E<a class="headerlink" href="#mesh" title="Permanent link">&para;</a></h1>
+<div class="admonition quote">
+<p class="admonition-title">注意事项</p>
+<p>注：模板版本为vao0822。预览图左侧为斜向下视角，右侧正对法线，也就是地编视角；判断形状请以水平线为参考，垂直线是点透视，可能让物件看起来倾斜。千万别把材质错误全部归类成模板引用了受限的文件，冷杉树和海报牌这类错误肯定不属于这种而是另一种引用参数错误 :/</p>
+</div>
+<p class="kicker">TABLES · 311 项</p>
+
+<div class="ts-search">
+  <div class="ts-search__box">
+    <span class="ts-search__icon" aria-hidden="true"></span>
+    <input class="ts-search__input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索名称或引用值…" aria-label="搜索清单">
+    <kbd class="ts-search__kbd">Ctrl K</kbd>
+  </div>
+  <p class="ts-search__meta">共 311 项 · 可搜名称与引用值</p>
+</div>
+
+<h2 id="nature">自然类（石头/植物） <span class="ts-count">57 项</span><a class="headerlink" href="#nature" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>预览</th>
+<th>名称</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/101.png"><img alt="" class="ts-natural" src="../../assets/img/101.png" /></a></td>
+<td>石头<br>使用工具放置</td>
+<td>用MeshE中StoneScatter工具放置<br>有好几种</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/109.png"><img alt="" src="../../assets/img/109.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/110.png"><img alt="" src="../../assets/img/110.png" /></a></td>
+<td>小石头<br>template = rock_s1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/118.png"><img alt="" src="../../assets/img/118.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/119.png"><img alt="" src="../../assets/img/119.png" /></a></td>
+<td>小石头<br>template = rock_s2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/126.png"><img alt="" src="../../assets/img/126.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/127.png"><img alt="" src="../../assets/img/127.png" /></a></td>
+<td>小石头<br>template = rock_s3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/134.png"><img alt="" src="../../assets/img/134.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/135.png"><img alt="" src="../../assets/img/135.png" /></a></td>
+<td>小石头<br>template = rock_s4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/141.png"><img alt="" src="../../assets/img/141.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/142.png"><img alt="" src="../../assets/img/142.png" /></a></td>
+<td>土黄色大石头<br>template = rock_h1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/148.png"><img alt="" src="../../assets/img/148.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/147.png"><img alt="" src="../../assets/img/147.png" /></a></td>
+<td>小一点的土黄色大石头<br>template = rock_h3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/153.png"><img alt="" src="../../assets/img/153.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/154.png"><img alt="" src="../../assets/img/154.png" /></a></td>
+<td>过亮的中号石头<br>template = rock_b1</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/160.png"><img alt="" src="../../assets/img/160.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/159.png"><img alt="" src="../../assets/img/159.png" /></a></td>
+<td>过亮的中号石头<br>template = rock_b2</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/165.png"><img alt="" src="../../assets/img/165.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/166.png"><img alt="" src="../../assets/img/166.png" /></a></td>
+<td>过亮的中号石头<br>template = rock_b3</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/172.png"><img alt="" src="../../assets/img/172.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/171.png"><img alt="" src="../../assets/img/171.png" /></a></td>
+<td>过亮的小号石头<br>template = rock_b4</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/177.png"><img alt="" src="../../assets/img/177.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/178.png"><img alt="" src="../../assets/img/178.png" /></a></td>
+<td>过亮的小号石头<br>template = rock_m1</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/184.png"><img alt="" src="../../assets/img/184.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/183.png"><img alt="" src="../../assets/img/183.png" /></a></td>
+<td>过亮的小号石头<br>template = rock_m2</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/190.png"><img alt="" src="../../assets/img/190.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/189.png"><img alt="" src="../../assets/img/189.png" /></a></td>
+<td>过亮的小号石头<br>template = rock_m3</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/195.png"><img alt="" src="../../assets/img/195.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/194.png"><img alt="" src="../../assets/img/194.png" /></a></td>
+<td>过亮的小号石头<br>template = rock_m4</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/200.png"><img alt="" src="../../assets/img/200.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/199.png"><img alt="" src="../../assets/img/199.png" /></a></td>
+<td>迷你石头<br>template = stone_1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/206.png"><img alt="" src="../../assets/img/206.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/205.png"><img alt="" src="../../assets/img/205.png" /></a></td>
+<td>迷你石头<br>template = stone_2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/211.png"><img alt="" src="../../assets/img/211.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/210.png"><img alt="" src="../../assets/img/210.png" /></a></td>
+<td>迷你石头<br>template = stone_3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/216.png"><img alt="" src="../../assets/img/216.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/215.png"><img alt="" src="../../assets/img/215.png" /></a></td>
+<td>迷你石头<br>template = stone_4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/221.png"><img alt="" src="../../assets/img/221.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/220.png"><img alt="" src="../../assets/img/220.png" /></a></td>
+<td>迷你石头<br>template = stone_5</td>
+<td><span class="redact" tabindex="0">hey?</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/226.png"><img alt="" class="ts-natural" src="../../assets/img/226.png" /></a></td>
+<td>树<br>使用工具放置</td>
+<td>用MeshE中TreeScatter工具放置<br>有好几种</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/231.png"><img alt="" src="../../assets/img/231.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/232.png"><img alt="" src="../../assets/img/232.png" /></a></td>
+<td>柏树<br>template = cypress</td>
+<td><span class="redact" tabindex="0">这是树啊？？</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/237.png"><img alt="" src="../../assets/img/237.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/239.png"><img alt="" src="../../assets/img/239.png" /></a></td>
+<td>冷杉树<br>template = fir</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/238.png"><img alt="" src="../../assets/img/238.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/244.png"><img alt="" src="../../assets/img/244.png" /></a></td>
+<td>一号冷杉树<br>template = fir1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/249.png"><img alt="" src="../../assets/img/249.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/250.png"><img alt="" src="../../assets/img/250.png" /></a></td>
+<td>二号冷杉树<br>template = fir2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/255.png"><img alt="" src="../../assets/img/255.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/256.png"><img alt="" src="../../assets/img/256.png" /></a></td>
+<td>三号冷杉树<br>template = fir3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/262.png"><img alt="" src="../../assets/img/262.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/261.png"><img alt="" src="../../assets/img/261.png" /></a></td>
+<td>一号棕榈树<br>template = palmtree1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/266.png"><img alt="" src="../../assets/img/266.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/265.png"><img alt="" src="../../assets/img/265.png" /></a></td>
+<td>二号棕榈树<br>template = palmtree2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/262.png"><img alt="" src="../../assets/img/262.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/261.png"><img alt="" src="../../assets/img/261.png" /></a></td>
+<td>一号棕榈树<br>template = palmtree_1</td>
+<td>似乎与上一项没有区别</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/266.png"><img alt="" src="../../assets/img/266.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/265.png"><img alt="" src="../../assets/img/265.png" /></a></td>
+<td>二号棕榈树<br>template = palmtree_2</td>
+<td>似乎与上一项没有区别</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/274.png"><img alt="" src="../../assets/img/274.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/273.png"><img alt="" src="../../assets/img/273.png" /></a></td>
+<td><br>滨草<br>template = marram</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/277.png"><img alt="" src="../../assets/img/277.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/278.png"><img alt="" src="../../assets/img/278.png" /></a></td>
+<td>零号灌木丛（中）<br>template = bush0</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/281.png"><img alt="" src="../../assets/img/281.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/282.png"><img alt="" src="../../assets/img/282.png" /></a></td>
+<td>一号灌木丛（小）<br>template = bush1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/285.png"><img alt="" src="../../assets/img/285.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/286.png"><img alt="" src="../../assets/img/286.png" /></a></td>
+<td>二号灌木丛（小）<br>template = bush2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/289.png"><img alt="" src="../../assets/img/289.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/290.png"><img alt="" src="../../assets/img/290.png" /></a></td>
+<td>三号灌木丛（中）<br>template = bush3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/293.png"><img alt="" src="../../assets/img/293.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/294.png"><img alt="" src="../../assets/img/294.png" /></a></td>
+<td>三号变种灌木丛（大）<br>template = bush3_1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/293.png"><img alt="" src="../../assets/img/293.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/294.png"><img alt="" src="../../assets/img/294.png" /></a></td>
+<td>三号变种灌木丛一号树篱版（大）<br>template = bush3_1_hedgerow</td>
+<td>有碰撞体积</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/299.png"><img alt="" src="../../assets/img/299.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/300.png"><img alt="" src="../../assets/img/300.png" /></a></td>
+<td>三号变种灌木丛二号树篱版（大）<br>template = bush3_hedgerow</td>
+<td>有碰撞体积</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/303.png"><img alt="" src="../../assets/img/303.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/304.png"><img alt="" src="../../assets/img/304.png" /></a></td>
+<td>四号灌木丛（中）<br>template = bush4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/307.png"><img alt="" src="../../assets/img/307.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/308.png"><img alt="" src="../../assets/img/308.png" /></a></td>
+<td>五号灌木丛（中）<br>template = bush5</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/307.png"><img alt="" src="../../assets/img/307.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/308.png"><img alt="" src="../../assets/img/308.png" /></a></td>
+<td>五号灌木丛（中）<br>template = bush______________5</td>
+<td>似乎与上一项没有区别</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/313.png"><img alt="" src="../../assets/img/313.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/314.png"><img alt="" src="../../assets/img/314.png" /></a></td>
+<td>常春藤<br>template = ivy</td>
+<td>正对法线时宽度为 0，看不到，需要从侧面观察</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/317.png"><img alt="" src="../../assets/img/317.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/318.png"><img alt="" src="../../assets/img/318.png" /></a></td>
+<td>芦本苇<br>template = reed</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/321.png"><img alt="" src="../../assets/img/321.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/322.png"><img alt="" src="../../assets/img/322.png" /></a></td>
+<td>一号热带植物<br>template = tropical_plant_01</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/325.png"><img alt="" src="../../assets/img/325.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/326.png"><img alt="" src="../../assets/img/326.png" /></a></td>
+<td>二号热带植物<br>template = tropical_plant_02</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/329.png"><img alt="" src="../../assets/img/329.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/330.png"><img alt="" src="../../assets/img/330.png" /></a></td>
+<td>三号热带植物<br>template = tropical_plant_03</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/333.png"><img alt="" src="../../assets/img/333.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/334.png"><img alt="" src="../../assets/img/334.png" /></a></td>
+<td>四号热带植物<br>template = tropical_plant_04</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/337.png"><img alt="" src="../../assets/img/337.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/338.png"><img alt="" src="../../assets/img/338.png" /></a></td>
+<td>五号热带植物<br>template = tropical_plant_05</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/341.png"><img alt="" src="../../assets/img/341.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/342.png"><img alt="" src="../../assets/img/342.png" /></a></td>
+<td>六号热带植物<br>template = tropical_plant_06</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/345.png"><img alt="" src="../../assets/img/345.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/346.png"><img alt="" src="../../assets/img/346.png" /></a></td>
+<td>七号热带植物<br>template = tropical_plant_07</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/349.png"><img alt="" src="../../assets/img/349.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/350.png"><img alt="" src="../../assets/img/350.png" /></a></td>
+<td>八号热带植物<br>template = tropical_plant_08</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/353.png"><img alt="" src="../../assets/img/353.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/354.png"><img alt="" src="../../assets/img/354.png" /></a></td>
+<td>九号热带植物<br>template = tropical_plant_09</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/357.png"><img alt="" src="../../assets/img/357.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/358.png"><img alt="" src="../../assets/img/358.png" /></a></td>
+<td>十号热带植物<br>template = tropical_plant_10</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/360.png"><img alt="" src="../../assets/img/360.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/361.png"><img alt="" src="../../assets/img/361.png" /></a></td>
+<td>十一号热带植物<br>template = tropical_plant_11</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/364.png"><img alt="" src="../../assets/img/364.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/365.png"><img alt="" src="../../assets/img/365.png" /></a></td>
+<td>十二号热带植物<br>template = tropical_plant_12</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/367.png"><img alt="" src="../../assets/img/367.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/368.png"><img alt="" src="../../assets/img/368.png" /></a></td>
+<td>十三号热带植物<br>template = tropical_plant_13</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/369.png"><img alt="" src="../../assets/img/369.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/370.png"><img alt="" src="../../assets/img/370.png" /></a></td>
+<td>小麦<br>template = wheat</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="small">小物件 <span class="ts-count">136 项</span><a class="headerlink" href="#small" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>预览</th>
+<th>名称</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/102.png"><img alt="" src="../../assets/img/102.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/103.png"><img alt="" src="../../assets/img/103.png" /></a></td>
+<td>储藏室<br>template = weapon_rack</td>
+<td>外侧迷彩布无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/111.png"><img alt="" src="../../assets/img/111.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/112.png"><img alt="" src="../../assets/img/112.png" /></a></td>
+<td>军械库<br>template = armory</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/120.png"><img alt="" src="../../assets/img/120.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/121.png"><img alt="" src="../../assets/img/121.png" /></a></td>
+<td>通风管道<br>template = pipe</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/129.png"><img alt="" src="../../assets/img/129.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/128.png"><img alt="" src="../../assets/img/128.png" /></a></td>
+<td>T形态通风管道<br>template = pipeT</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/136.png"><img alt="" src="../../assets/img/136.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/137.png"><img alt="" src="../../assets/img/137.png" /></a></td>
+<td>换气扇<br>template = ventilator</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/143.png"><img alt="" src="../../assets/img/143.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/144.png"><img alt="" src="../../assets/img/144.png" /></a></td>
+<td>水泥围栏<br>template = enclosure</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/149.png"><img alt="" src="../../assets/img/149.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/150.png"><img alt="" src="../../assets/img/150.png" /></a></td>
+<td>涂有无政府主义标志的水泥围栏<br>template = enclosure_a</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/155.png"><img alt="" src="../../assets/img/155.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/156.png"><img alt="" src="../../assets/img/156.png" /></a></td>
+<td>小路灯<br>template = streetlantern</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/162.png"><img alt="" src="../../assets/img/162.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/161.png"><img alt="" src="../../assets/img/161.png" /></a></td>
+<td>大路灯<br>template = streetlight</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/167.png"><img alt="" src="../../assets/img/167.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/168.png"><img alt="" src="../../assets/img/168.png" /></a></td>
+<td>小座椅<br>template = chairset_chair</td>
+<td>不能坐，<span class="redact" tabindex="0">感觉不如__</span><br>还挡路</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/173.png"><img alt="" src="../../assets/img/173.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/174.png"><img alt="" src="../../assets/img/174.png" /></a></td>
+<td>小茶几<br>template = chairset_table</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/180.png"><img alt="" src="../../assets/img/180.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/179.png"><img alt="" src="../../assets/img/179.png" /></a></td>
+<td>长凳<br>template = bench</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/185.png"><img alt="" src="../../assets/img/185.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/186.png"><img alt="" src="../../assets/img/186.png" /></a></td>
+<td>红色油桶<br>template = barell_red</td>
+<td>有互动，会爆炸<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/191.png"><img alt="" src="../../assets/img/191.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/186.png"><img alt="" src="../../assets/img/186.png" /></a></td>
+<td>绿色油桶<br>template = barell_green</td>
+<td>有互动，会爆炸<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/196.png"><img alt="" src="../../assets/img/196.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/186.png"><img alt="" src="../../assets/img/186.png" /></a></td>
+<td>蓝色油桶<br>template = barell_blue</td>
+<td>有互动，会爆炸<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/201.png"><img alt="" src="../../assets/img/201.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/202.png"><img alt="" src="../../assets/img/202.png" /></a></td>
+<td>蓝色遮阳伞<br>template = parasol_blue</td>
+<td>会被载具碾压或爆炸破坏，但几秒后会刷新</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/207.png"><img alt="" src="../../assets/img/207.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/202.png"><img alt="" src="../../assets/img/202.png" /></a></td>
+<td>黄色遮阳伞<br>template = parasol_yellow</td>
+<td>会被载具碾压或爆炸破坏，但几秒后会刷新<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/212.png"><img alt="" src="../../assets/img/212.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/202.png"><img alt="" src="../../assets/img/202.png" /></a></td>
+<td>绿色遮阳伞<br>template = parasol_green</td>
+<td>会被载具碾压或爆炸破坏，但几秒后会刷新<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/217.png"><img alt="" src="../../assets/img/217.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/202.png"><img alt="" src="../../assets/img/202.png" /></a></td>
+<td>红色遮阳伞<br>template = parasol_red</td>
+<td>会被载具碾压或爆炸破坏，但几秒后会刷新<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/222.png"><img alt="" src="../../assets/img/222.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/223.png"><img alt="" src="../../assets/img/223.png" /></a></td>
+<td>混凝土路障<br>template = concrete_barrier</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/227.png"><img alt="" src="../../assets/img/227.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/228.png"><img alt="" src="../../assets/img/228.png" /></a></td>
+<td>混凝土管道堆<br>template = concrete_pipes</td>
+<td>能跳上去，但碰撞箱与实际形状不符，如图所示</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/233.png"><img alt="" src="../../assets/img/233.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/234.png"><img alt="" src="../../assets/img/234.png" /></a></td>
+<td>地球雕像<br>template = world_statue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/241.png"><img alt="" src="../../assets/img/241.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/240.png"><img alt="" src="../../assets/img/240.png" /></a></td>
+<td>帐篷<br>template = tent</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/246.png"><img alt="" src="../../assets/img/246.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/245.png"><img alt="" src="../../assets/img/245.png" /></a></td>
+<td>风力发电机<br>template = windmill</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/251.png"><img alt="" src="../../assets/img/251.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/252.png"><img alt="" src="../../assets/img/252.png" /></a></td>
+<td>风车<br>template = windmill_stone</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/257.png"><img alt="" src="../../assets/img/257.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/258.png"><img alt="" src="../../assets/img/258.png" /></a></td>
+<td>保龄球雕像<br>template = bowling</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/263.png"><img alt="" src="../../assets/img/263.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/264.png"><img alt="" src="../../assets/img/264.png" /></a></td>
+<td>鸟雕像<br>template = birds_statue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/267.png"><img alt="" src="../../assets/img/267.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/268.png"><img alt="" src="../../assets/img/268.png" /></a></td>
+<td>佛像<br>template = buddha</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/269.png"><img alt="" src="../../assets/img/269.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/270.png"><img alt="" src="../../assets/img/270.png" /></a></td>
+<td>方尖碑<br>template = obelisk</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/272.png"><img alt="" src="../../assets/img/272.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/271.png"><img alt="" src="../../assets/img/271.png" /></a></td>
+<td>维纳斯雕像<br>template = venus</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/276.png"><img alt="" src="../../assets/img/276.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/275.png"><img alt="" src="../../assets/img/275.png" /></a></td>
+<td>灯塔<br>template = lighthouse</td>
+<td>以底部圆柱为基准，碰撞箱是它的外接正方体</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/280.png"><img alt="" src="../../assets/img/280.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/279.png"><img alt="" src="../../assets/img/279.png" /></a></td>
+<td>工厂烟囱<br>template = factorychimney</td>
+<td><span class="redact" tabindex="0">呃</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/283.png"><img alt="" src="../../assets/img/283.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/284.png"><img alt="" src="../../assets/img/284.png" /></a></td>
+<td>扁扁的坟<br>template = grave1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/287.png"><img alt="" src="../../assets/img/287.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/288.png"><img alt="" src="../../assets/img/288.png" /></a></td>
+<td>尖尖的坟<br>template = grave2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/291.png"><img alt="" src="../../assets/img/291.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/292.png"><img alt="" src="../../assets/img/292.png" /></a></td>
+<td>带十字架的坟<br>template = grave3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/295.png"><img alt="" src="../../assets/img/295.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/296.png"><img alt="" src="../../assets/img/296.png" /></a></td>
+<td>高高的小坟<br>template = grave4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/297.png"><img alt="" src="../../assets/img/297.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/298.png"><img alt="" src="../../assets/img/298.png" /></a></td>
+<td>十字架墓碑<br>template = grave_cross</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/301.png"><img alt="" src="../../assets/img/301.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/302.png"><img alt="" src="../../assets/img/302.png" /></a></td>
+<td>圆头墓碑<br>template = grave_plate1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/305.png"><img alt="" src="../../assets/img/305.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/306.png"><img alt="" src="../../assets/img/306.png" /></a></td>
+<td>方头墓碑<br>template = grave_plate2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/309.png"><img alt="" src="../../assets/img/309.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/310.png"><img alt="" src="../../assets/img/310.png" /></a></td>
+<td>柱状高墓碑<br>template = grave_column1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/311.png"><img alt="" src="../../assets/img/311.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/312.png"><img alt="" src="../../assets/img/312.png" /></a></td>
+<td>柱状矮墓碑<br>template = grave_column2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/316.png"><img alt="" src="../../assets/img/316.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/315.png"><img alt="" src="../../assets/img/315.png" /></a></td>
+<td>竖向铁丝网<br>template = barbwire</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/320.png"><img alt="" src="../../assets/img/320.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/319.png"><img alt="" src="../../assets/img/319.png" /></a></td>
+<td>横向铁丝网<br>template = barbwire2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/323.png"><img alt="" src="../../assets/img/323.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/324.png"><img alt="" src="../../assets/img/324.png" /></a></td>
+<td>铁丝网围栏<br>template = barbwire_fence</td>
+<td>注意：模型悬空</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/327.png"><img alt="" src="../../assets/img/327.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/328.png"><img alt="" src="../../assets/img/328.png" /></a></td>
+<td>路卡<br>template = barrier</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/331.png"><img alt="" src="../../assets/img/331.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/332.png"><img alt="" src="../../assets/img/332.png" /></a></td>
+<td>抬起来的路卡<br>template = barrier_open</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/336.png"><img alt="" src="../../assets/img/336.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/335.png"><img alt="" src="../../assets/img/335.png" /></a></td>
+<td>绿色旗子<br>template = flag_green</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/340.png"><img alt="" src="../../assets/img/340.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/339.png"><img alt="" src="../../assets/img/339.png" /></a></td>
+<td>旗杆<br>template = flag_pole</td>
+<td>台阶处无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/343.png"><img alt="" src="../../assets/img/343.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/344.png"><img alt="" src="../../assets/img/344.png" /></a></td>
+<td>井<br>template = well</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/347.png"><img alt="" src="../../assets/img/347.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/348.png"><img alt="" src="../../assets/img/348.png" /></a></td>
+<td>加农炮<br>template = cannon</td>
+<td>有碰撞箱，可以跳上去</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/351.png"><img alt="" src="../../assets/img/351.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/352.png"><img alt="" src="../../assets/img/352.png" /></a></td>
+<td>海报牌<br>template = placard</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/355.png"><img alt="" src="../../assets/img/355.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/356.png"><img alt="" src="../../assets/img/356.png" /></a></td>
+<td>蓝色集装箱<br>template = container_blue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/359.png"><img alt="" src="../../assets/img/359.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/356.png"><img alt="" src="../../assets/img/356.png" /></a></td>
+<td>红色集装箱<br>template = container_red</td>
+<td>与上一项相同，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/362.png"><img alt="" src="../../assets/img/362.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/356.png"><img alt="" src="../../assets/img/356.png" /></a></td>
+<td>绿色集装箱<br>template = container_green</td>
+<td>与上一项相同，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/366.png"><img alt="" src="../../assets/img/366.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/356.png"><img alt="" src="../../assets/img/356.png" /></a></td>
+<td>D形态绿色集装箱<br>template = container_greenD</td>
+<td>疑似材质错误<br>与上一项相同，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/366.png"><img alt="" src="../../assets/img/366.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/356.png"><img alt="" src="../../assets/img/356.png" /></a></td>
+<td>T形态绿色集装箱<br>template = container_greenT</td>
+<td>疑似材质错误<br>与上一项相同，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/371.png"><img alt="" src="../../assets/img/371.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/372.png"><img alt="" src="../../assets/img/372.png" /></a></td>
+<td>黄色太阳椅<br>template = sunchair_yellow</td>
+<td>会被载具碾压或爆炸破坏，但几秒后会刷新</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/373.png"><img alt="" src="../../assets/img/373.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/372.png"><img alt="" src="../../assets/img/372.png" /></a></td>
+<td>红色太阳椅<br>template = sunchair_red</td>
+<td>会被载具碾压或爆炸破坏，但几秒后会刷新<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/374.png"><img alt="" src="../../assets/img/374.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/375.png"><img alt="" src="../../assets/img/375.png" /></a></td>
+<td>拒马<br>template = hedgehog</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/377.png"><img alt="" src="../../assets/img/377.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/376.png"><img alt="" src="../../assets/img/376.png" /></a></td>
+<td>喷泉<br>template = fountain</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/379.png"><img alt="" src="../../assets/img/379.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/378.png"><img alt="" src="../../assets/img/378.png" /></a></td>
+<td>木制瞭望台<br>template = woodtower</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/379.png"><img alt="" src="../../assets/img/379.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/378.png"><img alt="" src="../../assets/img/378.png" /></a></td>
+<td>木制瞭望台二号<br>template = woodtower2</td>
+<td>似乎与上一项没有区别</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/381.png"><img alt="" src="../../assets/img/381.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/380.png"><img alt="" src="../../assets/img/380.png" /></a></td>
+<td>火车车厢<br>template = train boxcar</td>
+<td>注意：train 与 boxcar 之间是空格，不是下划线</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/382.png"><img alt="" src="../../assets/img/382.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/383.png"><img alt="" src="../../assets/img/383.png" /></a></td>
+<td>大锅盖雷达盘<br>template = radar_dish</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/384.png"><img alt="" src="../../assets/img/384.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/385.png"><img alt="" src="../../assets/img/385.png" /></a></td>
+<td>悬空15米输油管<br>template = oil_pipe_straight_15m</td>
+<td>最下面的支撑杆有碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/386.png"><img alt="" src="../../assets/img/386.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/387.png"><img alt="" src="../../assets/img/387.png" /></a></td>
+<td>悬空转折输油管<br>template = oil_pipe_bent_hori</td>
+<td>注意：模型悬空</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/389.png"><img alt="" src="../../assets/img/389.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/388.png"><img alt="" src="../../assets/img/388.png" /></a></td>
+<td>接地输油管<br>template = oil_pipe_bent_verti</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/390.png"><img alt="" src="../../assets/img/390.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/391.png"><img alt="" src="../../assets/img/391.png" /></a></td>
+<td>红色遮阳棚<br>template = awning_red</td>
+<td>注意：模型悬空</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/392.png"><img alt="" src="../../assets/img/392.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/393.png"><img alt="" src="../../assets/img/393.png" /></a></td>
+<td>绿色遮阳棚<br>template = awning_green</td>
+<td>注意：模型悬空</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/395.png"><img alt="" src="../../assets/img/395.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/394.png"><img alt="" src="../../assets/img/394.png" /></a></td>
+<td>迷彩棚<br>template = camonet</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/396.png"><img alt="" src="../../assets/img/396.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/397.png"><img alt="" src="../../assets/img/397.png" /></a></td>
+<td>广告柱<br>template = ad_pillar</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/398.png"><img alt="" src="../../assets/img/398.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/399.png"><img alt="" src="../../assets/img/399.png" /></a></td>
+<td>款式一白色轿车<br>template = car1_white</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/400.png"><img alt="" src="../../assets/img/400.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/399.png"><img alt="" src="../../assets/img/399.png" /></a></td>
+<td>款式一黄色轿车<br>template = car1_yellow</td>
+<td>不是载具，炸不坏也推不动<br><span class="redact" tabindex="0">我说这是蓝色</span><br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/401.png"><img alt="" src="../../assets/img/401.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/402.png"><img alt="" src="../../assets/img/402.png" /></a></td>
+<td>款式二绿色轿车残骸<br>template = car2_broken</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/404.png"><img alt="" src="../../assets/img/404.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/403.png"><img alt="" src="../../assets/img/403.png" /></a></td>
+<td>款式二绿色轿车<br>template = car2_green</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/405.png"><img alt="" src="../../assets/img/405.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/403.png"><img alt="" src="../../assets/img/403.png" /></a></td>
+<td>款式二灰色轿车<br>template = car2_grey</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/406.png"><img alt="" src="../../assets/img/406.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/403.png"><img alt="" src="../../assets/img/403.png" /></a></td>
+<td>款式二红色轿车<br>template = car2_red</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/407.png"><img alt="" src="../../assets/img/407.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/403.png"><img alt="" src="../../assets/img/403.png" /></a></td>
+<td>款式二银色轿车<br>template = car2_silver</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/408.png"><img alt="" src="../../assets/img/408.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/403.png"><img alt="" src="../../assets/img/403.png" /></a></td>
+<td>款式二白色轿车<br>template = car2_white</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/409.png"><img alt="" src="../../assets/img/409.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/403.png"><img alt="" src="../../assets/img/403.png" /></a></td>
+<td>款式二黄色轿车<br>template = car2_yellow</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/410.png"><img alt="" src="../../assets/img/410.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/411.png"><img alt="" src="../../assets/img/411.png" /></a></td>
+<td>款式三天蓝色轿车<br>template = car3_sky</td>
+<td>不是载具，炸不坏也推不动<br><span class="redact" tabindex="0">我说这是土黄色</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/410.png"><img alt="" src="../../assets/img/410.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/411.png"><img alt="" src="../../assets/img/411.png" /></a></td>
+<td>款式三黄色轿车<br>template = car3_yellow</td>
+<td>不是载具，炸不坏也推不动<br>与上一项相同，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/412.png"><img alt="" src="../../assets/img/412.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/413.png"><img alt="" src="../../assets/img/413.png" /></a></td>
+<td>工地施工杂物之钢管子堆<br>template = construction_part_1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/414.png"><img alt="" src="../../assets/img/414.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/415.png"><img alt="" src="../../assets/img/415.png" /></a></td>
+<td>指挥塔台<br>template = control_tower</td>
+<td>以底部小圆柱为基准，碰撞箱是它的外接正方体</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/416.png"><img alt="" src="../../assets/img/416.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/417.png"><img alt="" src="../../assets/img/417.png" /></a></td>
+<td>工地施工杂物之砖块堆<br>template = contruction_bricks</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/418.png"><img alt="" src="../../assets/img/418.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/419.png"><img alt="" src="../../assets/img/419.png" /></a></td>
+<td>塔吊<br>template = crane</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/420.png"><img alt="" src="../../assets/img/420.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/421.png"><img alt="" src="../../assets/img/421.png" /></a></td>
+<td>塔吊底座<br>template = crane_base</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/423.png"><img alt="" src="../../assets/img/423.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/424.png"><img alt="" src="../../assets/img/424.png" /></a></td>
+<td>一号掩体废墟<br>template = destroyed_bunker_1</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/427.png"><img alt="" src="../../assets/img/427.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/426.png"><img alt="" src="../../assets/img/426.png" /></a></td>
+<td>码头起重机<br>template = dock_crane</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/428.png"><img alt="" src="../../assets/img/428.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/429.png"><img alt="" src="../../assets/img/429.png" /></a></td>
+<td>堡垒入口<br>template = fort_entrance</td>
+<td>注意：模型悬空<br>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/430.png"><img alt="" src="../../assets/img/430.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/431.png"><img alt="" src="../../assets/img/431.png" /></a></td>
+<td>坏油罐<br>template = gas_tankT</td>
+<td>外观像被火烧焦过<br>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/432.png"><img alt="" src="../../assets/img/432.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/433.png"><img alt="" src="../../assets/img/433.png" /></a></td>
+<td>干草堆<br>template = hay_stack</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/434.png"><img alt="" src="../../assets/img/434.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/435.png"><img alt="" src="../../assets/img/435.png" /></a></td>
+<td>加油站<br>template = gas_station</td>
+<td>右侧加油机无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/437.png"><img alt="" src="../../assets/img/437.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/436.png"><img alt="" src="../../assets/img/436.png" /></a></td>
+<td>油罐<br>template = gas_tank</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/438.png"><img alt="" src="../../assets/img/438.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/439.png"><img alt="" src="../../assets/img/439.png" /></a></td>
+<td>火车头<br>template = locomotive</td>
+<td>残破版本</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/440.png"><img alt="" src="../../assets/img/440.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/441.png"><img alt="" src="../../assets/img/441.png" /></a></td>
+<td>旧划艇<br>template = old_rowboat</td>
+<td>碰撞箱是矩形且翻不过去</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/442.png"><img alt="" src="../../assets/img/442.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/443.png"><img alt="" src="../../assets/img/443.png" /></a></td>
+<td>旧卡车<br>template = old_truck</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/444.png"><img alt="" src="../../assets/img/444.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/445.png"><img alt="" src="../../assets/img/445.png" /></a></td>
+<td>佛塔雕像<br>template = pagoda_statue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/446.png"><img alt="" src="../../assets/img/446.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/447.png"><img alt="" src="../../assets/img/447.png" /></a></td>
+<td>佛塔高雕像<br>template = pagoda_statue_tall</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/448.png"><img alt="" src="../../assets/img/448.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/449.png"><img alt="" src="../../assets/img/449.png" /></a></td>
+<td>皮卡车<br>template = pickup</td>
+<td>不是载具，炸不坏也推不动<br>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/451.png"><img alt="" src="../../assets/img/451.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/450.png"><img alt="" src="../../assets/img/450.png" /></a></td>
+<td>皮卡车残骸<br>template = pickup_broken</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/452.png"><img alt="" src="../../assets/img/452.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/453.png"><img alt="" src="../../assets/img/453.png" /></a></td>
+<td>绿色皮卡车<br>template = pickup_green</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/454.png"><img alt="" src="../../assets/img/454.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/453.png"><img alt="" src="../../assets/img/453.png" /></a></td>
+<td>卡其色皮卡车<br>template = pickup_khaki</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/455.png"><img alt="" src="../../assets/img/455.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/453.png"><img alt="" src="../../assets/img/453.png" /></a></td>
+<td>红色皮卡车<br>template = pickup_red</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/456.png"><img alt="" src="../../assets/img/456.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/453.png"><img alt="" src="../../assets/img/453.png" /></a></td>
+<td>黄色皮卡车<br>template = pickup_yellow</td>
+<td>不是载具，炸不坏也推不动<br>同模型换色版本，<span class="redact" tabindex="0">预览图 2 懒得换了</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/457.png"><img alt="" src="../../assets/img/457.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/458.png"><img alt="" src="../../assets/img/458.png" /></a></td>
+<td>无砟轨道板<br>template = railroad_bump</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/459.png"><img alt="" src="../../assets/img/459.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/460.png"><img alt="" src="../../assets/img/460.png" /></a></td>
+<td>弯曲铁道<br>template = railroad_curved_element</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/461.png"><img alt="" src="../../assets/img/461.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/462.png"><img alt="" src="../../assets/img/462.png" /></a></td>
+<td>50m长直铁轨<br>template = railroad_straight_element_50m</td>
+<td>有碰撞箱，但没有碰撞体积</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/464.png"><img alt="" src="../../assets/img/464.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/463.png"><img alt="" src="../../assets/img/463.png" /></a></td>
+<td>橡皮艇残骸<br>template = rubber_boat_broken</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/465.png"><img alt="" src="../../assets/img/465.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/466.png"><img alt="" src="../../assets/img/466.png" /></a></td>
+<td>废墟碎片<br>template = ruin_debris1</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/467.png"><img alt="" src="../../assets/img/467.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/468.png"><img alt="" src="../../assets/img/468.png" /></a></td>
+<td>废墟碎片<br>template = ruin_debris2</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/469.png"><img alt="" src="../../assets/img/469.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/470.png"><img alt="" src="../../assets/img/470.png" /></a></td>
+<td>废墟碎片<br>template = ruin_debris3</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/471.png"><img alt="" src="../../assets/img/471.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/472.png"><img alt="" src="../../assets/img/472.png" /></a></td>
+<td>废墟碎片<br>template = ruin_debris4</td>
+<td>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/474.png"><img alt="" src="../../assets/img/474.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/473.png"><img alt="" src="../../assets/img/473.png" /></a></td>
+<td>RWR雕像<br>template = rwr</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/475.png"><img alt="" src="../../assets/img/475.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/476.png"><img alt="" src="../../assets/img/476.png" /></a></td>
+<td>稻草人<br>template = scarecrow</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/477.png"><img alt="" src="../../assets/img/477.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/478.png"><img alt="" src="../../assets/img/478.png" /></a></td>
+<td>筒仓<br>template = silo</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/479.png"><img alt="" src="../../assets/img/479.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/480.png"><img alt="" src="../../assets/img/480.png" /></a></td>
+<td>小油罐<br>template = small_oil_tank</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/481.png"><img alt="" src="../../assets/img/481.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/482.png"><img alt="" src="../../assets/img/482.png" /></a></td>
+<td>台阶<br>template = stairs1</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/484.png"><img alt="" src="../../assets/img/484.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/483.png"><img alt="" src="../../assets/img/483.png" /></a></td>
+<td>二号雕像<br>template = statue2</td>
+<td>底座无碰撞箱，中心的雕像有</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/485.png"><img alt="" src="../../assets/img/485.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/486.png"><img alt="" src="../../assets/img/486.png" /></a></td>
+<td>另一个二号雕像<br>template = statue_2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/487.png"><img alt="" src="../../assets/img/487.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/488.png"><img alt="" src="../../assets/img/488.png" /></a></td>
+<td>稻草堆<br>template = stook</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/490.png"><img alt="" src="../../assets/img/490.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/489.png"><img alt="" src="../../assets/img/489.png" /></a></td>
+<td>街上的一堆小垃圾<br>template = street_ground_trash</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/491.png"><img alt="" src="../../assets/img/491.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/492.png"><img alt="" src="../../assets/img/492.png" /></a></td>
+<td>高塔<br>template = tower_big</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/494.png"><img alt="" src="../../assets/img/494.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/493.png"><img alt="" src="../../assets/img/493.png" /></a></td>
+<td>木头堆<br>template = trunks</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/495.png"><img alt="" src="../../assets/img/495.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/496.png"><img alt="" src="../../assets/img/496.png" /></a></td>
+<td>立着倚靠的车轮<br>template = tyre1_lean</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/498.png"><img alt="" src="../../assets/img/498.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/497.png"><img alt="" src="../../assets/img/497.png" /></a></td>
+<td>轮胎柱<br>template = pickup_broken</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/499.png"><img alt="" src="../../assets/img/499.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/500.png"><img alt="" src="../../assets/img/500.png" /></a></td>
+<td>黄色面包车<br>template = van_yellow</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/502.png"><img alt="" src="../../assets/img/502.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/501.png"><img alt="" src="../../assets/img/501.png" /></a></td>
+<td>面包车残骸<br>template = vanT_broken</td>
+<td>不是载具，炸不坏也推不动</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/504.png"><img alt="" src="../../assets/img/504.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/503.png"><img alt="" src="../../assets/img/503.png" /></a></td>
+<td>木头路牌<br>template = wooden_road_sign</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/506.png"><img alt="" src="../../assets/img/506.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/505.png"><img alt="" src="../../assets/img/505.png" /></a></td>
+<td>二战掩体<br>template = ww2_bunker</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/506.png"><img alt="" src="../../assets/img/506.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/505.png"><img alt="" src="../../assets/img/505.png" /></a></td>
+<td>二战监狱掩体<br>template = ww2_bunker_prison</td>
+<td>似乎与上一项没有区别</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/508.png"><img alt="" src="../../assets/img/508.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/507.png"><img alt="" src="../../assets/img/507.png" /></a></td>
+<td>二战飞机残骸<br>template = ww2_plane_broken</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/509.png"><img alt="" src="../../assets/img/509.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/510.png"><img alt="" src="../../assets/img/510.png" /></a></td>
+<td>车1<br>template = car1</td>
+<td>不是载具，炸不坏也推不动<br>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/511.png"><img alt="" src="../../assets/img/511.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/512.png"><img alt="" src="../../assets/img/512.png" /></a></td>
+<td>车2<br>template = car2</td>
+<td>不是载具，炸不坏也推不动<br>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/513.png"><img alt="" src="../../assets/img/513.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/514.png"><img alt="" src="../../assets/img/514.png" /></a></td>
+<td>车3<br>template = car3</td>
+<td>不是载具，炸不坏也推不动<br>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/515.png"><img alt="" src="../../assets/img/515.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/516.png"><img alt="" src="../../assets/img/516.png" /></a></td>
+<td>车4<br>template = car4</td>
+<td>不是载具，炸不坏也推不动<br>疑似材质错误</td>
+</tr>
+</tbody>
+</table>
+<h2 id="large">大物件 <span class="ts-count">26 项</span><a class="headerlink" href="#large" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>预览</th>
+<th>名称</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/104.png"><img alt="" src="../../assets/img/104.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/105.png"><img alt="" src="../../assets/img/105.png" /></a></td>
+<td>超大油罐<br>template = big_oil_tank</td>
+<td>底部台地无碰撞箱，只有中间圆柱有</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/113.png"><img alt="" src="../../assets/img/113.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/114.png"><img alt="" src="../../assets/img/114.png" /></a></td>
+<td>中号房子<br>template = medi_house</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/123.png"><img alt="" src="../../assets/img/123.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/122.png"><img alt="" src="../../assets/img/122.png" /></a></td>
+<td>机库<br>template = hangar</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/131.png"><img alt="" src="../../assets/img/131.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/130.png"><img alt="" src="../../assets/img/130.png" /></a></td>
+<td>机库一号<br>template = hangar1</td>
+<td>门在背面</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/139.png"><img alt="" src="../../assets/img/139.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/138.png"><img alt="" src="../../assets/img/138.png" /></a></td>
+<td>机库二号<br>template = hangar2</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/145.png"><img alt="" src="../../assets/img/145.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/146.png"><img alt="" src="../../assets/img/146.png" /></a></td>
+<td>仓库<br>template = warehouse</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/152.png"><img alt="" src="../../assets/img/152.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/151.png"><img alt="" src="../../assets/img/151.png" /></a></td>
+<td>仓库二号<br>template = warehouse2</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/157.png"><img alt="" src="../../assets/img/157.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/158.png"><img alt="" src="../../assets/img/158.png" /></a></td>
+<td>谷仓<br>template = barn</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/164.png"><img alt="" src="../../assets/img/164.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/163.png"><img alt="" src="../../assets/img/163.png" /></a></td>
+<td>清真寺<br>template = mosque</td>
+<td>碰撞箱只有主体，贴着的小建筑物没碰撞</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/169.png"><img alt="" src="../../assets/img/169.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/170.png"><img alt="" src="../../assets/img/170.png" /></a></td>
+<td>非常大的清真寺<br>template = mosque2</td>
+<td>体量非常大<br>碰撞箱只有主体，外围建筑没有</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/175.png"><img alt="" src="../../assets/img/175.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/176.png"><img alt="" src="../../assets/img/176.png" /></a></td>
+<td>教堂<br>template = church</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/181.png"><img alt="" src="../../assets/img/181.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/182.png"><img alt="" src="../../assets/img/182.png" /></a></td>
+<td>小教堂<br>template = chapel</td>
+<td>侧面凸出的墙体无碰撞箱，主体有</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/187.png"><img alt="" src="../../assets/img/187.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/188.png"><img alt="" src="../../assets/img/188.png" /></a></td>
+<td>航母<br>template = aircraft_carrier</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/193.png"><img alt="" src="../../assets/img/193.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/192.png"><img alt="" src="../../assets/img/192.png" /></a></td>
+<td>大号帐篷<br>template = big_tent</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/197.png"><img alt="" src="../../assets/img/197.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/198.png"><img alt="" src="../../assets/img/198.png" /></a></td>
+<td>货轮<br>template = cargo_ship</td>
+<td>无碰撞箱<br>与地面齐平，需要自行搭建平台</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/203.png"><img alt="" src="../../assets/img/203.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/204.png"><img alt="" src="../../assets/img/204.png" /></a></td>
+<td>二号城堡<br>template = castle2</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/208.png"><img alt="" src="../../assets/img/208.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/209.png"><img alt="" src="../../assets/img/209.png" /></a></td>
+<td>小屋<br>template = cottage</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/213.png"><img alt="" src="../../assets/img/213.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/214.png"><img alt="" src="../../assets/img/214.png" /></a></td>
+<td>旅店<br>template = hotel</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/218.png"><img alt="" src="../../assets/img/218.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/219.png"><img alt="" src="../../assets/img/219.png" /></a></td>
+<td>军营<br>template = military_house</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/224.png"><img alt="" src="../../assets/img/224.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/225.png"><img alt="" src="../../assets/img/225.png" /></a></td>
+<td>废墟<br>template = ruins_1</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/229.png"><img alt="" src="../../assets/img/229.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/230.png"><img alt="" src="../../assets/img/230.png" /></a></td>
+<td>废墟<br>template = ruins_2</td>
+<td>无碰撞箱<br>疑似材质错误</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/235.png"><img alt="" src="../../assets/img/235.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/236.png"><img alt="" src="../../assets/img/236.png" /></a></td>
+<td>废墟<br>template = ruins_3</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/242.png"><img alt="" src="../../assets/img/242.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/243.png"><img alt="" src="../../assets/img/243.png" /></a></td>
+<td>废墟<br>template = ruins_4</td>
+<td>无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/248.png"><img alt="" src="../../assets/img/248.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/247.png"><img alt="" src="../../assets/img/247.png" /></a></td>
+<td>靶场<br>template = shooting_range</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/253.png"><img alt="" src="../../assets/img/253.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/254.png"><img alt="" src="../../assets/img/254.png" /></a></td>
+<td>圣殿<br>template = temple</td>
+<td>门口一小部分无碰撞箱</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/260.png"><img alt="" src="../../assets/img/260.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/259.png"><img alt="" src="../../assets/img/259.png" /></a></td>
+<td>隧道<br>template = tunnel</td>
+<td>无碰撞箱</td>
+</tr>
+</tbody>
+</table>
+<h2 id="special">特殊物件 <span class="ts-count">4 项</span><a class="headerlink" href="#special" title="Permanent link">&para;</a></h2>
+<div class="admonition 注意">
+<p class="admonition-title">这个物件比较特殊，主要用途是连成一串摆放，杆子方向为两根电线夹角的角平分线方向。</p>
+<p><a class="glightbox" data-type="image" href="../../assets/img/117.png"><img alt="" src="../../assets/img/117.png" /></a> </p>
+</div>
+<table>
+<thead>
+<tr>
+<th>预览</th>
+<th>名称</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/106.png"><img alt="" src="../../assets/img/106.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/107.png"><img alt="" src="../../assets/img/107.png" /></a></td>
+<td>单线电线杆子<br>template = post1_1</td>
+<td>摆放规则和Wall类似，连着放完拍空格完成。下同</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/115.png"><img alt="" src="../../assets/img/115.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/116.png"><img alt="" src="../../assets/img/116.png" /></a></td>
+<td>双线电线杆子<br>template = post1_</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/124.png"><img alt="" src="../../assets/img/124.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/125.png"><img alt="" src="../../assets/img/125.png" /></a></td>
+<td>三线电线杆子<br>template = post1_3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/133.png"><img alt="" src="../../assets/img/133.png" /></a><br><a class="glightbox" data-type="image" href="../../assets/img/132.png"><img alt="" src="../../assets/img/132.png" /></a></td>
+<td>大臂电线杆子<br>template = post1_4</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="broken">有严重问题的物件 <span class="ts-count">88 项</span><a class="headerlink" href="#broken" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>预览</th>
+<th>名称</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/108.png"><img alt="" src="../../assets/img/108.png" /></a></td>
+<td>木桶<br>template = barrel_wood</td>
+<td>加载时崩溃</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/108.png"><img alt="" src="../../assets/img/108.png" /></a></td>
+<td>可破坏的桶<br>template = barrel_breakable</td>
+<td>加载时崩溃</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/108.png"><img alt="" src="../../assets/img/108.png" /></a></td>
+<td>医疗箱子<br>template = crate_medical</td>
+<td>加载时崩溃</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/108.png"><img alt="" src="../../assets/img/108.png" /></a></td>
+<td>可破坏的箱子<br>template = crate_breakable</td>
+<td>加载时崩溃</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>掩体<br>template = bunker</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>老式大号房子<br>template = old_big_house</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>老式小号房子<br>template = old_small_house</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>犁沟<br>template = furrow</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>短高犁沟<br>template = furrow_height</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>一号长高犁沟<br>template = furrow_height1</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>二号长高犁沟<br>template = furrow_height2</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td><br>template = chargo_tent</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>弹药箱<br>template = ammo_crate</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>军械箱<br>template = armory_crate</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>被摧毁的火炮牵引车<br>template = artillery_limber_destroyed</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>攻击舰<br>template = attack_ship</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>B29轰炸机形态一<br>template = b29_1</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>B29轰炸机形态二<br>template = b29_2</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>B29轰炸机形态三<br>template = b29_3</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>坠机的C47<br>template = c47_crashed</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>树冠<br>template = canopy_01</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式一黑色轿车<br>template = car1_black</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式一蓝色轿车<br>template = car1_blue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式一棕色轿车<br>template = car1_brown</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式一绿色轿车<br>template = car1_green</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式一粉色轿车<br>template = car1_pink</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式一红色轿车<br>template = car1_red</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式二黑色轿车<br>template = car2_black</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式二蓝色轿车<br>template = car2_blue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式二棕色轿车<br>template = car2_brown</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式三黑色轿车<br>template = car3_black</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式三蓝色轿车<br>template = car3_blue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>款式三绿色轿车<br>template = car3_green</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>货物棚<br>template = cargo_tent</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>航母<br>template = carrier</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>集装箱<br>template = container</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>冷却塔<br>template = cooling_tower</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>二号小屋<br>template = cottage_2</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>跑车残骸<br>template = coupeT_broken</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>战斗机<br>template = fighter</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>美军战斗机<br>template = fighter_green</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>法国教堂<br>template = french_church</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>镜像的法国教堂<br>template = french_church_mirrored</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>总部大楼<br>template = headquarters_building</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>希金斯登陆艇<br>template = higgins_prop</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>狮鹫雕像<br>template = griffon_statue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>Jack的马第一形态<br>template = horse_casualty1</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>Jack的马第二形态<br>template = horse_casualty2</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>Jack的马第三形态<br>template = horse_casualty3</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>油桶堆<br>template = oil_drum_stack</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>带防水布的油桶堆<br>template = oil_drum_stack_tarp</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>蓝色皮卡车<br>template = pickup_blue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>T形态皮卡车残骸<br>template = pickupT_broken</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>板条<br>template = plank</td>
+<td>材质未加载<br>上一个模板可以正常加载<br><a class="glightbox" data-type="image" href="../../assets/img/363.png"><img alt="" src="../../assets/img/363.png" /></a></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>半圆拱形活动房屋<br>template = quonset_hut</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>轿车残骸<br>template = sedanT_broken</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>海运集装箱<br>template = shipping_container</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>放置的炸弹<br>template = static_bomb</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>放置的鱼雷<br>template = static_torpedo</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>雕像<br>template = statue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>另一个二号雕像底座<br>template = statue_2_socle</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>一号树桩<br>template = stump1</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>二号树桩<br>template = stump2</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>三号树桩<br>template = stump3</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>四号树桩<br>template = stump4</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>蓝色太阳椅<br>template = sunchair_blue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>绿色太阳椅<br>template = sunchair_green</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>T的残骸<br>template = T_broken</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>1934年的帐篷<br>template = tent_m1934</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>1934年的帐篷款式二<br>template = tent_m1934_2</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>1934年的医疗帐篷<br>template = tent_m1934_medical</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>桁架桥<br>template = truss_bridge</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>蓝色面包车<br>template = van_blue</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>棕色面包车<br>template = van_brown</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>绿色面包车<br>template = van_green</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>卡其色面包车<br>template = van_khaki</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>红色面包车<br>template = van_red</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>天蓝色面包车<br>template = van_sky</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>瓦科滑翔机<br>template = waco_glider_1</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>瓦科滑翔机<br>template = waco_glider_2</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td>储藏船<br>template = weapon_rack_ship</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty27</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty28</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty29</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty30</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/140.png"><img alt="" src="../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty31</td>
+<td>材质未加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/422.png"><img alt="" src="../../assets/img/422.png" /></a></td>
+<td>圣诞仙人掌（小）<br>template = xmas_cactus</td>
+<td>素材丢失<br>上一个模板可以正常加载</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../assets/img/425.png"><img alt="" src="../../assets/img/425.png" /></a></td>
+<td>圆一点的土黄色大石头<br>template = rock_h2</td>
+<td>素材丢失<br>上一个模板可以正常加载</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        
+
+
+
+
+
+
+
+
+
+<footer class="md-footer">
+  <div class="brand-footer">
+    <div class="brand-footer__brand">
+      <a class="brand-footer__title" href="../..">
+        
+        <img class="brand-footer__logo" src="../../assets/rwricon.png" alt="RWR 地编手册">
+        
+        RWR 地编手册<span>↗</span>
+      </a>
+      
+      <p>有人试过，才写下来。</p>
+    </div>
+    <div class="brand-footer__meta">
+      
+      由 Zensical 构建<br>字体与脚本全部自托管</div>
+    <div class="brand-footer__bottom">
+      <span>RWR 地图编辑器手册</span><a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.expand","navigation.indexes","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":[{"current":true,"date":"2026-09-06","id":"0101","label":"地编版本 0101"}]}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.8dcc8e9c.min.js"></script>
+      
+        <script src="../../javascripts/glightbox.min.js"></script>
+      
+        <script src="../../javascripts/table-tools.js"></script>
+      
+        <script src="../../javascripts/redact.js"></script>
+      
+        <script src="../../javascripts/abbr-tap.js"></script>
+      
+        <script src="../../javascripts/copy-code.js"></script>
+      
+        <script src="../../javascripts/copy-box.js"></script>
+      
+        <script src="../../javascripts/download.js"></script>
+      
+        <script src="../../javascripts/lightbox-zoom.js"></script>
+      
+        <script src="../../javascripts/no-dblclick-select.js"></script>
+      
+        <script src="../../javascripts/repo-facts.js"></script>
+      
+        <script src="../../b3d/viewer.js"></script>
+      
+        <script src="../../v3d/viewer.js"></script>
+      
+    
+  </body>
+</html>

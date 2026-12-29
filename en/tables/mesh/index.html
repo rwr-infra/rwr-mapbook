@@ -1,0 +1,3282 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+
+  
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <meta name="description" content="Rocks, plants, small props, large props, special props, and the ones with serious problems.">
+  
+  
+    <meta name="author" content="RWR Map Editing Group">
+  
+  
+    <link rel="canonical" href="https://rwrme.rwr-infra.uk/en/tables/mesh/">
+  
+  
+    <link rel="prev" href="../vehicle/">
+  
+  
+    <link rel="next" href="../decal/">
+  
+  
+    
+    
+    
+    
+    <link rel="alternate" href="../../../tables/mesh/" hreflang="zh-Hans">
+  
+    
+    
+    
+    
+    <link rel="alternate" href="../../../zh-hant/tables/mesh/" hreflang="zh-Hant">
+  
+    
+    
+    
+    
+    <link rel="alternate" href="./" hreflang="en">
+  
+  
+  <link rel="icon" href="../../../assets/favicon.png">
+  <meta name="generator" content="zensical-0.0.62">
+
+    
+  
+    <title>MESH E · RWR Map Editor's Handbook</title>
+  
+
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.ce62732f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.812a03bb.min.css">
+      
+      
+
+
+    
+    
+
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/glightbox.min.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/fonts.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    <script id="__trailing-slash">
+  (() => {
+    const path = location.pathname;
+    if (path.endsWith("/")) return;
+    const last = path.split("/").pop();
+    if (last && !last.includes(".")) {
+      history.replaceState(null, "", path + "/" + location.search + location.hash);
+    }
+  })();
+</script><script>(function(){var m=/\/tables\/([a-z0-9_-]+)\/?$/.exec(location.pathname);if(m){document.documentElement.setAttribute("data-ts-page",m[1]);}else if(/\/download\/?$/.test(location.pathname)){document.documentElement.setAttribute("data-ts-page","download");}document.documentElement.style.setProperty("--ts-none","\"n/a\"");})();</script>
+  
+  
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RWR Map Editor's Handbook">
+  <meta property="og:title" content="MESH E">
+  <meta property="og:description" content="Rocks, plants, small props, large props, special props, and the ones with serious problems.">
+  <meta property="og:url" content="https://rwrme.rwr-infra.uk/en/tables/mesh/">
+  <meta property="og:locale" content="en">
+  <meta property="og:locale:alternate" content="zh_Hans">
+  
+  <meta property="og:locale:alternate" content="zh_Hant">
+  
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MESH E">
+  <meta name="twitter:description" content="Rocks, plants, small props, large props, special props, and the ones with serious problems.">
+  <meta name="twitter:image" content="https://rwrme.rwr-infra.uk/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://rwrme.rwr-infra.uk/",
+        "url": "https://rwrme.rwr-infra.uk/",
+        "name": "RWR Map Editor\u0027s Handbook",
+        "alternateName": "RWR 地编手册",
+        "description": "Rocks, plants, small props, large props, special props, and the ones with serious problems.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "name": "RWR Map Editing Group",
+        "alternateName": "RWR 地编手册",
+        "url": "https://rwrme.rwr-infra.uk/"
+      }
+    ]
+  }
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mesh" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+
+
+
+
+
+
+
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="RWR Map Editor&#x27;s Handbook" class="md-header__button md-logo" aria-label="RWR Map Editor&#x27;s Handbook" data-md-component="logo">
+      
+
+
+
+
+
+  <img src="../../../assets/rwricon.png" alt="RWR Map Editor's Handbook">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RWR Map Editor's Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MESH E
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        
+
+
+
+<form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    
+    
+    
+      
+        
+      
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Toggle light/dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Toggle light/dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    
+    
+    
+      
+        
+      
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    
+    
+    
+      
+        
+      
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      
+
+
+
+<div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          
+          
+          
+          <li class="md-select__item">
+            <a href="../../../tables/mesh/" hreflang="zh-Hans"
+               class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          
+          
+          
+          <li class="md-select__item">
+            <a href="../../../zh-hant/tables/mesh/" hreflang="zh-Hant"
+               class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+          
+          
+          
+          <li class="md-select__item">
+            <a href="./" hreflang="en"
+               class="md-select__link" aria-current="true">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+
+
+
+<div class="md-header__repos">
+  
+  
+<a class="md-source repo-chip" href="https://github.com/rwr-infra/rwr-mapbook" title="rwr-mapbook (Handbook)" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwr-mapbook</span><span class="repo-chip__role">(Handbook)</span>
+  </div>
+</a>
+
+  
+  <span class="repo-chip__sep" aria-hidden="true"></span>
+  
+  
+<a class="md-source repo-chip" href="https://github.com/Autumnsnail/rwrme" title="rwrme (Editor)" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwrme</span><span class="repo-chip__role">(Editor)</span>
+  </div>
+</a>
+
+  
+</div>
+
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+
+
+
+
+
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+      
+        
+        
+        
+      
+        
+        
+        
+      
+        
+        
+        
+      
+        
+        
+        
+      
+        
+        
+        
+      
+        
+        
+        
+      
+        
+        
+        
+          
+            
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+          
+            
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../prepare/" class="md-tabs__link">
+          
+  
+  Getting ready
+
+        </a>
+      </li>
+    
+  
+
+          
+            
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../editor/" class="md-tabs__link">
+          
+  
+  Feature guide
+
+        </a>
+      </li>
+    
+  
+
+          
+            
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Model inventories
+
+        </a>
+      </li>
+    
+  
+
+          
+            
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../download/" class="md-tabs__link">
+          
+  
+  File downloads
+
+        </a>
+      </li>
+    
+  
+
+          
+            
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../about/" class="md-tabs__link">
+          
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+          
+        
+      
+        
+        
+        
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+
+
+
+
+
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="RWR Map Editor&#x27;s Handbook" class="md-nav__button md-logo" aria-label="RWR Map Editor&#x27;s Handbook" data-md-component="logo">
+      
+
+
+
+
+
+  <img src="../../../assets/rwricon.png" alt="RWR Map Editor's Handbook">
+
+    </a>
+    RWR Map Editor's Handbook
+  </label>
+  
+  
+
+
+
+<div class="md-nav__repos">
+  
+  
+<a class="md-source repo-chip" href="https://github.com/rwr-infra/rwr-mapbook" title="rwr-mapbook (Handbook)" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwr-mapbook</span><span class="repo-chip__role">(Handbook)</span>
+  </div>
+</a>
+
+  
+  <span class="repo-chip__sep" aria-hidden="true"></span>
+  
+  
+<a class="md-source repo-chip" href="https://github.com/Autumnsnail/rwrme" title="rwrme (Editor)" data-repo-facts>
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    <span class="repo-chip__name">rwrme</span><span class="repo-chip__role">(Editor)</span>
+  </div>
+</a>
+
+  
+</div>
+
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+          
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+        
+          
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_en_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../prepare/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-download" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting ready
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_en_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_en_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Getting ready
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+          
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_en_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../editor/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_en_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_en_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Feature guide
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+          
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_en_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Model inventories
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_en_4" id="__nav_en_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_en_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_en_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Model inventories
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wall/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Wall E & Platform E
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Building E
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Vehicle Scatter
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  MESH E
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  MESH E
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#nature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nature (rocks and plants) <span class="ts-count">57 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#small" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small props <span class="ts-count">136 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Large props <span class="ts-count">26 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#special" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Special props <span class="ts-count">4 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Objects with serious problems <span class="ts-count">88 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decal/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Decal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+          
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_en_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../download/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  File downloads
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_en_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_en_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  File downloads
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+          
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_en_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../about/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_en_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_en_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  About
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+        
+      
+    
+      
+      
+      
+      
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#nature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nature (rocks and plants) <span class="ts-count">57 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#small" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small props <span class="ts-count">136 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Large props <span class="ts-count">26 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#special" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Special props <span class="ts-count">4 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Objects with serious problems <span class="ts-count">88 items</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+
+
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        <li class="md-path__item"><a href="../../" class="md-path__link">
+            <span class="md-ellipsis">Home</span>
+          </a>
+        </li>
+        
+          
+        
+          
+            
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Model inventories
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+          
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+<h1 id="mesh">MESH E<a class="headerlink" href="#mesh" title="Permanent link">&para;</a></h1>
+<div class="admonition quote">
+<p class="admonition-title">Notes</p>
+<p>Note: template version vao0822. The left preview image is an oblique view
+looking down, the right one faces the normal directly — that is, the editor
+view. Judge the shape by the horizontal line; the vertical one is in
+perspective and can make an object look tilted. And whatever you do, don't
+lump every material error under "the template points at a restricted file";
+errors like the fir tree and the placard are definitely not that — they are
+another kind of reference-parameter error :/</p>
+</div>
+<p class="kicker">TABLES · 311 items</p>
+
+<div class="ts-search">
+  <div class="ts-search__box">
+    <span class="ts-search__icon" aria-hidden="true"></span>
+    <input class="ts-search__input" type="search" autocomplete="off" spellcheck="false" placeholder="Search name or reference…" aria-label="Search this list">
+    <kbd class="ts-search__kbd">Ctrl K</kbd>
+  </div>
+  <p class="ts-search__meta">311 items · Searches names and reference values</p>
+</div>
+
+<h2 id="nature">Nature (rocks and plants) <span class="ts-count">57 items</span><a class="headerlink" href="#nature" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Preview</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/101.png"><img alt="" class="ts-natural" src="../../../assets/img/101.png" /></a></td>
+<td>Rock<br>placed with a tool</td>
+<td>Generated by the StoneScatter tool in MeshE<br>there are several kinds</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/109.png"><img alt="" src="../../../assets/img/109.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/110.png"><img alt="" src="../../../assets/img/110.png" /></a></td>
+<td>Small rock<br>template = rock_s1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/118.png"><img alt="" src="../../../assets/img/118.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/119.png"><img alt="" src="../../../assets/img/119.png" /></a></td>
+<td>Small rock<br>template = rock_s2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/126.png"><img alt="" src="../../../assets/img/126.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/127.png"><img alt="" src="../../../assets/img/127.png" /></a></td>
+<td>Small rock<br>template = rock_s3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/134.png"><img alt="" src="../../../assets/img/134.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/135.png"><img alt="" src="../../../assets/img/135.png" /></a></td>
+<td>Small rock<br>template = rock_s4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/141.png"><img alt="" src="../../../assets/img/141.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/142.png"><img alt="" src="../../../assets/img/142.png" /></a></td>
+<td>Yellow-brown big rock<br>template = rock_h1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/148.png"><img alt="" src="../../../assets/img/148.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/147.png"><img alt="" src="../../../assets/img/147.png" /></a></td>
+<td>Slightly smaller yellow-brown big rock<br>template = rock_h3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/153.png"><img alt="" src="../../../assets/img/153.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/154.png"><img alt="" src="../../../assets/img/154.png" /></a></td>
+<td>Over-bright medium rock<br>template = rock_b1</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/160.png"><img alt="" src="../../../assets/img/160.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/159.png"><img alt="" src="../../../assets/img/159.png" /></a></td>
+<td>Over-bright medium rock<br>template = rock_b2</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/165.png"><img alt="" src="../../../assets/img/165.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/166.png"><img alt="" src="../../../assets/img/166.png" /></a></td>
+<td>Over-bright medium rock<br>template = rock_b3</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/172.png"><img alt="" src="../../../assets/img/172.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/171.png"><img alt="" src="../../../assets/img/171.png" /></a></td>
+<td>Over-bright small rock<br>template = rock_b4</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/177.png"><img alt="" src="../../../assets/img/177.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/178.png"><img alt="" src="../../../assets/img/178.png" /></a></td>
+<td>Over-bright small rock<br>template = rock_m1</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/184.png"><img alt="" src="../../../assets/img/184.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/183.png"><img alt="" src="../../../assets/img/183.png" /></a></td>
+<td>Over-bright small rock<br>template = rock_m2</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/190.png"><img alt="" src="../../../assets/img/190.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/189.png"><img alt="" src="../../../assets/img/189.png" /></a></td>
+<td>Over-bright small rock<br>template = rock_m3</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/195.png"><img alt="" src="../../../assets/img/195.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/194.png"><img alt="" src="../../../assets/img/194.png" /></a></td>
+<td>Over-bright small rock<br>template = rock_m4</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/200.png"><img alt="" src="../../../assets/img/200.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/199.png"><img alt="" src="../../../assets/img/199.png" /></a></td>
+<td>Mini rock<br>template = stone_1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/206.png"><img alt="" src="../../../assets/img/206.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/205.png"><img alt="" src="../../../assets/img/205.png" /></a></td>
+<td>Mini rock<br>template = stone_2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/211.png"><img alt="" src="../../../assets/img/211.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/210.png"><img alt="" src="../../../assets/img/210.png" /></a></td>
+<td>Mini rock<br>template = stone_3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/216.png"><img alt="" src="../../../assets/img/216.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/215.png"><img alt="" src="../../../assets/img/215.png" /></a></td>
+<td>Mini rock<br>template = stone_4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/221.png"><img alt="" src="../../../assets/img/221.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/220.png"><img alt="" src="../../../assets/img/220.png" /></a></td>
+<td>Mini rock<br>template = stone_5</td>
+<td><span class="redact" tabindex="0">hey?</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/226.png"><img alt="" class="ts-natural" src="../../../assets/img/226.png" /></a></td>
+<td>Tree<br>placed with a tool</td>
+<td>Generated by the TreeScatter tool in MeshE<br>there are several kinds</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/231.png"><img alt="" src="../../../assets/img/231.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/232.png"><img alt="" src="../../../assets/img/232.png" /></a></td>
+<td>Cypress<br>template = cypress</td>
+<td><span class="redact" tabindex="0">this is a tree??</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/237.png"><img alt="" src="../../../assets/img/237.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/239.png"><img alt="" src="../../../assets/img/239.png" /></a></td>
+<td>Fir tree<br>template = fir</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/238.png"><img alt="" src="../../../assets/img/238.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/244.png"><img alt="" src="../../../assets/img/244.png" /></a></td>
+<td>Fir tree 1<br>template = fir1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/249.png"><img alt="" src="../../../assets/img/249.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/250.png"><img alt="" src="../../../assets/img/250.png" /></a></td>
+<td>Fir tree 2<br>template = fir2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/255.png"><img alt="" src="../../../assets/img/255.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/256.png"><img alt="" src="../../../assets/img/256.png" /></a></td>
+<td>Fir tree 3<br>template = fir3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/262.png"><img alt="" src="../../../assets/img/262.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/261.png"><img alt="" src="../../../assets/img/261.png" /></a></td>
+<td>Palm tree 1<br>template = palmtree1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/266.png"><img alt="" src="../../../assets/img/266.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/265.png"><img alt="" src="../../../assets/img/265.png" /></a></td>
+<td>Palm tree 2<br>template = palmtree2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/262.png"><img alt="" src="../../../assets/img/262.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/261.png"><img alt="" src="../../../assets/img/261.png" /></a></td>
+<td>Palm tree 1<br>template = palmtree_1</td>
+<td>appears identical to the item above</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/266.png"><img alt="" src="../../../assets/img/266.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/265.png"><img alt="" src="../../../assets/img/265.png" /></a></td>
+<td>Palm tree 2<br>template = palmtree_2</td>
+<td>appears identical to the item above</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/274.png"><img alt="" src="../../../assets/img/274.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/273.png"><img alt="" src="../../../assets/img/273.png" /></a></td>
+<td><br>Marram grass<br>template = marram</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/277.png"><img alt="" src="../../../assets/img/277.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/278.png"><img alt="" src="../../../assets/img/278.png" /></a></td>
+<td>Bush 0 (medium)<br>template = bush0</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/281.png"><img alt="" src="../../../assets/img/281.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/282.png"><img alt="" src="../../../assets/img/282.png" /></a></td>
+<td>Bush 1 (small)<br>template = bush1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/285.png"><img alt="" src="../../../assets/img/285.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/286.png"><img alt="" src="../../../assets/img/286.png" /></a></td>
+<td>Bush 2 (small)<br>template = bush2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/289.png"><img alt="" src="../../../assets/img/289.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/290.png"><img alt="" src="../../../assets/img/290.png" /></a></td>
+<td>Bush 3 (medium)<br>template = bush3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/293.png"><img alt="" src="../../../assets/img/293.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/294.png"><img alt="" src="../../../assets/img/294.png" /></a></td>
+<td>Bush 3 variant (large)<br>template = bush3_1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/293.png"><img alt="" src="../../../assets/img/293.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/294.png"><img alt="" src="../../../assets/img/294.png" /></a></td>
+<td>Bush 3 variant, hedgerow version 1 (large)<br>template = bush3_1_hedgerow</td>
+<td>has a collision volume</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/299.png"><img alt="" src="../../../assets/img/299.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/300.png"><img alt="" src="../../../assets/img/300.png" /></a></td>
+<td>Bush 3 variant, hedgerow version 2 (large)<br>template = bush3_hedgerow</td>
+<td>has a collision volume</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/303.png"><img alt="" src="../../../assets/img/303.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/304.png"><img alt="" src="../../../assets/img/304.png" /></a></td>
+<td>Bush 4 (medium)<br>template = bush4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/307.png"><img alt="" src="../../../assets/img/307.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/308.png"><img alt="" src="../../../assets/img/308.png" /></a></td>
+<td>Bush 5 (medium)<br>template = bush5</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/307.png"><img alt="" src="../../../assets/img/307.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/308.png"><img alt="" src="../../../assets/img/308.png" /></a></td>
+<td>Bush 5 (medium)<br>template = bush______________5</td>
+<td>appears identical to the item above</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/313.png"><img alt="" src="../../../assets/img/313.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/314.png"><img alt="" src="../../../assets/img/314.png" /></a></td>
+<td>Ivy<br>template = ivy</td>
+<td>face-on the width is 0, so it is invisible; you have to look at it from the side</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/317.png"><img alt="" src="../../../assets/img/317.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/318.png"><img alt="" src="../../../assets/img/318.png" /></a></td>
+<td>Reed<br>template = reed</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/321.png"><img alt="" src="../../../assets/img/321.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/322.png"><img alt="" src="../../../assets/img/322.png" /></a></td>
+<td>Tropical plant 1<br>template = tropical_plant_01</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/325.png"><img alt="" src="../../../assets/img/325.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/326.png"><img alt="" src="../../../assets/img/326.png" /></a></td>
+<td>Tropical plant 2<br>template = tropical_plant_02</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/329.png"><img alt="" src="../../../assets/img/329.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/330.png"><img alt="" src="../../../assets/img/330.png" /></a></td>
+<td>Tropical plant 3<br>template = tropical_plant_03</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/333.png"><img alt="" src="../../../assets/img/333.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/334.png"><img alt="" src="../../../assets/img/334.png" /></a></td>
+<td>Tropical plant 4<br>template = tropical_plant_04</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/337.png"><img alt="" src="../../../assets/img/337.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/338.png"><img alt="" src="../../../assets/img/338.png" /></a></td>
+<td>Tropical plant 5<br>template = tropical_plant_05</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/341.png"><img alt="" src="../../../assets/img/341.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/342.png"><img alt="" src="../../../assets/img/342.png" /></a></td>
+<td>Tropical plant 6<br>template = tropical_plant_06</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/345.png"><img alt="" src="../../../assets/img/345.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/346.png"><img alt="" src="../../../assets/img/346.png" /></a></td>
+<td>Tropical plant 7<br>template = tropical_plant_07</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/349.png"><img alt="" src="../../../assets/img/349.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/350.png"><img alt="" src="../../../assets/img/350.png" /></a></td>
+<td>Tropical plant 8<br>template = tropical_plant_08</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/353.png"><img alt="" src="../../../assets/img/353.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/354.png"><img alt="" src="../../../assets/img/354.png" /></a></td>
+<td>Tropical plant 9<br>template = tropical_plant_09</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/357.png"><img alt="" src="../../../assets/img/357.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/358.png"><img alt="" src="../../../assets/img/358.png" /></a></td>
+<td>Tropical plant 10<br>template = tropical_plant_10</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/360.png"><img alt="" src="../../../assets/img/360.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/361.png"><img alt="" src="../../../assets/img/361.png" /></a></td>
+<td>Tropical plant 11<br>template = tropical_plant_11</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/364.png"><img alt="" src="../../../assets/img/364.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/365.png"><img alt="" src="../../../assets/img/365.png" /></a></td>
+<td>Tropical plant 12<br>template = tropical_plant_12</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/367.png"><img alt="" src="../../../assets/img/367.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/368.png"><img alt="" src="../../../assets/img/368.png" /></a></td>
+<td>Tropical plant 13<br>template = tropical_plant_13</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/369.png"><img alt="" src="../../../assets/img/369.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/370.png"><img alt="" src="../../../assets/img/370.png" /></a></td>
+<td>Wheat<br>template = wheat</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="small">Small props <span class="ts-count">136 items</span><a class="headerlink" href="#small" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Preview</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/102.png"><img alt="" src="../../../assets/img/102.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/103.png"><img alt="" src="../../../assets/img/103.png" /></a></td>
+<td>Storeroom<br>template = weapon_rack</td>
+<td>the camo cloth on the outside has no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/111.png"><img alt="" src="../../../assets/img/111.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/112.png"><img alt="" src="../../../assets/img/112.png" /></a></td>
+<td>Armory<br>template = armory</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/120.png"><img alt="" src="../../../assets/img/120.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/121.png"><img alt="" src="../../../assets/img/121.png" /></a></td>
+<td>Duct<br>template = pipe</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/129.png"><img alt="" src="../../../assets/img/129.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/128.png"><img alt="" src="../../../assets/img/128.png" /></a></td>
+<td>T-shaped duct<br>template = pipeT</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/136.png"><img alt="" src="../../../assets/img/136.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/137.png"><img alt="" src="../../../assets/img/137.png" /></a></td>
+<td>Ventilation fan<br>template = ventilator</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/143.png"><img alt="" src="../../../assets/img/143.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/144.png"><img alt="" src="../../../assets/img/144.png" /></a></td>
+<td>Concrete fence<br>template = enclosure</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/149.png"><img alt="" src="../../../assets/img/149.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/150.png"><img alt="" src="../../../assets/img/150.png" /></a></td>
+<td>Concrete fence with an anarchist symbol painted on it<br>template = enclosure_a</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/155.png"><img alt="" src="../../../assets/img/155.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/156.png"><img alt="" src="../../../assets/img/156.png" /></a></td>
+<td>Small street lamp<br>template = streetlantern</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/162.png"><img alt="" src="../../../assets/img/162.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/161.png"><img alt="" src="../../../assets/img/161.png" /></a></td>
+<td>Large street lamp<br>template = streetlight</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/167.png"><img alt="" src="../../../assets/img/167.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/168.png"><img alt="" src="../../../assets/img/168.png" /></a></td>
+<td>Small chair<br>template = chairset_chair</td>
+<td>you can't sit on it; <span class="redact" tabindex="0">feels worse than __</span><br>and it blocks the way</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/173.png"><img alt="" src="../../../assets/img/173.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/174.png"><img alt="" src="../../../assets/img/174.png" /></a></td>
+<td>Small coffee table<br>template = chairset_table</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/180.png"><img alt="" src="../../../assets/img/180.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/179.png"><img alt="" src="../../../assets/img/179.png" /></a></td>
+<td>Bench<br>template = bench</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/185.png"><img alt="" src="../../../assets/img/185.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/186.png"><img alt="" src="../../../assets/img/186.png" /></a></td>
+<td>Red oil drum<br>template = barell_red</td>
+<td>interactive, it explodes<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/191.png"><img alt="" src="../../../assets/img/191.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/186.png"><img alt="" src="../../../assets/img/186.png" /></a></td>
+<td>Green oil drum<br>template = barell_green</td>
+<td>interactive, it explodes<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/196.png"><img alt="" src="../../../assets/img/196.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/186.png"><img alt="" src="../../../assets/img/186.png" /></a></td>
+<td>Blue oil drum<br>template = barell_blue</td>
+<td>interactive, it explodes<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/201.png"><img alt="" src="../../../assets/img/201.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/202.png"><img alt="" src="../../../assets/img/202.png" /></a></td>
+<td>Blue parasol<br>template = parasol_blue</td>
+<td>it breaks when run over by a vehicle or hit by an explosion, but respawns after a few seconds</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/207.png"><img alt="" src="../../../assets/img/207.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/202.png"><img alt="" src="../../../assets/img/202.png" /></a></td>
+<td>Yellow parasol<br>template = parasol_yellow</td>
+<td>it breaks when run over by a vehicle or hit by an explosion, but respawns after a few seconds<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/212.png"><img alt="" src="../../../assets/img/212.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/202.png"><img alt="" src="../../../assets/img/202.png" /></a></td>
+<td>Green parasol<br>template = parasol_green</td>
+<td>it breaks when run over by a vehicle or hit by an explosion, but respawns after a few seconds<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/217.png"><img alt="" src="../../../assets/img/217.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/202.png"><img alt="" src="../../../assets/img/202.png" /></a></td>
+<td>Red parasol<br>template = parasol_red</td>
+<td>it breaks when run over by a vehicle or hit by an explosion, but respawns after a few seconds<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/222.png"><img alt="" src="../../../assets/img/222.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/223.png"><img alt="" src="../../../assets/img/223.png" /></a></td>
+<td>Concrete barrier<br>template = concrete_barrier</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/227.png"><img alt="" src="../../../assets/img/227.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/228.png"><img alt="" src="../../../assets/img/228.png" /></a></td>
+<td>Stack of concrete pipes<br>template = concrete_pipes</td>
+<td>you can jump on top, but the collision box doesn't match the model, as shown</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/233.png"><img alt="" src="../../../assets/img/233.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/234.png"><img alt="" src="../../../assets/img/234.png" /></a></td>
+<td>Globe statue<br>template = world_statue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/241.png"><img alt="" src="../../../assets/img/241.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/240.png"><img alt="" src="../../../assets/img/240.png" /></a></td>
+<td>Tent<br>template = tent</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/246.png"><img alt="" src="../../../assets/img/246.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/245.png"><img alt="" src="../../../assets/img/245.png" /></a></td>
+<td>Wind turbine<br>template = windmill</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/251.png"><img alt="" src="../../../assets/img/251.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/252.png"><img alt="" src="../../../assets/img/252.png" /></a></td>
+<td>Windmill<br>template = windmill_stone</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/257.png"><img alt="" src="../../../assets/img/257.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/258.png"><img alt="" src="../../../assets/img/258.png" /></a></td>
+<td>Bowling pin statue<br>template = bowling</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/263.png"><img alt="" src="../../../assets/img/263.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/264.png"><img alt="" src="../../../assets/img/264.png" /></a></td>
+<td>Bird statue<br>template = birds_statue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/267.png"><img alt="" src="../../../assets/img/267.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/268.png"><img alt="" src="../../../assets/img/268.png" /></a></td>
+<td>Buddha statue<br>template = buddha</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/269.png"><img alt="" src="../../../assets/img/269.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/270.png"><img alt="" src="../../../assets/img/270.png" /></a></td>
+<td>Obelisk<br>template = obelisk</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/272.png"><img alt="" src="../../../assets/img/272.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/271.png"><img alt="" src="../../../assets/img/271.png" /></a></td>
+<td>Venus statue<br>template = venus</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/276.png"><img alt="" src="../../../assets/img/276.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/275.png"><img alt="" src="../../../assets/img/275.png" /></a></td>
+<td>Lighthouse<br>template = lighthouse</td>
+<td>based on the bottom cylinder: the collision box is its bounding cube</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/280.png"><img alt="" src="../../../assets/img/280.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/279.png"><img alt="" src="../../../assets/img/279.png" /></a></td>
+<td>Factory chimney<br>template = factorychimney</td>
+<td><span class="redact" tabindex="0">uh</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/283.png"><img alt="" src="../../../assets/img/283.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/284.png"><img alt="" src="../../../assets/img/284.png" /></a></td>
+<td>Flat grave<br>template = grave1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/287.png"><img alt="" src="../../../assets/img/287.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/288.png"><img alt="" src="../../../assets/img/288.png" /></a></td>
+<td>Pointed grave<br>template = grave2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/291.png"><img alt="" src="../../../assets/img/291.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/292.png"><img alt="" src="../../../assets/img/292.png" /></a></td>
+<td>Grave with a cross<br>template = grave3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/295.png"><img alt="" src="../../../assets/img/295.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/296.png"><img alt="" src="../../../assets/img/296.png" /></a></td>
+<td>Tall little grave<br>template = grave4</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/297.png"><img alt="" src="../../../assets/img/297.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/298.png"><img alt="" src="../../../assets/img/298.png" /></a></td>
+<td>Cross headstone<br>template = grave_cross</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/301.png"><img alt="" src="../../../assets/img/301.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/302.png"><img alt="" src="../../../assets/img/302.png" /></a></td>
+<td>Round-topped headstone<br>template = grave_plate1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/305.png"><img alt="" src="../../../assets/img/305.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/306.png"><img alt="" src="../../../assets/img/306.png" /></a></td>
+<td>Square-topped headstone<br>template = grave_plate2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/309.png"><img alt="" src="../../../assets/img/309.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/310.png"><img alt="" src="../../../assets/img/310.png" /></a></td>
+<td>Tall column headstone<br>template = grave_column1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/311.png"><img alt="" src="../../../assets/img/311.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/312.png"><img alt="" src="../../../assets/img/312.png" /></a></td>
+<td>Short column headstone<br>template = grave_column2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/316.png"><img alt="" src="../../../assets/img/316.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/315.png"><img alt="" src="../../../assets/img/315.png" /></a></td>
+<td>Vertical barbed wire<br>template = barbwire</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/320.png"><img alt="" src="../../../assets/img/320.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/319.png"><img alt="" src="../../../assets/img/319.png" /></a></td>
+<td>Horizontal barbed wire<br>template = barbwire2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/323.png"><img alt="" src="../../../assets/img/323.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/324.png"><img alt="" src="../../../assets/img/324.png" /></a></td>
+<td>Wire fence<br>template = barbwire_fence</td>
+<td>note: the model floats in the air</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/327.png"><img alt="" src="../../../assets/img/327.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/328.png"><img alt="" src="../../../assets/img/328.png" /></a></td>
+<td>Roadblock<br>template = barrier</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/331.png"><img alt="" src="../../../assets/img/331.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/332.png"><img alt="" src="../../../assets/img/332.png" /></a></td>
+<td>Raised roadblock<br>template = barrier_open</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/336.png"><img alt="" src="../../../assets/img/336.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/335.png"><img alt="" src="../../../assets/img/335.png" /></a></td>
+<td>Green flag<br>template = flag_green</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/340.png"><img alt="" src="../../../assets/img/340.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/339.png"><img alt="" src="../../../assets/img/339.png" /></a></td>
+<td>Flag pole<br>template = flag_pole</td>
+<td>no collision box on the steps</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/343.png"><img alt="" src="../../../assets/img/343.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/344.png"><img alt="" src="../../../assets/img/344.png" /></a></td>
+<td>Well<br>template = well</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/347.png"><img alt="" src="../../../assets/img/347.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/348.png"><img alt="" src="../../../assets/img/348.png" /></a></td>
+<td>Cannon<br>template = cannon</td>
+<td>has a collision box; you can jump on it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/351.png"><img alt="" src="../../../assets/img/351.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/352.png"><img alt="" src="../../../assets/img/352.png" /></a></td>
+<td>Placard<br>template = placard</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/355.png"><img alt="" src="../../../assets/img/355.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/356.png"><img alt="" src="../../../assets/img/356.png" /></a></td>
+<td>Blue container<br>template = container_blue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/359.png"><img alt="" src="../../../assets/img/359.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/356.png"><img alt="" src="../../../assets/img/356.png" /></a></td>
+<td>Red container<br>template = container_red</td>
+<td>same as the item above; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/362.png"><img alt="" src="../../../assets/img/362.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/356.png"><img alt="" src="../../../assets/img/356.png" /></a></td>
+<td>Green container<br>template = container_green</td>
+<td>same as the item above; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/366.png"><img alt="" src="../../../assets/img/366.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/356.png"><img alt="" src="../../../assets/img/356.png" /></a></td>
+<td>D-shaped green container<br>template = container_greenD</td>
+<td>suspected material error<br>same as the item above; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/366.png"><img alt="" src="../../../assets/img/366.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/356.png"><img alt="" src="../../../assets/img/356.png" /></a></td>
+<td>T-shaped green container<br>template = container_greenT</td>
+<td>suspected material error<br>same as the item above; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/371.png"><img alt="" src="../../../assets/img/371.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/372.png"><img alt="" src="../../../assets/img/372.png" /></a></td>
+<td>Yellow sun lounger<br>template = sunchair_yellow</td>
+<td>it breaks when run over by a vehicle or hit by an explosion, but respawns after a few seconds</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/373.png"><img alt="" src="../../../assets/img/373.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/372.png"><img alt="" src="../../../assets/img/372.png" /></a></td>
+<td>Red sun lounger<br>template = sunchair_red</td>
+<td>it breaks when run over by a vehicle or hit by an explosion, but respawns after a few seconds<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/374.png"><img alt="" src="../../../assets/img/374.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/375.png"><img alt="" src="../../../assets/img/375.png" /></a></td>
+<td>Czech hedgehog<br>template = hedgehog</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/377.png"><img alt="" src="../../../assets/img/377.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/376.png"><img alt="" src="../../../assets/img/376.png" /></a></td>
+<td>Fountain<br>template = fountain</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/379.png"><img alt="" src="../../../assets/img/379.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/378.png"><img alt="" src="../../../assets/img/378.png" /></a></td>
+<td>Wooden watchtower<br>template = woodtower</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/379.png"><img alt="" src="../../../assets/img/379.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/378.png"><img alt="" src="../../../assets/img/378.png" /></a></td>
+<td>Wooden watchtower 2<br>template = woodtower2</td>
+<td>appears identical to the item above</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/381.png"><img alt="" src="../../../assets/img/381.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/380.png"><img alt="" src="../../../assets/img/380.png" /></a></td>
+<td>Train boxcar<br>template = train boxcar</td>
+<td>note: there is a space, not an underscore, between train and boxcar</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/382.png"><img alt="" src="../../../assets/img/382.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/383.png"><img alt="" src="../../../assets/img/383.png" /></a></td>
+<td>Big dish radar<br>template = radar_dish</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/384.png"><img alt="" src="../../../assets/img/384.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/385.png"><img alt="" src="../../../assets/img/385.png" /></a></td>
+<td>Suspended 15 m oil pipe<br>template = oil_pipe_straight_15m</td>
+<td>the support strut at the bottom has a collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/386.png"><img alt="" src="../../../assets/img/386.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/387.png"><img alt="" src="../../../assets/img/387.png" /></a></td>
+<td>Suspended corner oil pipe<br>template = oil_pipe_bent_hori</td>
+<td>note: the model floats in the air</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/389.png"><img alt="" src="../../../assets/img/389.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/388.png"><img alt="" src="../../../assets/img/388.png" /></a></td>
+<td>Ground-level oil pipe<br>template = oil_pipe_bent_verti</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/390.png"><img alt="" src="../../../assets/img/390.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/391.png"><img alt="" src="../../../assets/img/391.png" /></a></td>
+<td>Red awning<br>template = awning_red</td>
+<td>note: the model floats in the air</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/392.png"><img alt="" src="../../../assets/img/392.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/393.png"><img alt="" src="../../../assets/img/393.png" /></a></td>
+<td>Green awning<br>template = awning_green</td>
+<td>note: the model floats in the air</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/395.png"><img alt="" src="../../../assets/img/395.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/394.png"><img alt="" src="../../../assets/img/394.png" /></a></td>
+<td>Camo net<br>template = camonet</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/396.png"><img alt="" src="../../../assets/img/396.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/397.png"><img alt="" src="../../../assets/img/397.png" /></a></td>
+<td>Advertising pillar<br>template = ad_pillar</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/398.png"><img alt="" src="../../../assets/img/398.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/399.png"><img alt="" src="../../../assets/img/399.png" /></a></td>
+<td>Car style 1, white<br>template = car1_white</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/400.png"><img alt="" src="../../../assets/img/400.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/399.png"><img alt="" src="../../../assets/img/399.png" /></a></td>
+<td>Car style 1, yellow<br>template = car1_yellow</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br><span class="redact" tabindex="0">I say this is blue</span><br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/401.png"><img alt="" src="../../../assets/img/401.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/402.png"><img alt="" src="../../../assets/img/402.png" /></a></td>
+<td>Car style 2, green, wreck<br>template = car2_broken</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/404.png"><img alt="" src="../../../assets/img/404.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/403.png"><img alt="" src="../../../assets/img/403.png" /></a></td>
+<td>Car style 2, green<br>template = car2_green</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/405.png"><img alt="" src="../../../assets/img/405.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/403.png"><img alt="" src="../../../assets/img/403.png" /></a></td>
+<td>Car style 2, grey<br>template = car2_grey</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/406.png"><img alt="" src="../../../assets/img/406.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/403.png"><img alt="" src="../../../assets/img/403.png" /></a></td>
+<td>Car style 2, red<br>template = car2_red</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/407.png"><img alt="" src="../../../assets/img/407.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/403.png"><img alt="" src="../../../assets/img/403.png" /></a></td>
+<td>Car style 2, silver<br>template = car2_silver</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/408.png"><img alt="" src="../../../assets/img/408.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/403.png"><img alt="" src="../../../assets/img/403.png" /></a></td>
+<td>Car style 2, white<br>template = car2_white</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/409.png"><img alt="" src="../../../assets/img/409.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/403.png"><img alt="" src="../../../assets/img/403.png" /></a></td>
+<td>Car style 2, yellow<br>template = car2_yellow</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/410.png"><img alt="" src="../../../assets/img/410.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/411.png"><img alt="" src="../../../assets/img/411.png" /></a></td>
+<td>Car style 3, sky blue<br>template = car3_sky</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br><span class="redact" tabindex="0">I say this is yellow-brown</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/410.png"><img alt="" src="../../../assets/img/410.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/411.png"><img alt="" src="../../../assets/img/411.png" /></a></td>
+<td>Car style 3, yellow<br>template = car3_yellow</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>same as the item above; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/412.png"><img alt="" src="../../../assets/img/412.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/413.png"><img alt="" src="../../../assets/img/413.png" /></a></td>
+<td>Construction site clutter: pile of steel pipes<br>template = construction_part_1</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/414.png"><img alt="" src="../../../assets/img/414.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/415.png"><img alt="" src="../../../assets/img/415.png" /></a></td>
+<td>Control tower<br>template = control_tower</td>
+<td>based on the small cylinder at the bottom: the collision box is its bounding cube</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/416.png"><img alt="" src="../../../assets/img/416.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/417.png"><img alt="" src="../../../assets/img/417.png" /></a></td>
+<td>Construction site clutter: pile of bricks<br>template = contruction_bricks</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/418.png"><img alt="" src="../../../assets/img/418.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/419.png"><img alt="" src="../../../assets/img/419.png" /></a></td>
+<td>Tower crane<br>template = crane</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/420.png"><img alt="" src="../../../assets/img/420.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/421.png"><img alt="" src="../../../assets/img/421.png" /></a></td>
+<td>Tower crane base<br>template = crane_base</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/423.png"><img alt="" src="../../../assets/img/423.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/424.png"><img alt="" src="../../../assets/img/424.png" /></a></td>
+<td>Destroyed bunker 1<br>template = destroyed_bunker_1</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/427.png"><img alt="" src="../../../assets/img/427.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/426.png"><img alt="" src="../../../assets/img/426.png" /></a></td>
+<td>Dock crane<br>template = dock_crane</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/428.png"><img alt="" src="../../../assets/img/428.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/429.png"><img alt="" src="../../../assets/img/429.png" /></a></td>
+<td>Fort entrance<br>template = fort_entrance</td>
+<td>note: the model floats in the air<br>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/430.png"><img alt="" src="../../../assets/img/430.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/431.png"><img alt="" src="../../../assets/img/431.png" /></a></td>
+<td>Broken oil tank<br>template = gas_tankT</td>
+<td>looks like it was scorched in a fire<br>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/432.png"><img alt="" src="../../../assets/img/432.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/433.png"><img alt="" src="../../../assets/img/433.png" /></a></td>
+<td>Hay stack<br>template = hay_stack</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/434.png"><img alt="" src="../../../assets/img/434.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/435.png"><img alt="" src="../../../assets/img/435.png" /></a></td>
+<td>Gas station<br>template = gas_station</td>
+<td>the fuel pump on the right has no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/437.png"><img alt="" src="../../../assets/img/437.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/436.png"><img alt="" src="../../../assets/img/436.png" /></a></td>
+<td>Oil tank<br>template = gas_tank</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/438.png"><img alt="" src="../../../assets/img/438.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/439.png"><img alt="" src="../../../assets/img/439.png" /></a></td>
+<td>Locomotive<br>template = locomotive</td>
+<td>wrecked version</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/440.png"><img alt="" src="../../../assets/img/440.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/441.png"><img alt="" src="../../../assets/img/441.png" /></a></td>
+<td>Old rowboat<br>template = old_rowboat</td>
+<td>the collision box is a rectangle and you can't climb over it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/442.png"><img alt="" src="../../../assets/img/442.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/443.png"><img alt="" src="../../../assets/img/443.png" /></a></td>
+<td>Old truck<br>template = old_truck</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/444.png"><img alt="" src="../../../assets/img/444.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/445.png"><img alt="" src="../../../assets/img/445.png" /></a></td>
+<td>Pagoda statue<br>template = pagoda_statue</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/446.png"><img alt="" src="../../../assets/img/446.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/447.png"><img alt="" src="../../../assets/img/447.png" /></a></td>
+<td>Tall pagoda statue<br>template = pagoda_statue_tall</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/448.png"><img alt="" src="../../../assets/img/448.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/449.png"><img alt="" src="../../../assets/img/449.png" /></a></td>
+<td>Pickup truck<br>template = pickup</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/451.png"><img alt="" src="../../../assets/img/451.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/450.png"><img alt="" src="../../../assets/img/450.png" /></a></td>
+<td>Pickup truck wreck<br>template = pickup_broken</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/452.png"><img alt="" src="../../../assets/img/452.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/453.png"><img alt="" src="../../../assets/img/453.png" /></a></td>
+<td>Green pickup truck<br>template = pickup_green</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/454.png"><img alt="" src="../../../assets/img/454.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/453.png"><img alt="" src="../../../assets/img/453.png" /></a></td>
+<td>Khaki pickup truck<br>template = pickup_khaki</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/455.png"><img alt="" src="../../../assets/img/455.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/453.png"><img alt="" src="../../../assets/img/453.png" /></a></td>
+<td>Red pickup truck<br>template = pickup_red</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/456.png"><img alt="" src="../../../assets/img/456.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/453.png"><img alt="" src="../../../assets/img/453.png" /></a></td>
+<td>Yellow pickup truck<br>template = pickup_yellow</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>recolours of the same model; <span class="redact" tabindex="0">couldn't be bothered to change preview image 2</span></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/457.png"><img alt="" src="../../../assets/img/457.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/458.png"><img alt="" src="../../../assets/img/458.png" /></a></td>
+<td>Ballastless track slab<br>template = railroad_bump</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/459.png"><img alt="" src="../../../assets/img/459.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/460.png"><img alt="" src="../../../assets/img/460.png" /></a></td>
+<td>Curved railway track<br>template = railroad_curved_element</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/461.png"><img alt="" src="../../../assets/img/461.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/462.png"><img alt="" src="../../../assets/img/462.png" /></a></td>
+<td>50 m straight railway track<br>template = railroad_straight_element_50m</td>
+<td>has a collision box, but no collision volume</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/464.png"><img alt="" src="../../../assets/img/464.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/463.png"><img alt="" src="../../../assets/img/463.png" /></a></td>
+<td>Rubber boat wreck<br>template = rubber_boat_broken</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/465.png"><img alt="" src="../../../assets/img/465.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/466.png"><img alt="" src="../../../assets/img/466.png" /></a></td>
+<td>Ruin debris<br>template = ruin_debris1</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/467.png"><img alt="" src="../../../assets/img/467.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/468.png"><img alt="" src="../../../assets/img/468.png" /></a></td>
+<td>Ruin debris<br>template = ruin_debris2</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/469.png"><img alt="" src="../../../assets/img/469.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/470.png"><img alt="" src="../../../assets/img/470.png" /></a></td>
+<td>Ruin debris<br>template = ruin_debris3</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/471.png"><img alt="" src="../../../assets/img/471.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/472.png"><img alt="" src="../../../assets/img/472.png" /></a></td>
+<td>Ruin debris<br>template = ruin_debris4</td>
+<td>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/474.png"><img alt="" src="../../../assets/img/474.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/473.png"><img alt="" src="../../../assets/img/473.png" /></a></td>
+<td>RWR statue<br>template = rwr</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/475.png"><img alt="" src="../../../assets/img/475.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/476.png"><img alt="" src="../../../assets/img/476.png" /></a></td>
+<td>Scarecrow<br>template = scarecrow</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/477.png"><img alt="" src="../../../assets/img/477.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/478.png"><img alt="" src="../../../assets/img/478.png" /></a></td>
+<td>Silo<br>template = silo</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/479.png"><img alt="" src="../../../assets/img/479.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/480.png"><img alt="" src="../../../assets/img/480.png" /></a></td>
+<td>Small oil tank<br>template = small_oil_tank</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/481.png"><img alt="" src="../../../assets/img/481.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/482.png"><img alt="" src="../../../assets/img/482.png" /></a></td>
+<td>Stairs<br>template = stairs1</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/484.png"><img alt="" src="../../../assets/img/484.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/483.png"><img alt="" src="../../../assets/img/483.png" /></a></td>
+<td>Statue 2<br>template = statue2</td>
+<td>the base has no collision box, the statue in the middle does</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/485.png"><img alt="" src="../../../assets/img/485.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/486.png"><img alt="" src="../../../assets/img/486.png" /></a></td>
+<td>Another statue 2<br>template = statue_2</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/487.png"><img alt="" src="../../../assets/img/487.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/488.png"><img alt="" src="../../../assets/img/488.png" /></a></td>
+<td>Stook of straw<br>template = stook</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/490.png"><img alt="" src="../../../assets/img/490.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/489.png"><img alt="" src="../../../assets/img/489.png" /></a></td>
+<td>Pile of small trash on the street<br>template = street_ground_trash</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/491.png"><img alt="" src="../../../assets/img/491.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/492.png"><img alt="" src="../../../assets/img/492.png" /></a></td>
+<td>Tall tower<br>template = tower_big</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/494.png"><img alt="" src="../../../assets/img/494.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/493.png"><img alt="" src="../../../assets/img/493.png" /></a></td>
+<td>Pile of logs<br>template = trunks</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/495.png"><img alt="" src="../../../assets/img/495.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/496.png"><img alt="" src="../../../assets/img/496.png" /></a></td>
+<td>Car tyre standing upright and leaning<br>template = tyre1_lean</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/498.png"><img alt="" src="../../../assets/img/498.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/497.png"><img alt="" src="../../../assets/img/497.png" /></a></td>
+<td>Column of car tyres<br>template = pickup_broken</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/499.png"><img alt="" src="../../../assets/img/499.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/500.png"><img alt="" src="../../../assets/img/500.png" /></a></td>
+<td>Yellow van<br>template = van_yellow</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/502.png"><img alt="" src="../../../assets/img/502.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/501.png"><img alt="" src="../../../assets/img/501.png" /></a></td>
+<td>Van wreck<br>template = vanT_broken</td>
+<td>not a vehicle; you can't blow it up and you can't push it</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/504.png"><img alt="" src="../../../assets/img/504.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/503.png"><img alt="" src="../../../assets/img/503.png" /></a></td>
+<td>Wooden road sign<br>template = wooden_road_sign</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/506.png"><img alt="" src="../../../assets/img/506.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/505.png"><img alt="" src="../../../assets/img/505.png" /></a></td>
+<td>WW2 bunker<br>template = ww2_bunker</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/506.png"><img alt="" src="../../../assets/img/506.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/505.png"><img alt="" src="../../../assets/img/505.png" /></a></td>
+<td>WW2 prison bunker<br>template = ww2_bunker_prison</td>
+<td>appears identical to the item above</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/508.png"><img alt="" src="../../../assets/img/508.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/507.png"><img alt="" src="../../../assets/img/507.png" /></a></td>
+<td>WW2 plane wreck<br>template = ww2_plane_broken</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/509.png"><img alt="" src="../../../assets/img/509.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/510.png"><img alt="" src="../../../assets/img/510.png" /></a></td>
+<td>Car 1<br>template = car1</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/511.png"><img alt="" src="../../../assets/img/511.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/512.png"><img alt="" src="../../../assets/img/512.png" /></a></td>
+<td>Car 2<br>template = car2</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/513.png"><img alt="" src="../../../assets/img/513.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/514.png"><img alt="" src="../../../assets/img/514.png" /></a></td>
+<td>Car 3<br>template = car3</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/515.png"><img alt="" src="../../../assets/img/515.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/516.png"><img alt="" src="../../../assets/img/516.png" /></a></td>
+<td>Car 4<br>template = car4</td>
+<td>not a vehicle; you can't blow it up and you can't push it<br>suspected material error</td>
+</tr>
+</tbody>
+</table>
+<h2 id="large">Large props <span class="ts-count">26 items</span><a class="headerlink" href="#large" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Preview</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/104.png"><img alt="" src="../../../assets/img/104.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/105.png"><img alt="" src="../../../assets/img/105.png" /></a></td>
+<td>Extra-large oil tank<br>template = big_oil_tank</td>
+<td>the platform at the bottom has no collision box; only the cylinder in the middle does</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/113.png"><img alt="" src="../../../assets/img/113.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/114.png"><img alt="" src="../../../assets/img/114.png" /></a></td>
+<td>Medium house<br>template = medi_house</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/123.png"><img alt="" src="../../../assets/img/123.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/122.png"><img alt="" src="../../../assets/img/122.png" /></a></td>
+<td>Hangar<br>template = hangar</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/131.png"><img alt="" src="../../../assets/img/131.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/130.png"><img alt="" src="../../../assets/img/130.png" /></a></td>
+<td>Hangar 1<br>template = hangar1</td>
+<td>the door is on the back side</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/139.png"><img alt="" src="../../../assets/img/139.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/138.png"><img alt="" src="../../../assets/img/138.png" /></a></td>
+<td>Hangar 2<br>template = hangar2</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/145.png"><img alt="" src="../../../assets/img/145.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/146.png"><img alt="" src="../../../assets/img/146.png" /></a></td>
+<td>Warehouse<br>template = warehouse</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/152.png"><img alt="" src="../../../assets/img/152.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/151.png"><img alt="" src="../../../assets/img/151.png" /></a></td>
+<td>Warehouse 2<br>template = warehouse2</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/157.png"><img alt="" src="../../../assets/img/157.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/158.png"><img alt="" src="../../../assets/img/158.png" /></a></td>
+<td>Barn<br>template = barn</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/164.png"><img alt="" src="../../../assets/img/164.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/163.png"><img alt="" src="../../../assets/img/163.png" /></a></td>
+<td>Mosque<br>template = mosque</td>
+<td>only the main body has a collision box; the small buildings stuck to it don't</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/169.png"><img alt="" src="../../../assets/img/169.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/170.png"><img alt="" src="../../../assets/img/170.png" /></a></td>
+<td>Very large mosque<br>template = mosque2</td>
+<td>very large indeed<br>only the main body has a collision box; the outer buildings don't</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/175.png"><img alt="" src="../../../assets/img/175.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/176.png"><img alt="" src="../../../assets/img/176.png" /></a></td>
+<td>Church<br>template = church</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/181.png"><img alt="" src="../../../assets/img/181.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/182.png"><img alt="" src="../../../assets/img/182.png" /></a></td>
+<td>Small chapel<br>template = chapel</td>
+<td>the wall jutting out at the side has no collision box; the main body does</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/187.png"><img alt="" src="../../../assets/img/187.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/188.png"><img alt="" src="../../../assets/img/188.png" /></a></td>
+<td>Aircraft carrier<br>template = aircraft_carrier</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/193.png"><img alt="" src="../../../assets/img/193.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/192.png"><img alt="" src="../../../assets/img/192.png" /></a></td>
+<td>Large tent<br>template = big_tent</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/197.png"><img alt="" src="../../../assets/img/197.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/198.png"><img alt="" src="../../../assets/img/198.png" /></a></td>
+<td>Cargo ship<br>template = cargo_ship</td>
+<td>no collision box<br>it sits flush with the ground, so you have to build your own platform</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/203.png"><img alt="" src="../../../assets/img/203.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/204.png"><img alt="" src="../../../assets/img/204.png" /></a></td>
+<td>Castle 2<br>template = castle2</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/208.png"><img alt="" src="../../../assets/img/208.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/209.png"><img alt="" src="../../../assets/img/209.png" /></a></td>
+<td>Cottage<br>template = cottage</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/213.png"><img alt="" src="../../../assets/img/213.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/214.png"><img alt="" src="../../../assets/img/214.png" /></a></td>
+<td>Hotel<br>template = hotel</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/218.png"><img alt="" src="../../../assets/img/218.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/219.png"><img alt="" src="../../../assets/img/219.png" /></a></td>
+<td>Military barracks<br>template = military_house</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/224.png"><img alt="" src="../../../assets/img/224.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/225.png"><img alt="" src="../../../assets/img/225.png" /></a></td>
+<td>Ruins<br>template = ruins_1</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/229.png"><img alt="" src="../../../assets/img/229.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/230.png"><img alt="" src="../../../assets/img/230.png" /></a></td>
+<td>Ruins<br>template = ruins_2</td>
+<td>no collision box<br>suspected material error</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/235.png"><img alt="" src="../../../assets/img/235.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/236.png"><img alt="" src="../../../assets/img/236.png" /></a></td>
+<td>Ruins<br>template = ruins_3</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/242.png"><img alt="" src="../../../assets/img/242.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/243.png"><img alt="" src="../../../assets/img/243.png" /></a></td>
+<td>Ruins<br>template = ruins_4</td>
+<td>no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/248.png"><img alt="" src="../../../assets/img/248.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/247.png"><img alt="" src="../../../assets/img/247.png" /></a></td>
+<td>Shooting range<br>template = shooting_range</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/253.png"><img alt="" src="../../../assets/img/253.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/254.png"><img alt="" src="../../../assets/img/254.png" /></a></td>
+<td>Temple<br>template = temple</td>
+<td>a small part at the entrance has no collision box</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/260.png"><img alt="" src="../../../assets/img/260.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/259.png"><img alt="" src="../../../assets/img/259.png" /></a></td>
+<td>Tunnel<br>template = tunnel</td>
+<td>no collision box</td>
+</tr>
+</tbody>
+</table>
+<h2 id="special">Special props <span class="ts-count">4 items</span><a class="headerlink" href="#special" title="Permanent link">&para;</a></h2>
+<div class="admonition 注意">
+<p class="admonition-title">This prop is unusual: it is mainly meant to be placed in a chain, and the pole points along the bisector of the angle between the two wires.</p>
+<p><a class="glightbox" data-type="image" href="../../../assets/img/117.png"><img alt="" src="../../../assets/img/117.png" /></a> </p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Preview</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/106.png"><img alt="" src="../../../assets/img/106.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/107.png"><img alt="" src="../../../assets/img/107.png" /></a></td>
+<td>Single-wire utility pole<br>template = post1_1</td>
+<td>Placed the same way as walls: keep placing, then press space to finish. Same below</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/115.png"><img alt="" src="../../../assets/img/115.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/116.png"><img alt="" src="../../../assets/img/116.png" /></a></td>
+<td>Two-wire utility pole<br>template = post1_</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/124.png"><img alt="" src="../../../assets/img/124.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/125.png"><img alt="" src="../../../assets/img/125.png" /></a></td>
+<td>Three-wire utility pole<br>template = post1_3</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/133.png"><img alt="" src="../../../assets/img/133.png" /></a><br><a class="glightbox" data-type="image" href="../../../assets/img/132.png"><img alt="" src="../../../assets/img/132.png" /></a></td>
+<td>Long-arm utility pole<br>template = post1_4</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="broken">Objects with serious problems <span class="ts-count">88 items</span><a class="headerlink" href="#broken" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Preview</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/108.png"><img alt="" src="../../../assets/img/108.png" /></a></td>
+<td>Wooden barrel<br>template = barrel_wood</td>
+<td>crashes on load</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/108.png"><img alt="" src="../../../assets/img/108.png" /></a></td>
+<td>Breakable barrel<br>template = barrel_breakable</td>
+<td>crashes on load</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/108.png"><img alt="" src="../../../assets/img/108.png" /></a></td>
+<td>Medical crate<br>template = crate_medical</td>
+<td>crashes on load</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/108.png"><img alt="" src="../../../assets/img/108.png" /></a></td>
+<td>Breakable crate<br>template = crate_breakable</td>
+<td>crashes on load</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Bunker<br>template = bunker</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Old large house<br>template = old_big_house</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Old small house<br>template = old_small_house</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Furrow<br>template = furrow</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Short raised furrow<br>template = furrow_height</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Long raised furrow 1<br>template = furrow_height1</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Long raised furrow 2<br>template = furrow_height2</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td><br>template = chargo_tent</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Ammo crate<br>template = ammo_crate</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Armory crate<br>template = armory_crate</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Destroyed artillery limber<br>template = artillery_limber_destroyed</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Attack ship<br>template = attack_ship</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>B29 bomber, form 1<br>template = b29_1</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>B29 bomber, form 2<br>template = b29_2</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>B29 bomber, form 3<br>template = b29_3</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Crashed C47<br>template = c47_crashed</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Tree canopy<br>template = canopy_01</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 1, black<br>template = car1_black</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 1, blue<br>template = car1_blue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 1, brown<br>template = car1_brown</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 1, green<br>template = car1_green</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 1, pink<br>template = car1_pink</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 1, red<br>template = car1_red</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 2, black<br>template = car2_black</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 2, blue<br>template = car2_blue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 2, brown<br>template = car2_brown</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 3, black<br>template = car3_black</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 3, blue<br>template = car3_blue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Car style 3, green<br>template = car3_green</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Cargo tent<br>template = cargo_tent</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Aircraft carrier<br>template = carrier</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Container<br>template = container</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Cooling tower<br>template = cooling_tower</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Cottage 2<br>template = cottage_2</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Sports car wreck<br>template = coupeT_broken</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Fighter plane<br>template = fighter</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>US military fighter plane<br>template = fighter_green</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>French church<br>template = french_church</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Mirrored French church<br>template = french_church_mirrored</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Headquarters building<br>template = headquarters_building</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Higgins landing craft<br>template = higgins_prop</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Griffin statue<br>template = griffon_statue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Jack's horse, form 1<br>template = horse_casualty1</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Jack's horse, form 2<br>template = horse_casualty2</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Jack's horse, form 3<br>template = horse_casualty3</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Stack of oil drums<br>template = oil_drum_stack</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Stack of oil drums with a tarp<br>template = oil_drum_stack_tarp</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Blue pickup truck<br>template = pickup_blue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>T-shaped pickup truck wreck<br>template = pickupT_broken</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Plank<br>template = plank</td>
+<td>material not loaded<br>the previous template loads fine<br><a class="glightbox" data-type="image" href="../../../assets/img/363.png"><img alt="" src="../../../assets/img/363.png" /></a></td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Quonset hut<br>template = quonset_hut</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Sedan wreck<br>template = sedanT_broken</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Shipping container<br>template = shipping_container</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Placed bomb<br>template = static_bomb</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Placed torpedo<br>template = static_torpedo</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Statue<br>template = statue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Another statue 2 base<br>template = statue_2_socle</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Stump 1<br>template = stump1</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Stump 2<br>template = stump2</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Stump 3<br>template = stump3</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Stump 4<br>template = stump4</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Blue sun lounger<br>template = sunchair_blue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Green sun lounger<br>template = sunchair_green</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Wreck of T<br>template = T_broken</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>1934 tent<br>template = tent_m1934</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>1934 tent, style 2<br>template = tent_m1934_2</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>1934 medical tent<br>template = tent_m1934_medical</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Truss bridge<br>template = truss_bridge</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Blue van<br>template = van_blue</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Brown van<br>template = van_brown</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Green van<br>template = van_green</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Khaki van<br>template = van_khaki</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Red van<br>template = van_red</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Sky-blue van<br>template = van_sky</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Waco glider<br>template = waco_glider_1</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Waco glider<br>template = waco_glider_2</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td>Storage ship<br>template = weapon_rack_ship</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty27</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty28</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty29</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty30</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/140.png"><img alt="" src="../../../assets/img/140.png" /></a></td>
+<td><br>template = horse_casualty31</td>
+<td>material not loaded</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/422.png"><img alt="" src="../../../assets/img/422.png" /></a></td>
+<td>Christmas cactus (small)<br>template = xmas_cactus</td>
+<td>asset missing<br>the previous template loads fine</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" href="../../../assets/img/425.png"><img alt="" src="../../../assets/img/425.png" /></a></td>
+<td>Rounder yellow-brown big rock<br>template = rock_h2</td>
+<td>asset missing<br>the previous template loads fine</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+
+
+
+
+
+
+
+
+
+<footer class="md-footer">
+  <div class="brand-footer">
+    <div class="brand-footer__brand">
+      <a class="brand-footer__title" href="../../">
+        
+        <img class="brand-footer__logo" src="../../../assets/rwricon.png" alt="RWR Map Editor's Handbook">
+        
+        RWR Map Editor's Handbook<span>↗</span>
+      </a>
+      
+      <p>Written down because someone tried it.</p>
+    </div>
+    <div class="brand-footer__meta">
+      
+      Built with Zensical<br>Fonts and scripts are entirely self-hosted</div>
+    <div class="brand-footer__bottom">
+      <span>RWR MAP EDITOR'S HANDBOOK</span><a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.expand","navigation.indexes","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":[{"current":true,"date":"2026-09-06","id":"0101","label":"地编版本 0101"}]}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.8dcc8e9c.min.js"></script>
+      
+        <script src="../../../javascripts/glightbox.min.js"></script>
+      
+        <script src="../../../javascripts/table-tools.js"></script>
+      
+        <script src="../../../javascripts/redact.js"></script>
+      
+        <script src="../../../javascripts/abbr-tap.js"></script>
+      
+        <script src="../../../javascripts/copy-code.js"></script>
+      
+        <script src="../../../javascripts/copy-box.js"></script>
+      
+        <script src="../../../javascripts/download.js"></script>
+      
+        <script src="../../../javascripts/lightbox-zoom.js"></script>
+      
+        <script src="../../../javascripts/no-dblclick-select.js"></script>
+      
+        <script src="../../../javascripts/repo-facts.js"></script>
+      
+        <script src="../../../b3d/viewer.js"></script>
+      
+        <script src="../../../v3d/viewer.js"></script>
+      
+    
+  </body>
+</html>
